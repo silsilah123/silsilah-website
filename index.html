@@ -333,7 +333,7 @@ footer .col{display:grid;gap:10px;align-content:start}
 <section class="page" id="p-programmes">
   <div class="band">
     <div class="wrap">
-      <div class="head"><span class="label">Programmes</span><h1>Our programmes</h1><p class="sub">Every programme is taught one to one, with a Qualified or Specialist teacher. Choose how much time you would like each week, and pay one fixed monthly fee.</p></div>
+      <div class="head"><span class="label">Programmes</span><h1>Our programmes</h1><p class="sub">One to one courses, tailored to you and your specific needs, to help you make the most progress. Every programme is taught one to one, with a Qualified or Specialist teacher. Choose how much time you would like each week, and pay one fixed monthly fee.</p></div>
       <div class="photo" style="aspect-ratio:21/8;margin-bottom:48px"><img src="ph_still.jpg" alt="Stone vases and an olive branch in soft light" style="object-position:50% 62%"></div>
       <div class="seg" id="progFilter" role="group" aria-label="Show programmes for" style="justify-content:center;margin-bottom:28px">
         <button type="button" class="fbtn" data-f="all" aria-pressed="true">All</button>
@@ -440,9 +440,9 @@ footer .col{display:grid;gap:10px;align-content:start}
         <table>
           <thead><tr><th>Weekly lesson time</th><th style="text-align:right">Qualified</th><th style="text-align:right">Specialist</th></tr></thead>
           <tbody>
-            <tr><td>2 × 30 min <span style="font-weight:400;color:var(--muted)">(1 hour)</span></td><td class="money" style="text-align:right">£52</td><td class="money" style="text-align:right">£70</td></tr>
-            <tr><td>3 × 30 min <span style="font-weight:400;color:var(--muted)">(1.5 hours)</span></td><td class="money" style="text-align:right">£78</td><td class="money" style="text-align:right">£104</td></tr>
-            <tr><td>4 × 30 min <span style="font-weight:400;color:var(--muted)">(2 hours)</span></td><td class="money" style="text-align:right">£104</td><td class="money" style="text-align:right">£139</td></tr>
+            <tr><td>2 × 30 min <span style="font-weight:400;color:var(--muted)">(1 hour)</span></td><td class="money" style="text-align:right">£53</td><td class="money" style="text-align:right">£70</td></tr>
+            <tr><td>3 × 30 min <span style="font-weight:400;color:var(--muted)">(1.5 hours)</span></td><td class="money" style="text-align:right">£79</td><td class="money" style="text-align:right">£105</td></tr>
+            <tr><td>4 × 30 min <span style="font-weight:400;color:var(--muted)">(2 hours)</span></td><td class="money" style="text-align:right">£105</td><td class="money" style="text-align:right">£140</td></tr>
           </tbody>
         </table>
       </div>
@@ -455,7 +455,7 @@ footer .col{display:grid;gap:10px;align-content:start}
           <tbody id="feeRows"></tbody>
         </table>
       </div>
-      <p class="note">Ijazah programmes are taught by Specialist Teachers only. For a tailor made programme combining several subjects, we will send you a personal monthly quote.</p>
+      <p class="note">Ijaza programmes are taught by Specialist Teachers only. For a tailor made programme combining several subjects, we will send you a personal monthly quote.</p>
 
       <div style="margin-top:64px;max-width:760px">
         <div class="stackc">
@@ -561,67 +561,84 @@ footer .col{display:grid;gap:10px;align-content:start}
 const WA = "447763922752";
 
 const A="Adults and kids";
-const two=["2 × 30 min",52,70], three=["3 × 30 min",78,104], four=["4 × 30 min",104,139];
+const two=["2 × 30 min",53,70], three=["3 × 30 min",79,105], four=["4 × 30 min",105,140];
+const std=[two,three,four];
 const programmes = [
-  {n:"Qa'idah Programme", f:A, kid:1, len:"6 months", book:"Silsilah Qa'idah Book", tile:"t-olive",
-   o:"Read the Qur'an from the Mushaf on your own, with every letter right from the very first lesson.",
-   win:["You open the Mushaf and read it yourself, without needing someone beside you","Your letters are correct from day one, so there are no bad habits to undo later","You finish ready for Tajweed or Hifdh"],
-   learn:["Arabic letters and correct pronunciation","Harakat, sukoon and shaddah","Joining letters and reading words","Tanween and long vowels","Reading from the Mushaf"], fees:[two,four]},
-  {n:"Qur'an Reading and Fluency", f:A, kid:1, len:"Depends on starting level",
-   o:"Stop stumbling. Read a full page smoothly and with confidence.",
-   win:["You read at a steady pace without stopping on every word","The mistakes you have repeated for years are found and fixed","You can lead your family in reading, or read in salah without worry"],
-   learn:["Accurate reading from the Mushaf","Fluency, rhythm and consistency","Correcting recurring mistakes","Confident, independent recitation"], fees:[two,four]},
-  {n:"Beginner Tajweed", f:A, kid:1, len:"6 to 12 months", book:"Silsilah Tajweed Books 1 and 2", tile:"t-earth",
-   o:"Know the rules inside out and use them every time you recite.",
-   win:["You hear your own mistakes and fix them yourself","Every rule is practised in your recitation, not left as theory","You recite with the confidence of knowing it is right"],
-   learn:["Makharij al Huruf","Noon Sakinah and Tanween: Idhar, Idgham, Iqlab, Ikhfa","Meem Sakinah and Qalqalah","Lam Shamsiyyah and Qamariyyah","Madd, Tafkheem and Tarqeeq"], fees:[three,four]},
-  {n:"Hifdh Programme", f:A, kid:1, len:"1, 2, 3 or 4 year pathway", book:"Hifdh Planner App", tile:"t-sage",
-   o:"We aim to make every surah you memorise as firm as Surah Al Fatiha. The kind you could recite half asleep.",
-   win:["Surahs stay with you, instead of slipping away weeks later","You can recite in salah without second guessing yourself","A clear plan for revision, so old pages are never lost"],
-   learn:["New memorisation each lesson","Joining each ayah to the ones before","Daily revision","Strong, lasting retention"], fees:[three,four]},
-  {n:"Arabic Language Programme", f:"Kids, beginners", kid:1, len:"About 16 weeks per level",
-   o:"Your child reads simple Arabic and starts speaking it with confidence.",
-   win:["Your child understands everyday Arabic words and phrases","They read short texts on their own","They begin to understand words they hear in the Qur'an"],
-   learn:["Everyday vocabulary","Reading simple texts","Listening and speaking","Building simple sentences"], fees:[three,four]},
-  {n:"Al Arabiyyah Bayna Yadayk 1, 2 and 3", f:A, kid:1, len:"About 16 weeks per book",
-   o:"Understand and speak everyday Arabic, starting from your own level.",
-   win:["You hold simple conversations in Arabic","You read and understand Arabic texts","You move up one book at a time, with a placement test first"],
-   learn:["Vocabulary and expressions","Reading and comprehension","Listening and speaking","Sentence building"], fees:[two,four]},
-  {n:"Nahw and Sarf", f:A, kid:1, len:"To be confirmed",
-   o:"Start understanding the Qur'an in the language it was revealed in.",
-   win:["You see how the words of the Qur'an are built","You can break down an ayah and understand its structure","Tafsir and Arabic texts start to open up to you"],
-   learn:["Nahw (grammar)","Sarf (word patterns)","Sentence analysis","Application to Qur'anic text"], fees:[two,four]},
-  {n:"Ijazah for Hafidhat", f:"Adult women", spec:1, len:"About 1 year", tile:"t-ivory",
-   o:"Recite the whole Qur'an from memory to an authorised teacher and receive your ijazah.",
-   win:["Your hifdh is tested and refined from cover to cover","You receive ijazah with a sanad back to the Prophet ﷺ","You are authorised to teach what you have learnt"],
-   learn:["Full recitation to an authorised teacher","Refining accuracy and Tajweed","Ijazah awarded once the standard is met"], fees:[three,four]},
-  {n:"Ijazah in Qira'at", f:"Adults", spec:1, len:"About 1 year per Qira'ah",
-   o:"Receive ijazah in a recitation, including the ten Qira'at, from a teacher authorised in it.",
-   win:["You master one Qira'ah at a time, properly","You receive ijazah with a sanad in that recitation","You carry a rare and precious chain forward"],
-   learn:["One Qira'ah at a time","Recitation under an authorised teacher","Ijazah awarded once the standard is met"], fees:[three,four]}
+  {n:"Qa'idah and Qur'an Reading Foundations", f:"Kids", kid:1, len:"Depends on starting level", book:"Silsilah Qa'idah Book",
+   intro:["This programme is designed for beginners who wish to learn how to read the Qur'an, starting from the very basics.","Students will learn to recognise and pronounce the Arabic alphabet, understand vowels and reading symbols, connect letters to form words, and gradually develop the ability to read complete words and sentences.","Working systematically through the Qa'idah, students will build their reading skills at their own pace. Once they demonstrate a secure understanding of the foundations, they will transition into reading directly from the Mushaf, initially focusing on Juz Amma, with opportunities to progress further depending on their ability."],
+   o:"To develop the foundational skills needed to read the Qur'an independently, accurately and confidently.", fees:std},
+  {n:"Qa'idah and Qur'an Reading Foundations", f:"Adults", len:"6 months", book:"Silsilah Qa'idah Book", tile:"t-olive",
+   t:"Read the Qur'an from the Mushaf on your own, with every letter right from the very first lesson.",
+   intro:["This programme is designed for complete beginners, or for those who grew up reading the Qur'an but never developed strong reading foundations.","Using the Silsilah Qa'idah Book, students will strengthen their understanding of the Arabic alphabet, pronunciation, vowels, reading symbols and connecting letters to form words and sentences. The programme also helps identify and correct common reading mistakes.","During this time, students will progress through the Qa'idah before transitioning into reading directly from the Mushaf. The amount covered will depend on each student's individual ability and progress."],
+   o:"To develop strong reading foundations and the confidence to read the Qur'an independently, accurately and fluently.", fees:std},
+  {n:"Qur'an Reading and Fluency Development", f:A, kid:1, len:"Depends on starting level",
+   intro:["This programme is designed for students who can already read the Qur'an but struggle with fluency, accuracy and maintaining a smooth flow in their recitation.","The course focuses on strengthening existing reading skills, correcting common mistakes and developing the confidence to read the Qur'an smoothly and accurately."],
+   workLabel:"Students will work on", work:["<b>Reading Fluency:</b> Developing a smooth, continuous flow of recitation, moving away from hesitant or letter-by-letter reading.","<b>Correct Elongation (Madd):</b> Learning to recognise and apply the correct elongation lengths, avoiding both excessive and insufficient elongation.","<b>Madd Silah:</b> Recognising and correctly applying Madd Silah Sughra and Madd Silah Kubra.","<b>Qur'anic Symbols:</b> Identifying and understanding the various symbols and signs within the Mushaf and their impact on reading.","<b>Pronunciation and Articulation:</b> Refining letter pronunciation and correcting common mistakes and letter confusions.","<b>Reading Accuracy:</b> Identifying overlooked details, correcting recurring errors and strengthening overall recitation.","<b>Practical Qur'an Reading:</b> Applying these skills through consistent reading directly from the Mushaf, with individual teacher guidance and correction."],
+   tail:"Lessons are tailored to each student's individual ability, focusing on their specific weaknesses and areas requiring improvement.",
+   o:"To develop smooth, accurate and confident Qur'an reading, establishing the fluency and foundational skills needed to progress into the formal study of Tajweed.", fees:std},
+  {n:"Tajweed Level 1 (for beginners)", f:A, kid:1, len:"6 months", book:"Silsilah Tajweed Book 1", tile:"t-earth",
+   t:"Know the rules inside out and use them every time you recite.",
+   intro:["This programme is designed for students who can read the Qur'an fluently and wish to develop a deeper understanding of Tajweed and its correct application.","Using the Silsilah Tajweed Book 1, students will study the foundational rules of Tajweed, combining theoretical learning with extensive practical application.","Approximately 60–70% of lesson time is dedicated to implementing the rules directly through Qur'an recitation, pronunciation correction and individual teacher guidance."],
+   o:"To develop a sound understanding of foundational Tajweed rules and the ability to apply them accurately during Qur'an recitation.", fees:std},
+  {n:"Tajweed Level 2", f:A, kid:1, len:"6 months", book:"Silsilah Tajweed Book 2",
+   intro:["This programme builds upon the knowledge gained in Level 1, allowing students to progress into more advanced Tajweed rules and refine their recitation.","Using the Silsilah Tajweed Book 2, students will deepen their theoretical understanding while dedicating approximately 60–70% of lesson time to practical implementation through Qur'an recitation, individual correction and guided practice."],
+   o:"To strengthen understanding of advanced Tajweed rules and develop greater accuracy, consistency and confidence in applying them during Qur'an recitation.", fees:std},
+  {n:"Hifdh: Qur'an Memorisation Programme", f:A, kid:1, len:"1, 2, 3 or 4 years", book:"Hifdh Planner App", tile:"t-sage",
+   t:"We aim to make every surah you memorise as firm as Surah Al Fatiha. The kind you could recite half asleep.",
+   intro:["Our Hifdh programme follows a distinctive Silsilah Institute approach to memorisation, using specific methods designed to establish strong, lasting retention from day one.","Students are taught how to memorise new portions in a structured way that strengthens their Hifdh from the outset, reducing the need to spend excessive time repeatedly relearning previously memorised portions. This is supported by consistent revision, repetition and individual teacher guidance.","Alongside their lessons, students can purchase the Hifdh Planner App, designed to support their memorisation and revision journey beyond lessons.","Our ultimate aim is to build Hifdh so firmly that students know their memorisation as confidently as they know Surah Al-Fatihah."],
+   durLabel:"Course Duration Options",
+   o:"To develop strong, accurate and lasting Hifdh, building confidence in both new and previously memorised portions.", fees:std},
+  {n:"Arabic Language Programme", f:A, kid:1, len:"Three levels", book:"Al-Arabiyyah Bayna Yadayk series",
+   intro:["This programme is designed for students who wish to develop their Arabic language skills through a structured and practical approach.","Using the Al-Arabiyyah Bayna Yadayk series (Books 1, 2 and 3), students will develop their Arabic vocabulary, reading, writing, listening and comprehension skills.","An important part of the programme is spoken Arabic practice, with students encouraged to communicate, hold conversations and apply what they learn through speaking Arabic during lessons."],
+   durLabel:"Course Structure", durText:"Three levels covering Books 1, 2 and 3.",
+   o:"To develop the ability to understand, speak, read and write Arabic with increasing confidence and fluency.", fees:std},
+  {n:"Nahw and Sarf: Arabic Grammar and Morphology", f:A, kid:1, len:"6 months",
+   intro:["This programme is designed for students who wish to develop a deeper understanding of the Arabic language through the study of grammar (Nahw) and morphology (Sarf).","Students will learn how Arabic words are structured, how sentences are formed, and how changes in word endings affect meaning. They will also explore word patterns, verb conjugations and the formation of different Arabic words.","Through structured learning and practical examples, students will develop the skills needed to understand Arabic more accurately, particularly when studying the Qur'an and Islamic texts."],
+   o:"To build a strong foundation in Arabic grammar and morphology, enabling students to understand how the Arabic language works and develop greater confidence in reading and understanding Arabic texts.", fees:std},
+  {n:"Tajweed and Hifdh Programme", f:A, kid:1, len:"Combined programme", comb:1,
+   intro:["This combined programme allows students to develop their Qur'an memorisation alongside the study and practical application of Tajweed.","Students will work on new memorisation using the distinctive Silsilah Hifdh methods, designed to establish strong retention from day one, while also learning to refine their recitation through the study and application of Tajweed rules.","The programme combines structured memorisation, revision, theoretical learning and practical recitation with individual teacher guidance."],
+   durLabel:"Weekly lessons", durText:"2 × 30 min of Tajweed and 2 × 30 min of Hifdh.",
+   o:"To develop strong, lasting Hifdh alongside accurate and confident Qur'an recitation with Tajweed.", fees:[four]},
+  {n:"Qur'an Fluency and Tajweed Programme", f:A, kid:1, len:"Combined programme", comb:1,
+   intro:["This combined programme is designed for students who can already read the Qur'an but need to strengthen their fluency and accuracy before progressing further in Tajweed.","Students will work on developing smoother recitation, correcting pronunciation errors, improving their application of elongation (Madd) and recognising Qur'anic reading symbols.","Alongside this, they will begin studying Tajweed rules, gradually applying their knowledge directly through Qur'an recitation."],
+   durLabel:"Weekly lessons", durText:"2 × 30 min of Fluency and 2 × 30 min of Tajweed.",
+   o:"To develop fluent, accurate Qur'an reading while building a strong understanding and practical application of Tajweed.", fees:[four]},
+  {n:"Arabic Language and Tajweed Programme", f:A, kid:1, len:"Combined programme", comb:1,
+   intro:["This combined programme allows students to develop their Arabic language skills while studying the rules of Qur'an recitation.","Using the Al-Arabiyyah Bayna Yadayk series, students will develop their vocabulary, reading, writing, listening and speaking skills, with regular opportunities to practise spoken Arabic during lessons.","Alongside this, students will study Tajweed and learn to apply its rules directly through Qur'an recitation."],
+   durLabel:"Weekly lessons", durText:"2 × 30 min of Arabic and 2 × 30 min of Tajweed.",
+   o:"To develop practical Arabic language skills alongside a deeper understanding and application of Tajweed.", fees:[four]},
+  {n:"Ijaza for Hafidhat: Hafs 'an 'Asim", f:"Adult women", spec:1, len:"About 1 year", tile:"t-ivory",
+   t:"Recite the whole Qur'an from memory to an authorised teacher and receive your ijaza.",
+   intro:["This programme is designed for women who have memorised the entire Qur'an and wish to obtain an Ijaza in the recitation of Hafs 'an 'Asim.","Students will recite the entire Qur'an from memory to an authorised teacher, refining their Hifdh, Tajweed and accuracy throughout the recitation.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) back to the Prophet ﷺ."],
+   durLabel:"Course Duration", durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+   o:"To complete the full recitation of the Qur'an from memory and obtain Ijaza in Hafs 'an 'Asim.", fees:[three,four]},
+  {n:"Ijaza in Hafs 'an 'Asim", f:"Adults", spec:1, len:"About 1 year",
+   intro:["This programme is designed for students who wish to obtain Ijaza in the recitation of Hafs 'an 'Asim through a structured course of study and practical recitation.","Students will study the rules and characteristics of the recitation, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to an authorised teacher.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad)."],
+   durLabel:"Course Duration", durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+   o:"To master the recitation of Hafs 'an 'Asim and obtain Ijaza with Sanad.", fees:[three,four]}
 ];
-const PAY = {}; // Stripe payment links, keyed by price, e.g. PAY[52] = "https://buy.stripe.com/..."
+const PAY = {}; // Stripe payment links, keyed by monthly price, e.g. PAY[53] = "https://buy.stripe.com/..."
 const $ = id => document.getElementById(id);
-const wk = w => w[0]===four[0] ? "4 × 30 min (or 2 × 1 hour)" : w[0];
+const wk = (w,p) => p&&p.comb ? "2 × 30 min of each subject" : (w[0]===four[0] ? "4 × 30 min (or 2 × 1 hour)" : w[0]);
 
 $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
-  `<article class="tile ${p.tile}"><span class="label">${p.len}</span><h3>${p.n}</h3><p>${p.o}</p></article>`).join("");
+  `<article class="tile ${p.tile}"><span class="label">${p.len}</span><h3>${p.n.replace(/ \(for beginners\)/,"").replace(/: .*/,"")}</h3><p>${p.t}</p></article>`).join("");
 
-const feeBox = (p,i) => `<div class="feebox"><div class="fhead"><span>Weekly time</span>${p.spec?"":"<span>Qualified</span>"}<span>Specialist</span></div>${p.fees.map(f=>`<div class="frow"><span class="fw">${wk(f)}</span>${p.spec?"":`<span class="fp">£${f[1]}<small>per month</small></span>`}<span class="fp">£${f[2]}<small>per month</small></span></div>`).join("")}<a class="btn cta" href="#enrol" data-pick="${i}" style="width:100%;margin-top:6px">Choose this programme</a></div>`;
+const feeBox = (p,i) => `<div class="feebox"><div class="fhead"><span>Weekly time</span>${p.spec?"":"<span>Qualified</span>"}<span>Specialist</span></div>${p.fees.map(f=>`<div class="frow"><span class="fw">${wk(f,p)}</span>${p.spec?"":`<span class="fp">£${f[1]}<small>per month</small></span>`}<span class="fp">£${f[2]}<small>per month</small></span></div>`).join("")}<a class="btn cta" href="#enrol" data-pick="${i}" style="width:100%;margin-top:6px">Choose this programme</a></div>`;
 $("progList").innerHTML = programmes.map((p,i) =>
-  `<article class="prow" id="prog-${i}" data-adults="${p.f.includes("Adult")?1:0}" data-kids="${p.kid?1:0}">
+  `<article class="prow" id="prog-${i}" data-adults="${p.f.includes("Adult")?1:0}" data-kids="${p.kid||p.f==="Kids"?1:0}">
    <div class="k"><span>${p.f}</span><h3>${p.n}</h3><span class="plen">${p.len}</span></div>
-   <div style="display:grid;gap:14px"><p class="outcome">${p.o}</p><span class="label">What you walk away with</span><ul class="list win">${p.win.map(l=>`<li>${l}</li>`).join("")}</ul><details class="more"><summary>What you learn</summary><ul class="list">${p.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a>, available in our shop</p>`:""}</div>
+   <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.intro.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.work?`<span class="label">${p.workLabel}</span><ul class="list">${p.work.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>`:""}${p.tail?`<p class="bookline">${p.tail}</p>`:""}${p.durText?`<p class="bookline"><b>${p.durLabel}:</b> ${p.durText}</p>`:(p.durLabel?`<p class="bookline"><b>${p.durLabel}:</b> ${p.len}.</p>`:`<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>`)}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a>, available in our shop</p>`:""}</div>
    ${feeBox(p,i)}</article>`).join("");
 document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b){ const sel=$("fProg"); if(sel) sel.value = programmes[b.dataset.pick].n; } });
 
 $("feeRows").innerHTML = programmes.map(p => p.fees.map((f,i) =>
-  `<tr><td>${i?"":p.n}</td><td data-l="For">${i?"":p.f}</td><td data-l="Duration">${i?"":p.len}</td><td data-l="Weekly time">${wk(f)}</td><td data-l="Qualified" class="money">${p.spec?"Not available":"£"+f[1]}</td><td data-l="Specialist" class="money">£${f[2]}</td></tr>`).join("")).join("");
+  `<tr><td>${i?"":p.n}</td><td data-l="For">${i?"":p.f}</td><td data-l="Duration">${i?"":p.len}</td><td data-l="Weekly time">${wk(f,p)}</td><td data-l="Qualified" class="money">${p.spec?"Not available":"£"+f[1]}</td><td data-l="Specialist" class="money">£${f[2]}</td></tr>`).join("")).join("");
 
 const books = [
-  {n:"Silsilah Qa'idah Book", c:"c-olive", t:"Qa'idah", soon:1, prog:"Qa'idah Programme", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson."},
-  {n:"Silsilah Tajweed Book 1", c:"c-earth", t:"Tajweed 1", soon:1, prog:"Beginner Tajweed", d:"The foundations of Tajweed, taught alongside recitation, so every rule is practised and not just memorised."},
-  {n:"Silsilah Tajweed Book 2", c:"c-sage", t:"Tajweed 2", soon:1, prog:"Beginner Tajweed", d:"Builds on Book 1, taking students further into the rules and how to apply them in their own recitation."},
+  {n:"Silsilah Qa'idah Book", c:"c-olive", t:"Qa'idah", soon:1, prog:"Qa'idah and Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson."},
+  {n:"Silsilah Tajweed Book 1", c:"c-earth", t:"Tajweed 1", soon:1, prog:"Tajweed Level 1", d:"The foundations of Tajweed, taught alongside recitation, so every rule is practised and not just memorised."},
+  {n:"Silsilah Tajweed Book 2", c:"c-sage", t:"Tajweed 2", soon:1, prog:"Tajweed Level 2", d:"Builds on Book 1, taking students further into the rules and how to apply them in their own recitation."},
   {n:"Hifdh Planner App", app:1, price:"£27", prog:"Hifdh Programme", d:"Plan new memorisation and revision in one place, so old pages are never lost."}
 ];
 $("bookList").innerHTML = books.map(b => `<article class="book">${b.app?`<div class="phone"><div><img src="logo_ivory.png" alt=""><b>Hifdh Planner</b></div></div>`:`<div class="cover ${b.c}"><img src="${b.c==="c-sage"?"logo_green.png":"logo_ivory.png"}" alt=""><b>${b.t}</b><i>Silsilah Institute</i></div>`}<span class="label">${b.prog}</span><h3>${b.n}</h3><p>${b.d}</p><div class="bprice">${b.soon?'<span class="soon">Coming soon</span><a class="btn line wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Notify me</a>':'<span>'+b.price+'</span><a class="btn cta wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Order</a>'}</div></article>`).join("");
@@ -629,8 +646,8 @@ $("bookList").innerHTML = books.map(b => `<article class="book">${b.app?`<div cl
 const policies = ["One fixed monthly fee, paid before the month begins.","Up to 2 reschedules a month with 24 hours' notice, taken within the same month.","Lessons missed without notice cannot be made up or refunded.","Teacher cancellations are always made up.","Closed for Eid al Fitr and Eid al Adha, which are included in the fee.","Holidays: 1 week's notice. Pay 50% to hold your slot, for up to 4 weeks per break and 8 weeks a year.","Leaving: one full month's notice. If leaving within the first 3 months, the final bill is worked out per lesson."];
 $("policyList").innerHTML = policies.map(x=>`<li>${x}</li>`).join("");
 
-const kidsCopy = {"Qa'idah Programme":"Reading from the Mushaf on their own, with every letter right from the start.","Qur'an Reading and Fluency":"Reading smoothly and confidently, without stopping on every word.","Beginner Tajweed":"Knowing the rules and using them every time they read.","Hifdh Programme":"Surahs as firm as Al Fatiha, revised gently every day.","Arabic Language Programme":"Reading simple Arabic and starting to speak it.","Al Arabiyyah Bayna Yadayk 1, 2 and 3":"Understanding and speaking Arabic, one book at a time.","Nahw and Sarf":"Seeing how the words of the Qur'an are built."};
-$("kidsList").innerHTML = programmes.map((p,i)=>[p,i]).filter(x=>x[0].kid).map(([p,i]) => `<a class="kcard" href="#programmes" data-go="${i}"><span class="label">${p.len.replace(" pathway","")}</span><h3 class="hand">${p.n.replace(" Programme","").replace(" 1, 2 and 3","").toLowerCase()}</h3><p>${kidsCopy[p.n]}</p><span style="font:600 13px Manrope,sans-serif;color:#5b6150">from £${p.fees[0][1]} a month</span><span class="kmore">see details</span></a>`).join("");
+const kidsCopy = {"Qa'idah and Qur'an Reading Foundations":"Starting from the very basics, then reading from the Mushaf on their own.","Qur'an Reading and Fluency Development":"Reading smoothly and confidently, without stopping on every word.","Tajweed Level 1 (for beginners)":"Knowing the rules and using them every time they read.","Tajweed Level 2":"Moving on to more advanced rules, with practice in every lesson.","Hifdh: Qur'an Memorisation Programme":"Surahs as firm as Al Fatiha, revised gently every day.","Arabic Language Programme":"Reading, writing and speaking Arabic, one level at a time.","Nahw and Sarf: Arabic Grammar and Morphology":"Seeing how the words of the Qur'an are built.","Tajweed and Hifdh Programme":"Memorising and reciting correctly, side by side.","Qur'an Fluency and Tajweed Programme":"Smoother reading while starting the rules of Tajweed.","Arabic Language and Tajweed Programme":"Learning Arabic alongside the rules of recitation."};
+$("kidsList").innerHTML = programmes.map((p,i)=>[p,i]).filter(x=>x[0].kid||x[0].f==="Kids").map(([p,i]) => `<a class="kcard" href="#programmes" data-go="${i}"><span class="label">${p.len}</span><h3 class="hand">${p.n.replace(/: .*/,"").replace(" Programme","").replace(" (for beginners)","").toLowerCase()}</h3><p>${kidsCopy[p.n]}</p><span style="font:600 13px Manrope,sans-serif;color:#5b6150">from £${p.fees[0][1]} a month</span><span class="kmore">see details</span></a>`).join("");
 const teachers = ["Ustadha Khadija","Ustadha Safa","Ustadha Maryam","Ustadha Reem","Ustadh Muhammad"];
 const tones = ["t-olive","t-sage","t-ivory","t-earth","t-olive"];
 $("teachList").innerHTML = teachers.map((t,i) => `<div class="tile ${tones[i]}"><span class="label">Teacher</span><h3>${t}</h3></div>`).join("");
