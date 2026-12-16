@@ -158,6 +158,37 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .seg input:focus-visible+span{outline:2px solid var(--earth);outline-offset:2px}
 .err{color:#8c3a2a;font-size:14.5px;display:none}
 .done{display:none}
+.tiergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:12px;row-gap:6px;padding:18px 16px 16px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.55);cursor:pointer;text-align:left}
+.tier.quiet{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);gap:4px;padding:13px 16px;background:transparent}
+.tier input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;overflow:hidden}
+.tier-k{grid-column:1;align-self:end;font:600 10.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--earth)}
+.tier-name{grid-column:1 / -1;font:500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
+.tier-from{grid-column:2;grid-row:1;align-self:end;white-space:nowrap;font:700 12.5px Manrope,sans-serif;color:var(--olive)}
+.tier-copy{grid-column:1 / -1;font:400 14.5px/1.55 Mulish,sans-serif;color:var(--muted)}
+.tier.quiet .tier-name{font:600 15px/1.4 Manrope,sans-serif;color:var(--ink)}
+.tier:hover{border-color:rgba(62,79,58,.55)}
+.tier:has(input:focus-visible){outline:2px solid var(--earth);outline-offset:3px}
+.tier:has(input:checked){background:var(--grain),var(--olive);border-color:var(--olive)}
+.tier:has(input:checked) .tier-k{color:var(--sand)}
+.tier:has(input:checked) .tier-name,.tier:has(input:checked) .tier-from{color:var(--ivory)}
+.tier:has(input:checked) .tier-copy{color:#dfdccd}
+.tier.spec:has(input:checked){background:var(--grain),var(--earth);border-color:var(--earth)}
+.tier.quiet:has(input:checked){background:rgba(255,255,255,.7);border-color:var(--olive);box-shadow:inset 3px 0 0 var(--olive)}
+.tier.quiet:has(input:checked) .tier-name{color:var(--olive)}
+.tier.quiet:has(input:checked) .tier-copy{color:var(--muted)}
+.feepreview{background:var(--grain),#f1ece3;border:1px solid var(--line);padding:16px 18px;display:grid;gap:6px}
+.feepreview[hidden],.doneprice[hidden],.donemeta[hidden],#paySend[hidden]{display:none !important}
+.feeamt,.doneprice{font:500 42px/1 "Cormorant Garamond",Georgia,serif}
+.feeamt{color:var(--olive)}
+.feeamt small,.doneprice small{display:block;margin-top:6px;font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.feeamt small{color:var(--muted)}
+.feepreview p{color:var(--muted);font-size:15px}
+.doneprice{color:var(--ivory)}
+.doneprice small,.donemeta{color:var(--sand)}
+.donemeta{font:600 13px Manrope,sans-serif}
+#paySend{width:100%;line-height:1.45;padding:15px 18px;letter-spacing:.12em;text-align:center;white-space:normal}
+@media(max-width:720px){.tiergrid{grid-template-columns:minmax(0,1fr)}.tier-name{font-size:28px}.tier.quiet .tier-name{font-size:15px}}
 .side{display:grid;gap:14px}
 .side .tile{justify-items:start;text-align:left;padding:36px 32px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -496,24 +527,25 @@ footer .col{display:grid;gap:10px;align-content:start}
               <label class="f" for="fStudent"><span>Student's name and age</span><input id="fStudent" name="student"></label>
               <label class="f" for="fProg"><span>Programme</span><select id="fProg" name="programme" required></select></label>
             </div>
-            <div class="f"><span class="lab">Teacher</span>
-              <div class="seg" role="radiogroup">
-                <label><input type="radio" name="level" value="Qualified Teacher" checked><span>Qualified</span></label>
-                <label><input type="radio" name="level" value="Specialist Teacher"><span>Specialist</span></label>
-                <label><input type="radio" name="level" value="Not sure yet"><span>Not sure yet</span></label>
-              </div>
+            <!-- Teacher tier wording lives only in TEACHER_COPY, in the script at the bottom of this file. -->
+            <div class="f" id="tierField">
+              <span class="lab" id="tierLabel">Teacher</span>
+              <div class="tiergrid" id="tierGrid" role="radiogroup" aria-labelledby="tierLabel"></div>
             </div>
-            <label class="f" for="fWeek"><span>Weekly lesson time</span><select id="fWeek" name="weekly"><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select></label>
+            <label class="f" for="fWeek"><span>Weekly lesson time</span><select id="fWeek" name="weekly"><option value="">Choose weekly time</option><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select></label>
+            <div class="feepreview" id="feePreview" hidden aria-live="polite"></div>
             <label class="f" for="fTimes"><span>Preferred days and times</span><input id="fTimes" name="times"></label>
             <label class="f" for="fNotes"><span>Current level and goals</span><textarea id="fNotes" name="notes"></textarea></label>
-            <p class="err" id="fErr" role="alert">Please add your name, WhatsApp number and a programme.</p>
+            <p class="err" id="fErr" role="alert">Please add your name, WhatsApp number, a programme, a teacher and a weekly time.</p>
             <div class="acts"><button class="btn cta" type="submit">Send enrolment</button></div>
           </form>
           <div class="done tile t-olive" id="done" role="status">
-            <span class="label">Almost done</span>
+            <span class="label" id="doneLabel">Almost done</span>
             <h3>JazakumAllahu khayran</h3>
-            <p>Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.</p>
-            <a class="btn ivory" id="paySend" href="#" target="_blank" rel="noopener" style="display:none;width:100%"></a>
+            <p class="doneprice" id="donePrice" hidden></p>
+            <p class="donemeta" id="doneMeta" hidden></p>
+            <p id="doneText">Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.</p>
+            <a class="btn ivory" id="paySend" target="_blank" rel="noopener" hidden>Pay now and secure your place</a>
             <div class="acts" style="justify-content:center"><a class="btn ivory" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="again">Edit details</button></div>
           </div>
         </div>
@@ -622,8 +654,52 @@ const programmes = [
    durLabel:"Course Duration", durText:"Approximately 1 year per Qira'ah, with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
    o:"To master the recitation of the chosen Qira'ah and obtain Ijaza with Sanad.", fees:[three,four]}
 ];
-const PAY = {}; // Stripe payment links, keyed by monthly price, e.g. PAY[53] = "https://buy.stripe.com/..."
+/* ============================================================
+   TEACHER TIER COPY
+   Edit the wording here. The enrolment form reads these titles,
+   from-prices and descriptions from this object only.
+   ============================================================ */
+const TEACHER_COPY = {
+  qualified: {
+    value: "Qualified Teacher",
+    title: "Qualified Teacher",
+    from: "from £53/month",
+    text: "Trained and experienced Qur'an teacher. Ideal for beginners, Qa'idah and reading foundations, step-by-step Tajweed, and children."
+  },
+  specialist: {
+    value: "Specialist Teacher",
+    title: "Specialist Teacher",
+    from: "from £70/month",
+    text: "Holds an ijazah. For students refining their recitation or working towards ijazah. Ijazah programmes are Specialist only."
+  },
+  unsure: {
+    value: "Not sure, please recommend",
+    title: "Not sure, please recommend",
+    text: "We'll recommend the right teacher after reading your details."
+  }
+};
+/* Stripe payment links: one-off payments for the month.
+   Keyed by teacher tier and weekly lesson plan, never by price.
+   £105 is both Qualified 4×30 and Specialist 3×30, with different links. */
+const PAY = {
+  qualified: {
+    "2x30": "https://buy.stripe.com/eVq3co4PubWAcTq2z03ks08",
+    "3x30": "https://buy.stripe.com/5kQ00cbdS2m0g5Cb5w3ks0a",
+    "4x30": "https://buy.stripe.com/5kQ6oAa9Od0EbPm2z03ks0c"
+  },
+  specialist: {
+    "2x30": "https://buy.stripe.com/eVq3cogyc8KobPma1s3ks09",
+    "3x30": "https://buy.stripe.com/3cI7sEa9O5yc6v25Lc3ks0b",
+    "4x30": "https://buy.stripe.com/28EeV695K5yc06E3D43ks0d"
+  }
+};
+const tierCard = (key, extra) => {
+  const t = TEACHER_COPY[key];
+  const head = t.from ? `<span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span>` : `<span class="tier-name">${t.title}</span>`;
+  return `<label class="tier${extra||""}"><input type="radio" name="level" value="${t.value}">${head}<span class="tier-copy">${t.text}</span></label>`;
+};
 const $ = id => document.getElementById(id);
+$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + tierCard("unsure"," quiet");
 const wk = (w,p) => p&&p.comb ? "2 × 30 min of each subject" : (w[0]===four[0] ? "4 × 30 min (or 2 × 1 hour)" : w[0]);
 
 $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
@@ -635,7 +711,7 @@ $("progList").innerHTML = programmes.map((p,i) =>
    <div class="k"><span>${p.f}</span><h3>${p.n}</h3><span class="plen">${p.len}</span></div>
    <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.intro.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.work?`<span class="label">${p.workLabel}</span><ul class="list">${p.work.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>`:""}${p.tail?`<p class="bookline">${p.tail}</p>`:""}${p.durText?`<p class="bookline"><b>${p.durLabel}:</b> ${p.durText}</p>`:(p.durLabel?`<p class="bookline"><b>${p.durLabel}:</b> ${p.len}.</p>`:`<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>`)}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a>, available in our shop</p>`:""}</div>
    ${feeBox(p,i)}</article>`).join("");
-document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b){ const sel=$("fProg"); if(sel) sel.value = programmes[b.dataset.pick].n; } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b){ const sel=$("fProg"); if(sel){ sel.value = programmes[b.dataset.pick].n; sel.dispatchEvent(new Event("change",{bubbles:true})); } } });
 
 $("feeRows").innerHTML = programmes.map(p => p.fees.map((f,i) =>
   `<tr><td>${i?"":p.n}</td><td data-l="For">${i?"":p.f}</td><td data-l="Duration">${i?"":p.len}</td><td data-l="Weekly time">${wk(f,p)}</td><td data-l="Qualified" class="money">${p.spec?"Not available":"£"+f[1]}</td><td data-l="Specialist" class="money">£${f[2]}</td></tr>`).join("")).join("");
@@ -697,25 +773,87 @@ const show = () => {
 addEventListener("hashchange", show); show();
 $("menuBtn").addEventListener("click", () => { const o = $("nav").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", o); });
 
+const planKey = weekly => !weekly ? "" : weekly.startsWith("2 ") ? "2x30" : weekly.startsWith("3 ") ? "3x30" : weekly.startsWith("4 ") ? "4x30" : "";
+const tierKey = level => !level ? "" : level.startsWith("Qualified") ? "qualified" : level.startsWith("Specialist") ? "specialist" : "";
+const planRows = {"2x30":two,"3x30":three,"4x30":four};
+const planLabel = key => key==="4x30" ? "4 × 30 min (or 2 × 1 hour)" : planRows[key][0];
+function enrolmentOffer(programmeName, weekly, level){
+  const tier = tierKey(level), key = planKey(weekly), row = planRows[key];
+  const base = {tier, key, tierLabel: tier ? TEACHER_COPY[tier].title : "", planLabel: key ? planLabel(key) : ""};
+  if(!level || !weekly) return {...base, price:0, href:"", kind:"incomplete"};
+  if(!tier || !key) return {...base, price:0, href:"", kind:!tier && !key ? "unsure" : !tier ? "unsure-teacher" : "unsure-plan"};
+  const price = row[tier==="qualified" ? 1 : 2];
+  const href = PAY[tier][key];
+  const prog = programmes.find(x => x.n===programmeName);
+  if(!programmeName) return {...base, price, href:"", kind:"need-programme"};
+  if(!prog) return {...base, price:0, href:"", kind:"quote"};
+  if(prog.spec && tier==="qualified") return {...base, price:0, href:"", kind:"spec-only"};
+  if(!prog.fees.some(x => x[0]===row[0])) return {...base, price:0, href:"", kind:"other-plan", options:prog.fees.map(x => x[0]===four[0] ? planLabel("4x30") : x[0])};
+  return {...base, price, href, kind:"pay"};
+}
 const form = $("enrolForm");
+const chosenLevel = () => { const el = form.querySelector('input[name="level"]:checked'); return el ? el.value : ""; };
+function paintFee(){
+  const box = $("feePreview");
+  const offer = enrolmentOffer($("fProg").value, $("fWeek").value, chosenLevel());
+  if(offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  if(offer.kind==="pay" || offer.kind==="need-programme") box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`;
+  else if(offer.kind==="unsure" || offer.kind==="unsure-teacher") box.innerHTML = `<p>${TEACHER_COPY.unsure.text} Send your details on WhatsApp and we will confirm the fee.</p>`;
+  else if(offer.kind==="unsure-plan") box.innerHTML = `<p>We will suggest a weekly time and confirm the fee with you.</p>`;
+  else if(offer.kind==="spec-only") box.innerHTML = `<p>Ijazah programmes are taught by a Specialist Teacher only.</p>`;
+  else if(offer.kind==="other-plan") box.innerHTML = `<p>This programme is offered as ${offer.options.join(" or ")} a week.</p>`;
+  else box.innerHTML = `<p>We will confirm the monthly fee for this programme with you.</p>`;
+}
+form.addEventListener("change", paintFee);
+const enrolLines = (f, intro) => [intro,"",
+  "Name: "+f.name, "WhatsApp: "+f.phone, f.email?"Email: "+f.email:"", f.country?"Country: "+f.country:"",
+  "Student: "+f.who+(f.student?" ("+f.student+")":""), "Programme: "+f.programme, "Teacher: "+f.level, "Weekly time: "+f.weekly,
+  f.times?"Preferred times: "+f.times:"", f.notes?"Level and goals: "+f.notes:""].filter(Boolean).join("\n");
+const stripeHref = (href, f) => {
+  const url = new URL(href);
+  if(f.email && f.email.includes("@")) url.searchParams.set("prefilled_email", f.email.trim());
+  const ref = (f.name+"-"+f.phone).replace(/[^A-Za-z0-9_-]/g,"").slice(0,180);
+  if(ref) url.searchParams.set("client_reference_id", ref);
+  return url.toString();
+};
 form.addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
-  if(!f.name.trim() || !f.phone.trim() || !f.programme){ $("fErr").style.display="block"; return; }
+  if(!f.name.trim() || !f.phone.trim() || !f.programme || !f.level || !f.weekly){ $("fErr").style.display="block"; return; }
   $("fErr").style.display="none";
-  const msg = ["Assalamu alaikum, I would like to enrol at Silsilah Institute.","",
-    "Name: "+f.name, "WhatsApp: "+f.phone, f.email?"Email: "+f.email:"", f.country?"Country: "+f.country:"",
-    "Student: "+f.who+(f.student?" ("+f.student+")":""), "Programme: "+f.programme, "Teacher: "+f.level, "Weekly time: "+f.weekly,
-    f.times?"Preferred times: "+f.times:"", f.notes?"Level and goals: "+f.notes:""].filter(Boolean).join("\n");
-  $("waSend").href = waLink(msg);
-  const prog = programmes.find(x=>x.n===f.programme);
-  const row = prog && (f.weekly.startsWith("2 ") ? two : f.weekly.startsWith("3 ") ? three : f.weekly.startsWith("4 ") ? four : null);
-  const lvl = f.level.startsWith("Qualified") ? 1 : f.level.startsWith("Specialist") ? 2 : 0;
-  const price = prog && row && lvl && prog.fees.some(x=>x[0]===row[0]) && !(prog.spec && lvl===1) ? row[lvl] : 0;
+  const offer = enrolmentOffer(f.programme, f.weekly, f.level);
   const pay = $("paySend");
-  if(price && PAY[price]){ pay.href = PAY[price]; pay.textContent = "Pay £"+price+" per month and secure your place"; pay.style.display="flex"; }
-  else pay.style.display="none";
+  const canPay = offer.kind==="pay" && offer.href;
+  $("done").classList.toggle("is-pay", canPay);
+  $("waSend").href = waLink(enrolLines(f, "Assalamu alaikum, I would like to enrol at Silsilah Institute."));
+  $("waSend").className = canPay ? "btn ghost" : "btn ivory";
+  if(canPay){
+    pay.href = stripeHref(offer.href, f);
+    pay.dataset.wa = waLink(enrolLines(f, "Assalamu alaikum, I would like to enrol at Silsilah Institute. I am paying £"+offer.price+" now to secure my place."));
+    pay.hidden = false;
+    $("doneLabel").textContent = "Secure your place";
+    $("donePrice").hidden = false;
+    $("donePrice").innerHTML = "£"+offer.price+"<small>per month</small>";
+    $("doneMeta").hidden = false;
+    $("doneMeta").textContent = offer.tierLabel+" · "+offer.planLabel;
+    $("doneText").textContent = "Pay now to secure your place for this month. This also opens WhatsApp with your details, so we know the payment is yours.";
+  }else{
+    pay.hidden = true;
+    pay.removeAttribute("href");
+    pay.dataset.wa = "";
+    $("doneLabel").textContent = "Almost done";
+    $("donePrice").hidden = true;
+    $("doneMeta").hidden = true;
+    $("doneText").textContent = "Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.";
+  }
   form.style.display="none"; $("done").style.display="grid";
+  $("done").scrollIntoView({block:"start"});
+});
+$("paySend").addEventListener("click", () => {
+  const wa = $("paySend").dataset.wa;
+  if(wa){ window.open(wa, "_blank", "noopener"); $("waSend").href = wa; }
+  $("doneText").textContent = "Payment page opened. If WhatsApp did not open, send your details below so we can match the payment to you.";
 });
 $("again").addEventListener("click", () => { $("done").style.display="none"; form.style.display="grid"; });
 }
