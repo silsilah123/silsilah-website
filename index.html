@@ -158,27 +158,39 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .seg input:focus-visible+span{outline:2px solid var(--earth);outline-offset:2px}
 .err{color:#8c3a2a;font-size:14.5px;display:none}
 .done{display:none}
-.tiergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:12px;row-gap:6px;padding:18px 16px 16px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.55);cursor:pointer;text-align:left}
-.tier.quiet{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);gap:4px;padding:13px 16px;background:transparent}
+.tiergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:12px;row-gap:6px;padding:18px 16px 16px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.55);text-align:left}
+.tier.quiet{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);gap:4px;padding:13px 16px;background:transparent;cursor:pointer}
+.tier-hit{display:contents;cursor:pointer}
 .tier input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;overflow:hidden}
+.tier-k,.tier-name,.tier-from,.tier-copy{cursor:pointer}
 .tier-k{grid-column:1;align-self:end;font:600 10.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--earth)}
 .tier-name{grid-column:1 / -1;font:500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
 .tier-from{grid-column:2;grid-row:1;align-self:end;white-space:nowrap;font:700 12.5px Manrope,sans-serif;color:var(--olive)}
 .tier-copy{grid-column:1 / -1;font:400 14.5px/1.55 Mulish,sans-serif;color:var(--muted)}
+.tier-more{grid-column:1 / -1;justify-self:start;margin:2px 0 0;padding:4px 0;min-height:32px;background:none;border:0;font:600 13px Manrope,sans-serif;color:var(--earth);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tier-more:hover{color:var(--olive)}
+.tier-more:focus-visible{outline:2px solid var(--earth);outline-offset:3px}
+.tier-full{grid-column:1 / -1;display:grid;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.tier-full p{margin:0;font:400 14.5px/1.6 Mulish,sans-serif;color:var(--muted)}
+.tier-note{grid-column:1 / -1;margin:2px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .tier.quiet .tier-name{font:600 15px/1.4 Manrope,sans-serif;color:var(--ink)}
 .tier:hover{border-color:rgba(62,79,58,.55)}
 .tier:has(input:focus-visible){outline:2px solid var(--earth);outline-offset:3px}
 .tier:has(input:checked){background:var(--grain),var(--olive);border-color:var(--olive)}
 .tier:has(input:checked) .tier-k{color:var(--sand)}
 .tier:has(input:checked) .tier-name,.tier:has(input:checked) .tier-from{color:var(--ivory)}
-.tier:has(input:checked) .tier-copy{color:#dfdccd}
+.tier:has(input:checked) .tier-copy,.tier:has(input:checked) .tier-full p{color:#dfdccd}
+.tier:has(input:checked) .tier-more{color:var(--sand)}
+.tier:has(input:checked) .tier-more:hover{color:var(--ivory)}
+.tier:has(input:checked) .tier-full{border-top-color:rgba(236,230,219,.28)}
 .tier.spec:has(input:checked){background:var(--grain),var(--earth);border-color:var(--earth)}
 .tier.quiet:has(input:checked){background:rgba(255,255,255,.7);border-color:var(--olive);box-shadow:inset 3px 0 0 var(--olive)}
 .tier.quiet:has(input:checked) .tier-name{color:var(--olive)}
 .tier.quiet:has(input:checked) .tier-copy{color:var(--muted)}
 .feepreview{background:var(--grain),#f1ece3;border:1px solid var(--line);padding:16px 18px;display:grid;gap:6px}
-.feepreview[hidden],.doneprice[hidden],.donemeta[hidden],#paySend[hidden]{display:none !important}
+.feepreview[hidden],.doneprice[hidden],.donemeta[hidden],#paySend[hidden],.tier-full[hidden],.paynote[hidden]{display:none !important}
+.paynote{margin:0;font-size:14.5px;line-height:1.5;color:#dfdccd}
 .feeamt,.doneprice{font:500 42px/1 "Cormorant Garamond",Georgia,serif}
 .feeamt{color:var(--olive)}
 .feeamt small,.doneprice small{display:block;margin-top:6px;font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
@@ -546,6 +558,7 @@ footer .col{display:grid;gap:10px;align-content:start}
             <p class="donemeta" id="doneMeta" hidden></p>
             <p id="doneText">Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.</p>
             <a class="btn ivory" id="paySend" target="_blank" rel="noopener" hidden>Pay now and secure your place</a>
+            <p class="paynote" id="payNote" hidden>Still have questions? Message us on WhatsApp</p>
             <div class="acts" style="justify-content:center"><a class="btn ivory" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="again">Edit details</button></div>
           </div>
         </div>
@@ -657,26 +670,38 @@ const programmes = [
 /* ============================================================
    TEACHER TIER COPY
    Edit the wording here. The enrolment form reads these titles,
-   from-prices and descriptions from this object only.
+   from-prices, short summaries, full descriptions and the note
+   from this object only.
    ============================================================ */
 const TEACHER_COPY = {
   qualified: {
     value: "Qualified Teacher",
     title: "Qualified Teacher",
     from: "from £53/month",
-    text: "Trained and experienced Qur'an teacher. Ideal for beginners, Qa'idah and reading foundations, step-by-step Tajweed, and children."
+    summary: "Experienced Qur'an educators, well advanced in their Ijazah studies. Many are Hafizaat with 5–10 years of teaching.",
+    more: [
+      "Our Qualified Teachers are knowledgeable and experienced Qur'an educators with a strong foundation in Tajweed and Qur'anic recitation.",
+      "They have a thorough understanding of Tajweed rules and their practical application, and are already well advanced in their formal Ijazah studies, with many approaching completion of the Ijazah process.",
+      "Many are also Hafizaat, having memorised the entire Qur'an, and generally have around 5–10 years of teaching experience."
+    ]
   },
   specialist: {
     value: "Specialist Teacher",
     title: "Specialist Teacher",
     from: "from £70/month",
-    text: "Holds an ijazah. For students refining their recitation or working towards ijazah. Ijazah programmes are Specialist only."
+    summary: "Ijazah-certified Qur'an educators with 10–30 years of teaching. Some hold Ijazahs in all ten Qira'at.",
+    more: [
+      "Our Specialist Teachers are highly experienced Qur'an educators who have already obtained formal Ijazah in Qur'anic recitation, having completed the process of having their recitation verified through an established chain of transmission.",
+      "They generally have between 10–30 years of teaching experience, alongside advanced qualifications and extensive expertise in Tajweed and Qur'anic recitation.",
+      "Some of our Specialist Teachers hold multiple Ijazahs, including specialist qualifications across the ten Qira'at. We even have teachers who hold all ten Qira'at Ijazahs."
+    ]
   },
   unsure: {
     value: "Not sure, please recommend",
     title: "Not sure, please recommend",
     text: "We'll recommend the right teacher after reading your details."
-  }
+  },
+  note: "Both categories offer high-quality Qur'an education, with the distinction being the level of formal Ijazah certification, years of teaching experience and depth of specialisation. Our aim is to provide students with access to excellent teachers at different stages of formal certification and experience, according to their individual learning goals."
 };
 /* Stripe payment links: one-off payments for the month.
    Keyed by teacher tier and weekly lesson plan, never by price.
@@ -695,11 +720,22 @@ const PAY = {
 };
 const tierCard = (key, extra) => {
   const t = TEACHER_COPY[key];
-  const head = t.from ? `<span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span>` : `<span class="tier-name">${t.title}</span>`;
-  return `<label class="tier${extra||""}"><input type="radio" name="level" value="${t.value}">${head}<span class="tier-copy">${t.text}</span></label>`;
+  if(!t.from) return `<label class="tier quiet"><input type="radio" name="level" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
+  const id = "tierMore-"+key;
+  return `<div class="tier${extra||""}"><label class="tier-hit"><input type="radio" name="level" value="${t.value}"><span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span><span class="tier-copy">${t.summary}</span></label><button type="button" class="tier-more" aria-expanded="false" aria-controls="${id}">Read more</button><div class="tier-full" id="${id}" hidden>${t.more.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
 };
 const $ = id => document.getElementById(id);
-$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + tierCard("unsure"," quiet");
+$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + `<p class="tier-note">${TEACHER_COPY.note}</p>` + tierCard("unsure");
+$("tierGrid").addEventListener("click", e => {
+  const btn = e.target.closest(".tier-more");
+  if(!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const open = btn.getAttribute("aria-expanded")==="true";
+  btn.setAttribute("aria-expanded", open ? "false" : "true");
+  document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
+  btn.textContent = open ? "Read more" : "Read less";
+});
 const wk = (w,p) => p&&p.comb ? "2 × 30 min of each subject" : (w[0]===four[0] ? "4 × 30 min (or 2 × 1 hour)" : w[0]);
 
 $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
@@ -784,11 +820,7 @@ function enrolmentOffer(programmeName, weekly, level){
   if(!tier || !key) return {...base, price:0, href:"", kind:!tier && !key ? "unsure" : !tier ? "unsure-teacher" : "unsure-plan"};
   const price = row[tier==="qualified" ? 1 : 2];
   const href = PAY[tier][key];
-  const prog = programmes.find(x => x.n===programmeName);
   if(!programmeName) return {...base, price, href:"", kind:"need-programme"};
-  if(!prog) return {...base, price:0, href:"", kind:"quote"};
-  if(prog.spec && tier==="qualified") return {...base, price:0, href:"", kind:"spec-only"};
-  if(!prog.fees.some(x => x[0]===row[0])) return {...base, price:0, href:"", kind:"other-plan", options:prog.fees.map(x => x[0]===four[0] ? planLabel("4x30") : x[0])};
   return {...base, price, href, kind:"pay"};
 }
 const form = $("enrolForm");
@@ -800,10 +832,7 @@ function paintFee(){
   box.hidden = false;
   if(offer.kind==="pay" || offer.kind==="need-programme") box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`;
   else if(offer.kind==="unsure" || offer.kind==="unsure-teacher") box.innerHTML = `<p>${TEACHER_COPY.unsure.text} Send your details on WhatsApp and we will confirm the fee.</p>`;
-  else if(offer.kind==="unsure-plan") box.innerHTML = `<p>We will suggest a weekly time and confirm the fee with you.</p>`;
-  else if(offer.kind==="spec-only") box.innerHTML = `<p>Ijazah programmes are taught by a Specialist Teacher only.</p>`;
-  else if(offer.kind==="other-plan") box.innerHTML = `<p>This programme is offered as ${offer.options.join(" or ")} a week.</p>`;
-  else box.innerHTML = `<p>We will confirm the monthly fee for this programme with you.</p>`;
+  else box.innerHTML = `<p>We will suggest a weekly time and confirm the fee with you.</p>`;
 }
 form.addEventListener("change", paintFee);
 const enrolLines = (f, intro) => [intro,"",
@@ -828,20 +857,19 @@ form.addEventListener("submit", e => {
   $("done").classList.toggle("is-pay", canPay);
   $("waSend").href = waLink(enrolLines(f, "Assalamu alaikum, I would like to enrol at Silsilah Institute."));
   $("waSend").className = canPay ? "btn ghost" : "btn ivory";
+  $("payNote").hidden = !canPay;
   if(canPay){
     pay.href = stripeHref(offer.href, f);
-    pay.dataset.wa = waLink(enrolLines(f, "Assalamu alaikum, I would like to enrol at Silsilah Institute. I am paying £"+offer.price+" now to secure my place."));
     pay.hidden = false;
     $("doneLabel").textContent = "Secure your place";
     $("donePrice").hidden = false;
     $("donePrice").innerHTML = "£"+offer.price+"<small>per month</small>";
     $("doneMeta").hidden = false;
     $("doneMeta").textContent = offer.tierLabel+" · "+offer.planLabel;
-    $("doneText").textContent = "Pay now to secure your place for this month. This also opens WhatsApp with your details, so we know the payment is yours.";
+    $("doneText").textContent = "Pay now to secure your place for this month.";
   }else{
     pay.hidden = true;
     pay.removeAttribute("href");
-    pay.dataset.wa = "";
     $("doneLabel").textContent = "Almost done";
     $("donePrice").hidden = true;
     $("doneMeta").hidden = true;
@@ -851,9 +879,7 @@ form.addEventListener("submit", e => {
   $("done").scrollIntoView({block:"start"});
 });
 $("paySend").addEventListener("click", () => {
-  const wa = $("paySend").dataset.wa;
-  if(wa){ window.open(wa, "_blank", "noopener"); $("waSend").href = wa; }
-  $("doneText").textContent = "Payment page opened. If WhatsApp did not open, send your details below so we can match the payment to you.";
+  $("doneText").textContent = "Payment page opened in a new tab.";
 });
 $("again").addEventListener("click", () => { $("done").style.display="none"; form.style.display="grid"; });
 }
