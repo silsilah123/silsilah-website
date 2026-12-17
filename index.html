@@ -173,7 +173,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .tier-more:focus-visible{outline:2px solid var(--earth);outline-offset:3px}
 .tier-full{grid-column:1 / -1;display:grid;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
 .tier-full p{margin:0;font:400 14.5px/1.6 Mulish,sans-serif;color:var(--muted)}
-.tier-note{grid-column:1 / -1;margin:2px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.tier-note,.nudge{grid-column:1 / -1}
+.tier-note{margin:2px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.nudge{margin:0;padding:2px 2px 2px 12px;border-left:2px solid var(--earth);font-size:14.5px;line-height:1.55;color:var(--muted)}
+.nudge[hidden]{display:none !important}
+.tier.quiet.male .tier-name{font:600 16px/1.35 Manrope,sans-serif}
 .tier.quiet .tier-name{font:600 15px/1.4 Manrope,sans-serif;color:var(--ink)}
 .tier:hover{border-color:rgba(62,79,58,.55)}
 .tier:has(input:focus-visible){outline:2px solid var(--earth);outline-offset:3px}
@@ -217,7 +221,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .hp input{width:1px;min-height:0;height:1px;padding:0}
 #formStatus{margin:0;color:var(--olive);font-size:15px}
 .payline{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted);text-align:center}
-@media(max-width:720px){.tiergrid{grid-template-columns:minmax(0,1fr)}.tier-name{font-size:28px}.tier.quiet .tier-name{font-size:15px}}
+@media(max-width:720px){.tiergrid{grid-template-columns:minmax(0,1fr)}.tier-name{font-size:28px}.tier.quiet .tier-name{font-size:15px}.tier.quiet.male .tier-name{font-size:16px}}
 .side{display:grid;gap:14px}
 .side .tile{justify-items:start;text-align:left;padding:36px 32px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -776,6 +780,11 @@ const TEACHER_COPY = {
       "Some of our Specialist Teachers hold multiple Ijazahs, including specialist qualifications across the ten Qira'at. We even have teachers who hold all ten Qira'at Ijazahs."
     ]
   },
+  male: {
+    value: "Male teacher",
+    title: "Male teacher — for teenage boys and men",
+    text: "We can arrange a qualified male teacher for boys aged 13+ and men. Fill in the form and we'll match you personally on WhatsApp."
+  },
   unsure: {
     value: "Not sure, please recommend",
     title: "Not sure, please recommend",
@@ -800,12 +809,12 @@ const PAY = {
 };
 const tierCard = (key, extra) => {
   const t = TEACHER_COPY[key];
-  if(!t.from) return `<label class="tier quiet"><input type="radio" name="tier" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
+  if(!t.from) return `<label class="tier quiet${extra||""}"><input type="radio" name="tier" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
   const id = "tierMore-"+key;
   return `<div class="tier${extra||""}"><label class="tier-hit"><input type="radio" name="tier" value="${t.value}"><span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span><span class="tier-copy">${t.summary}</span></label><button type="button" class="tier-more" aria-expanded="false" aria-controls="${id}">Read more</button><div class="tier-full" id="${id}" hidden>${t.more.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
 };
 const $ = id => document.getElementById(id);
-$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + `<p class="tier-note">${TEACHER_COPY.note}</p>` + tierCard("unsure");
+$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + `<p class="tier-note">${TEACHER_COPY.note}</p><p class="nudge" id="maleNudge" hidden>Looking for a male teacher? Choose the Male teacher option below.</p>` + tierCard("male"," male") + tierCard("unsure");
 $("tierGrid").addEventListener("click", e => {
   const btn = e.target.closest(".tier-more");
   if(!btn) return;
@@ -937,7 +946,7 @@ function missingFields(){
   need("h-start_date", fieldVal("start_date"), "Choose the start date.");
   need("h-preferred_times", fieldVal("preferred_times"), "Add two or three times that suit you.");
   need("h-tier", !!radioVal("tier"), "Choose a teacher.");
-  need("h-plan", !!fieldVal("plan"), "Choose a weekly time.");
+  if(!radioVal("tier").startsWith("Male teacher")) need("h-plan", !!fieldVal("plan"), "Choose a weekly time.");
   need("h-policies", $("fPolicies").checked, "Please agree to the policies.");
   return out;
 }
@@ -969,18 +978,24 @@ function syncPath(){
 }
 function refresh(){
   syncPath();
-  const offer = enrolmentOffer(fieldVal("plan"), radioVal("tier"));
+  const tierRaw = radioVal("tier");
+  const male = tierRaw.startsWith("Male teacher");
+  const offer = enrolmentOffer(fieldVal("plan"), tierRaw);
   const box = $("feePreview");
   const canPay = offer.kind==="pay" && !!offer.href;
-  if(offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; }
+  if(male || offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; }
   else if(canPay) box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`, box.hidden = false;
   else box.innerHTML = `<p>Send your details on WhatsApp and we will confirm the fee.</p>`, box.hidden = false;
+  const age = parseInt(radioVal("lessons_for")==="child" ? fieldVal("child_age") : fieldVal("age"), 10);
+  const priced = tierRaw.startsWith("Qualified") || tierRaw.startsWith("Specialist");
+  $("maleNudge").hidden = !(radioVal("gender")==="Male" && age>=13 && priced);
   const missing = missingFields();
   $("paySend").hidden = !canPay;
   $("payNote").hidden = !canPay;
   $("paySend").classList.toggle("waiting", missing.length>0);
   $("paySend").setAttribute("aria-disabled", missing.length ? "true" : "false");
   $("waSend").className = "btn "+(canPay ? "line" : "cta");
+  $("waSend").textContent = male ? "Send my details on WhatsApp" : "Send on WhatsApp";
   showHints(missing);
   const status = $("formStatus");
   if(status.dataset.lock!=="done"){
@@ -992,7 +1007,7 @@ function refresh(){
 function enrolData(offer){
   const who = radioVal("lessons_for"), contact = radioVal("main_contact"), heard = fieldVal("heard_about_us");
   const tierRaw = radioVal("tier");
-  const tier = tierRaw.startsWith("Qualified") ? "Qualified" : tierRaw.startsWith("Specialist") ? "Specialist" : tierRaw.startsWith("Not sure") ? "Not sure" : "";
+  const tier = tierRaw.startsWith("Qualified") ? "Qualified" : tierRaw.startsWith("Specialist") ? "Specialist" : tierRaw.startsWith("Male teacher") ? "Male teacher" : tierRaw.startsWith("Not sure") ? "Not sure" : "";
   const canPay = offer.kind==="pay" && offer.href;
   const mail = who==="child" ? fieldVal("guardian_email") : contact==="other" ? fieldVal("contact_email") : fieldVal("email");
   const refName = who==="child" ? fieldVal("child_name") : fieldVal("name");
@@ -1026,11 +1041,42 @@ function sendEnrol(data){
   }catch(e){}
 }
 function waText(d){
-  const student = d.lessons_for==="child" ? d.child_name+" ("+d.child_age+")" : d.name;
-  return ["Assalamu alaikum, I would like to enrol at Silsilah Institute.","",
-    "Student: "+student, "Teacher: "+d.tier, "Weekly time: "+d.plan, d.fee ? "Fee: "+d.fee : "",
-    d.programme ? "Programme: "+d.programme : "", "Start date: "+d.start_date, "Preferred times: "+d.preferred_times,
-    "Country: "+d.country, "Time zone: "+d.timezone].filter(line => line!=="").join("\n");
+  const child = d.lessons_for==="child";
+  const contact = d.main_contact==="other"
+    ? {who:"Someone else", name:d.contact_name, wa:d.contact_whatsapp, email:d.contact_email}
+    : d.main_contact==="guardian"
+    ? {who:"Guardian", name:d.guardian_name, wa:d.guardian_whatsapp, email:d.guardian_email}
+    : {who:"Student", name:d.name, wa:d.whatsapp, email:d.email};
+  const row = (label, value) => value ? label+": "+value : "";
+  const block = rows => rows.filter(Boolean).join("\n");
+  return [
+    "Assalamu alaikum, I would like to enrol at Silsilah Institute.",
+    block([
+      row("Lessons for", child ? "My child" : "Myself"),
+      row("Student", child ? d.child_name : d.name),
+      row("Age", child ? d.child_age : d.age),
+      row("Gender", d.gender)
+    ]),
+    block([
+      row("Main contact", contact.name ? contact.who+" — "+contact.name : ""),
+      row("WhatsApp", contact.wa),
+      row("Email", contact.email)
+    ]),
+    block([
+      row("Country", d.country),
+      row("Time zone", d.timezone),
+      row("Start date", d.start_date),
+      row("Preferred times", d.preferred_times),
+      row("Languages", d.languages),
+      row("Level", d.level),
+      row("Goal", d.goals),
+      row("Weekly time", d.plan),
+      row("Teacher", d.tier),
+      row("Heard about us", d.heard_about_us),
+      row("Referred by", d.referred_by),
+      row("Programme", d.programme)
+    ])
+  ].filter(Boolean).join("\n\n");
 }
 function blockIfMissing(state){
   if(!state.missing.length) return false;
