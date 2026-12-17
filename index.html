@@ -199,7 +199,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .doneprice{color:var(--ivory)}
 .doneprice small,.donemeta{color:var(--sand)}
 .donemeta{font:600 13px Manrope,sans-serif}
-#paySend{width:100%;line-height:1.45;padding:15px 18px;letter-spacing:.12em;text-align:center;white-space:normal}
+#paySend,#waSend{width:100%;line-height:1.45;padding:15px 18px;letter-spacing:.12em;text-align:center;white-space:normal}
+#paySend.waiting{opacity:.45;cursor:not-allowed}
+.block{display:grid;gap:16px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.block h3{margin:0;font:500 26px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
+.f>span.ask,.ask{font:600 15px/1.4 Mulish,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none}
+.cond{display:grid;gap:16px}
+.cond[hidden],.hint[hidden],#payNote[hidden],#formStatus[hidden]{display:none !important}
+.hint{margin:0;color:#8c3a2a;font-size:14px}
+.bad input,.bad select,.bad textarea{border-color:#8c3a2a}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.4);cursor:pointer}
+.checks input,.agree input{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--olive)}
+.agree{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5;color:var(--ink);cursor:pointer}
+.agree a{color:var(--olive)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hp input{width:1px;min-height:0;height:1px;padding:0}
+#formStatus{margin:0;color:var(--olive);font-size:15px}
+.payline{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted);text-align:center}
 @media(max-width:720px){.tiergrid{grid-template-columns:minmax(0,1fr)}.tier-name{font-size:28px}.tier.quiet .tier-name{font-size:15px}}
 .side{display:grid;gap:14px}
 .side .tile{justify-items:start;text-align:left;padding:36px 32px}
@@ -501,7 +518,7 @@ footer .col{display:grid;gap:10px;align-content:start}
       </div>
       <p class="note">Ijaza programmes are taught by Specialist Teachers only. For a tailor made programme combining several subjects, we will send you a personal monthly quote.</p>
 
-      <div style="margin-top:64px;max-width:760px">
+      <div id="policies" style="margin-top:64px;max-width:760px">
         <div class="stackc">
           <span class="label">Policies</span>
           <h2>How it <em>works</em></h2>
@@ -520,47 +537,109 @@ footer .col{display:grid;gap:10px;align-content:start}
       <div class="formwrap">
         <div>
           <form id="enrolForm" novalidate>
-            <div class="row">
-              <label class="f" for="fName"><span>Full name</span><input id="fName" name="name" autocomplete="name" required></label>
-              <label class="f" for="fPhone"><span>WhatsApp number</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></label>
-            </div>
-            <div class="row">
-              <label class="f" for="fEmail"><span>Email</span><input id="fEmail" name="email" type="email" autocomplete="email"></label>
-              <label class="f" for="fCountry"><span>Country and time zone</span><input id="fCountry" name="country"></label>
-            </div>
-            <div class="f"><span class="lab">The student is</span>
-              <div class="seg" role="radiogroup">
-                <label><input type="radio" name="who" value="Myself" checked><span>Myself</span></label>
-                <label><input type="radio" name="who" value="My child"><span>My child</span></label>
-                <label><input type="radio" name="who" value="Someone else"><span>Someone else</span></label>
+            <section class="block">
+              <h3>About the student</h3>
+              <div class="f">
+                <span class="ask" id="forLabel">Who are the lessons for?</span>
+                <div class="seg" role="radiogroup" aria-labelledby="forLabel">
+                  <label><input type="radio" name="lessons_for" value="self"><span>Myself</span></label>
+                  <label><input type="radio" name="lessons_for" value="child"><span>My child</span></label>
+                </div>
+                <p class="hint" id="h-for" hidden>Choose who the lessons are for.</p>
               </div>
-            </div>
-            <div class="row">
-              <label class="f" for="fStudent"><span>Student's name and age</span><input id="fStudent" name="student"></label>
-              <label class="f" for="fProg"><span>Programme</span><select id="fProg" name="programme" required></select></label>
-            </div>
-            <!-- Teacher tier wording lives only in TEACHER_COPY, in the script at the bottom of this file. -->
-            <div class="f" id="tierField">
-              <span class="lab" id="tierLabel">Teacher</span>
-              <div class="tiergrid" id="tierGrid" role="radiogroup" aria-labelledby="tierLabel"></div>
-            </div>
-            <label class="f" for="fWeek"><span>Weekly lesson time</span><select id="fWeek" name="weekly"><option value="">Choose weekly time</option><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select></label>
-            <div class="feepreview" id="feePreview" hidden aria-live="polite"></div>
-            <label class="f" for="fTimes"><span>Preferred days and times</span><input id="fTimes" name="times"></label>
-            <label class="f" for="fNotes"><span>Current level and goals</span><textarea id="fNotes" name="notes"></textarea></label>
-            <p class="err" id="fErr" role="alert">Please add your name, WhatsApp number, a programme, a teacher and a weekly time.</p>
-            <div class="acts"><button class="btn cta" type="submit">Send enrolment</button></div>
+              <div class="cond" id="selfFields" hidden>
+                <div class="row">
+                  <label class="f" for="fName"><span>Name</span><input id="fName" name="name" autocomplete="name"><p class="hint" id="h-name" hidden>Add your name.</p></label>
+                  <label class="f" for="fAge"><span>Age</span><input id="fAge" name="age" inputmode="numeric" autocomplete="off"><p class="hint" id="h-age" hidden>Add your age.</p></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="fEmail"><span>Email</span><input id="fEmail" name="email" type="email" autocomplete="email"><p class="hint" id="h-email" hidden>Add your email.</p></label>
+                  <label class="f" for="fWhatsapp"><span>WhatsApp</span><input id="fWhatsapp" name="whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-whatsapp" hidden>Add a WhatsApp number.</p></label>
+                </div>
+              </div>
+              <div class="cond" id="childFields" hidden>
+                <div class="row">
+                  <label class="f" for="fChildName"><span>Child's name</span><input id="fChildName" name="child_name" autocomplete="off"><p class="hint" id="h-child_name" hidden>Add the child's name.</p></label>
+                  <label class="f" for="fChildAge"><span>Child's age</span><input id="fChildAge" name="child_age" inputmode="numeric" autocomplete="off"><p class="hint" id="h-child_age" hidden>Add the child's age.</p></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="fGuardian"><span>Guardian's name</span><input id="fGuardian" name="guardian_name" autocomplete="name"><p class="hint" id="h-guardian_name" hidden>Add the guardian's name.</p></label>
+                  <label class="f" for="fGuardianWa"><span>Guardian's WhatsApp</span><input id="fGuardianWa" name="guardian_whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-guardian_whatsapp" hidden>Add the guardian's WhatsApp number.</p></label>
+                </div>
+                <label class="f" for="fGuardianEmail"><span>Guardian's email</span><input id="fGuardianEmail" name="guardian_email" type="email" autocomplete="email"><p class="hint" id="h-guardian_email" hidden>Add the guardian's email.</p></label>
+              </div>
+              <div class="f cond" id="genderField" hidden>
+                <span class="lab" id="genderLabel">Gender</span>
+                <div class="seg" role="radiogroup" aria-labelledby="genderLabel">
+                  <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+                  <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+                </div>
+                <p class="hint" id="h-gender" hidden>Choose male or female.</p>
+              </div>
+              <label class="f" for="fProg"><span>Programme</span><select id="fProg" name="programme"></select></label>
+              <label class="f" for="fLevel"><span>Current level</span><select id="fLevel" name="level"><option value="">Choose a level</option><option>Can't read Arabic yet</option><option>Reading slowly</option><option>Reading well, want Tajweed</option><option>Memorising (Hifz)</option><option>Ijazah</option></select></label>
+              <!-- Teacher tier wording lives only in TEACHER_COPY, in the script at the bottom of this file. -->
+              <div class="f" id="tierField">
+                <span class="lab" id="tierLabel">Teacher</span>
+                <div class="tiergrid" id="tierGrid" role="radiogroup" aria-labelledby="tierLabel"></div>
+                <p class="hint" id="h-tier" hidden>Choose a teacher.</p>
+              </div>
+              <label class="f" for="fPlan"><span>Weekly lesson time</span><select id="fPlan" name="plan"><option value="">Choose weekly time</option><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select><p class="hint" id="h-plan" hidden>Choose a weekly time.</p></label>
+              <div class="feepreview" id="feePreview" hidden aria-live="polite"></div>
+            </section>
+            <section class="block">
+              <h3>Contact</h3>
+              <div class="f" id="contactField">
+                <span class="ask" id="contactLabel">Who should we contact about lessons and payments?</span>
+                <div class="seg" role="radiogroup" aria-labelledby="contactLabel">
+                  <label id="contactStudent" hidden><input type="radio" name="main_contact" value="student"><span>The student</span></label>
+                  <label id="contactGuardian" hidden><input type="radio" name="main_contact" value="guardian"><span>The guardian</span></label>
+                  <label id="contactOther"><input type="radio" name="main_contact" value="other"><span>Someone else</span></label>
+                </div>
+                <p class="hint" id="h-main_contact" hidden>Choose who we should contact.</p>
+              </div>
+              <div class="cond" id="otherFields" hidden>
+                <label class="f" for="fContactName"><span>Their name</span><input id="fContactName" name="contact_name" autocomplete="name"><p class="hint" id="h-contact_name" hidden>Add their name.</p></label>
+                <div class="row">
+                  <label class="f" for="fContactEmail"><span>Their email</span><input id="fContactEmail" name="contact_email" type="email" autocomplete="email"><p class="hint" id="h-contact_email" hidden>Add their email.</p></label>
+                  <label class="f" for="fContactWa"><span>Their WhatsApp</span><input id="fContactWa" name="contact_whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-contact_whatsapp" hidden>Add their WhatsApp number.</p></label>
+                </div>
+              </div>
+              <div class="row">
+                <label class="f" for="fCountry"><span>Country</span><input id="fCountry" name="country" autocomplete="country-name"><p class="hint" id="h-country" hidden>Add a country.</p></label>
+                <label class="f" for="fTimezone"><span>Time zone</span><input id="fTimezone" name="timezone" autocomplete="off"></label>
+              </div>
+            </section>
+            <section class="block">
+              <h3>Timing</h3>
+              <label class="f" for="fStart"><span class="ask">Start date you're committing to</span><input id="fStart" name="start_date" type="date"><p class="hint" id="h-start_date" hidden>Choose the start date.</p></label>
+              <label class="f" for="fTimes"><span class="ask">Preferred days and times. Please give 2–3 options</span><input id="fTimes" name="preferred_times" autocomplete="off"><p class="hint" id="h-preferred_times" hidden>Add two or three times that suit you.</p></label>
+            </section>
+            <section class="block">
+              <h3>Learning</h3>
+              <div class="f">
+                <span class="ask">Which languages are you comfortable having lessons explained in?</span>
+                <div class="checks">
+                  <label><input type="checkbox" name="languages" value="English"><span>English</span></label>
+                  <label><input type="checkbox" name="languages" value="Arabic"><span>Arabic</span></label>
+                </div>
+              </div>
+              <label class="f" for="fGoals"><span class="ask">Main goal</span><textarea id="fGoals" name="goals"></textarea></label>
+              <label class="f" for="fNeeds"><span class="ask">Anything your teacher should know? e.g. learning difficulty, nerves, hearing</span><textarea id="fNeeds" name="learning_needs"></textarea></label>
+            </section>
+            <section class="block">
+              <h3>Last step</h3>
+              <label class="f" for="fHeard"><span>How did you hear about us?</span><select id="fHeard" name="heard_about_us"><option value="">Choose one</option><option>Instagram</option><option>Referred by someone</option><option>Google</option><option>WhatsApp group</option><option>Facebook</option><option>Other</option></select></label>
+              <label class="f cond" id="referredField" for="fReferred" hidden><span>Who referred you?</span><input id="fReferred" name="referred_by" autocomplete="off"></label>
+              <label class="agree"><input id="fPolicies" name="policies_agreed" type="checkbox" value="yes"><span>I have read and agree to the <a href="#policies">policies</a> (monthly fee paid in advance, 24 hours' notice to reschedule, one month's notice to leave)</span></label>
+              <p class="hint" id="h-policies" hidden>Please agree to the policies.</p>
+              <label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+              <button class="btn cta waiting" type="button" id="paySend" aria-disabled="true">Pay now and secure your place</button>
+              <p class="payline" id="payNote" hidden>Still have questions? Message us on WhatsApp</p>
+              <button class="btn line" type="button" id="waSend">Send on WhatsApp</button>
+              <p id="formStatus" role="status" hidden></p>
+            </section>
           </form>
-          <div class="done tile t-olive" id="done" role="status">
-            <span class="label" id="doneLabel">Almost done</span>
-            <h3>JazakumAllahu khayran</h3>
-            <p class="doneprice" id="donePrice" hidden></p>
-            <p class="donemeta" id="doneMeta" hidden></p>
-            <p id="doneText">Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.</p>
-            <a class="btn ivory" id="paySend" target="_blank" rel="noopener" hidden>Pay now and secure your place</a>
-            <p class="paynote" id="payNote" hidden>Still have questions? Message us on WhatsApp</p>
-            <div class="acts" style="justify-content:center"><a class="btn ivory" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="again">Edit details</button></div>
-          </div>
         </div>
         <div class="side">
           <div class="photo" style="aspect-ratio:5/4"><img src="img_study.jpg" alt="A quiet study room with a Qur'an on a low walnut table"></div>
@@ -605,6 +684,7 @@ footer .col{display:grid;gap:10px;align-content:start}
 <script>
 {
 const WA = "447763922752";
+const ENROL_ENDPOINT = ""; // paste Google Apps Script /exec URL here
 
 const A="Adults and kids";
 const two=["2 × 30 min",53,70], three=["3 × 30 min",79,105], four=["4 × 30 min",105,140];
@@ -720,9 +800,9 @@ const PAY = {
 };
 const tierCard = (key, extra) => {
   const t = TEACHER_COPY[key];
-  if(!t.from) return `<label class="tier quiet"><input type="radio" name="level" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
+  if(!t.from) return `<label class="tier quiet"><input type="radio" name="tier" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
   const id = "tierMore-"+key;
-  return `<div class="tier${extra||""}"><label class="tier-hit"><input type="radio" name="level" value="${t.value}"><span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span><span class="tier-copy">${t.summary}</span></label><button type="button" class="tier-more" aria-expanded="false" aria-controls="${id}">Read more</button><div class="tier-full" id="${id}" hidden>${t.more.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
+  return `<div class="tier${extra||""}"><label class="tier-hit"><input type="radio" name="tier" value="${t.value}"><span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span><span class="tier-copy">${t.summary}</span></label><button type="button" class="tier-more" aria-expanded="false" aria-controls="${id}">Read more</button><div class="tier-full" id="${id}" hidden>${t.more.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
 };
 const $ = id => document.getElementById(id);
 $("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + `<p class="tier-note">${TEACHER_COPY.note}</p>` + tierCard("unsure");
@@ -797,11 +877,13 @@ $("kidsList").addEventListener("click", e => { const a = e.target.closest("[data
 const pages = ["home","programmes","teachers","kids","resources","fees","enrol","contact"];
 const show = () => {
   const h = location.hash.slice(1);
-  const p = pages.includes(h) ? h : "home";
+  const policies = h==="policies";
+  const p = pages.includes(h) ? h : policies ? "fees" : "home";
   pages.forEach(x => $("p-"+x).classList.toggle("on", x===p));
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href")==="#"+p ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded","false");
   window.scrollTo(0,0);
+  if(policies){ const el=$("policies"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}), 50); }
   if(p==="programmes"){
     if(goTo!==null){ setFilter("kids"); const el=$("prog-"+goTo); goTo=null; if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); }
   }
@@ -813,75 +895,174 @@ const planKey = weekly => !weekly ? "" : weekly.startsWith("2 ") ? "2x30" : week
 const tierKey = level => !level ? "" : level.startsWith("Qualified") ? "qualified" : level.startsWith("Specialist") ? "specialist" : "";
 const planRows = {"2x30":two,"3x30":three,"4x30":four};
 const planLabel = key => key==="4x30" ? "4 × 30 min (or 2 × 1 hour)" : planRows[key][0];
-function enrolmentOffer(programmeName, weekly, level){
-  const tier = tierKey(level), key = planKey(weekly), row = planRows[key];
+function enrolmentOffer(weekly, tierValue){
+  const tier = tierKey(tierValue), key = planKey(weekly), row = planRows[key];
   const base = {tier, key, tierLabel: tier ? TEACHER_COPY[tier].title : "", planLabel: key ? planLabel(key) : ""};
-  if(!level || !weekly) return {...base, price:0, href:"", kind:"incomplete"};
-  if(!tier || !key) return {...base, price:0, href:"", kind:!tier && !key ? "unsure" : !tier ? "unsure-teacher" : "unsure-plan"};
-  const price = row[tier==="qualified" ? 1 : 2];
-  const href = PAY[tier][key];
-  if(!programmeName) return {...base, price, href:"", kind:"need-programme"};
-  return {...base, price, href, kind:"pay"};
+  if(!tierValue || !weekly) return {...base, price:0, href:"", kind:"incomplete"};
+  if(!tier || !key) return {...base, price:0, href:"", kind:"unsure"};
+  return {...base, price: row[tier==="qualified" ? 1 : 2], href: PAY[tier][key], kind:"pay"};
 }
 const form = $("enrolForm");
-const chosenLevel = () => { const el = form.querySelector('input[name="level"]:checked'); return el ? el.value : ""; };
-function paintFee(){
-  const box = $("feePreview");
-  const offer = enrolmentOffer($("fProg").value, $("fWeek").value, chosenLevel());
-  if(offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; return; }
-  box.hidden = false;
-  if(offer.kind==="pay" || offer.kind==="need-programme") box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`;
-  else if(offer.kind==="unsure" || offer.kind==="unsure-teacher") box.innerHTML = `<p>${TEACHER_COPY.unsure.text} Send your details on WhatsApp and we will confirm the fee.</p>`;
-  else box.innerHTML = `<p>We will suggest a weekly time and confirm the fee with you.</p>`;
-}
-form.addEventListener("change", paintFee);
-const enrolLines = (f, intro) => [intro,"",
-  "Name: "+f.name, "WhatsApp: "+f.phone, f.email?"Email: "+f.email:"", f.country?"Country: "+f.country:"",
-  "Student: "+f.who+(f.student?" ("+f.student+")":""), "Programme: "+f.programme, "Teacher: "+f.level, "Weekly time: "+f.weekly,
-  f.times?"Preferred times: "+f.times:"", f.notes?"Level and goals: "+f.notes:""].filter(Boolean).join("\n");
-const stripeHref = (href, f) => {
-  const url = new URL(href);
-  if(f.email && f.email.includes("@")) url.searchParams.set("prefilled_email", f.email.trim());
-  const ref = (f.name+"-"+f.phone).replace(/[^A-Za-z0-9_-]/g,"").slice(0,180);
-  if(ref) url.searchParams.set("client_reference_id", ref);
-  return url.toString();
-};
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(form));
-  if(!f.name.trim() || !f.phone.trim() || !f.programme || !f.level || !f.weekly){ $("fErr").style.display="block"; return; }
-  $("fErr").style.display="none";
-  const offer = enrolmentOffer(f.programme, f.weekly, f.level);
-  const pay = $("paySend");
-  const canPay = offer.kind==="pay" && offer.href;
-  $("done").classList.toggle("is-pay", canPay);
-  $("waSend").href = waLink(enrolLines(f, "Assalamu alaikum, I would like to enrol at Silsilah Institute."));
-  $("waSend").className = canPay ? "btn ghost" : "btn ivory";
-  $("payNote").hidden = !canPay;
-  if(canPay){
-    pay.href = stripeHref(offer.href, f);
-    pay.hidden = false;
-    $("doneLabel").textContent = "Secure your place";
-    $("donePrice").hidden = false;
-    $("donePrice").innerHTML = "£"+offer.price+"<small>per month</small>";
-    $("doneMeta").hidden = false;
-    $("doneMeta").textContent = offer.tierLabel+" · "+offer.planLabel;
-    $("doneText").textContent = "Pay now to secure your place for this month.";
-  }else{
-    pay.hidden = true;
-    pay.removeAttribute("href");
-    $("doneLabel").textContent = "Almost done";
-    $("donePrice").hidden = true;
-    $("doneMeta").hidden = true;
-    $("doneText").textContent = "Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.";
+const radioVal = name => { const el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; };
+const fieldVal = name => { const el = form.querySelector('[name="'+name+'"]'); return el && "value" in el ? el.value.trim() : ""; };
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+let tried = false;
+function missingFields(){
+  const out = [], need = (id, ok, msg) => { if(!ok) out.push({id, msg}); };
+  const who = radioVal("lessons_for");
+  const contact = radioVal("main_contact");
+  need("h-for", who==="self" || who==="child", "Choose who the lessons are for.");
+  if(who==="self"){
+    need("h-name", fieldVal("name"), "Add your name.");
+    need("h-email", emailOk(fieldVal("email")), "Add your email.");
+    need("h-whatsapp", fieldVal("whatsapp"), "Add a WhatsApp number.");
+    need("h-age", fieldVal("age"), "Add your age.");
   }
-  form.style.display="none"; $("done").style.display="grid";
-  $("done").scrollIntoView({block:"start"});
-});
+  if(who==="child"){
+    need("h-child_name", fieldVal("child_name"), "Add the child's name.");
+    need("h-child_age", fieldVal("child_age"), "Add the child's age.");
+    need("h-guardian_name", fieldVal("guardian_name"), "Add the guardian's name.");
+    need("h-guardian_whatsapp", fieldVal("guardian_whatsapp"), "Add the guardian's WhatsApp number.");
+    need("h-guardian_email", emailOk(fieldVal("guardian_email")), "Add the guardian's email.");
+  }
+  if(who) need("h-gender", radioVal("gender")==="Male" || radioVal("gender")==="Female", "Choose male or female.");
+  const contactOk = who==="self" ? contact==="student" || contact==="other" : who==="child" ? contact==="guardian" || contact==="other" : false;
+  if(who) need("h-main_contact", contactOk, "Choose who we should contact.");
+  if(contact==="other"){
+    need("h-contact_name", fieldVal("contact_name"), "Add their name.");
+    need("h-contact_email", emailOk(fieldVal("contact_email")), "Add their email.");
+    need("h-contact_whatsapp", fieldVal("contact_whatsapp"), "Add their WhatsApp number.");
+  }
+  need("h-country", fieldVal("country"), "Add a country.");
+  need("h-start_date", fieldVal("start_date"), "Choose the start date.");
+  need("h-preferred_times", fieldVal("preferred_times"), "Add two or three times that suit you.");
+  need("h-tier", !!radioVal("tier"), "Choose a teacher.");
+  need("h-plan", !!fieldVal("plan"), "Choose a weekly time.");
+  need("h-policies", $("fPolicies").checked, "Please agree to the policies.");
+  return out;
+}
+function showHints(missing){
+  form.querySelectorAll(".hint").forEach(h => h.hidden = true);
+  form.querySelectorAll(".bad").forEach(el => el.classList.remove("bad"));
+  if(!tried) return;
+  missing.forEach(m => {
+    const hint = $(m.id);
+    if(!hint) return;
+    hint.hidden = false;
+    const wrap = hint.closest(".f");
+    if(wrap) wrap.classList.add("bad");
+  });
+}
+function syncPath(){
+  const who = radioVal("lessons_for");
+  $("selfFields").hidden = who!=="self";
+  $("childFields").hidden = who!=="child";
+  $("genderField").hidden = !who;
+  $("genderLabel").textContent = who==="child" ? "Child's gender" : "Gender";
+  $("contactField").hidden = !who;
+  $("contactStudent").hidden = who!=="self";
+  $("contactGuardian").hidden = who!=="child";
+  const picked = form.querySelector('input[name="main_contact"]:checked');
+  if(picked && picked.closest("[hidden]")) picked.checked = false;
+  $("otherFields").hidden = radioVal("main_contact")!=="other";
+  $("referredField").hidden = fieldVal("heard_about_us")!=="Referred by someone";
+}
+function refresh(){
+  syncPath();
+  const offer = enrolmentOffer(fieldVal("plan"), radioVal("tier"));
+  const box = $("feePreview");
+  const canPay = offer.kind==="pay" && !!offer.href;
+  if(offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; }
+  else if(canPay) box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`, box.hidden = false;
+  else box.innerHTML = `<p>Send your details on WhatsApp and we will confirm the fee.</p>`, box.hidden = false;
+  const missing = missingFields();
+  $("paySend").hidden = !canPay;
+  $("payNote").hidden = !canPay;
+  $("paySend").classList.toggle("waiting", missing.length>0);
+  $("paySend").setAttribute("aria-disabled", missing.length ? "true" : "false");
+  $("waSend").className = "btn "+(canPay ? "line" : "cta");
+  showHints(missing);
+  const status = $("formStatus");
+  if(status.dataset.lock!=="done"){
+    status.hidden = !(tried && missing.length);
+    status.textContent = tried && missing.length ? missing[0].msg : "";
+  }
+  return {offer, canPay, missing};
+}
+function enrolData(offer){
+  const who = radioVal("lessons_for"), contact = radioVal("main_contact"), heard = fieldVal("heard_about_us");
+  const tierRaw = radioVal("tier");
+  const tier = tierRaw.startsWith("Qualified") ? "Qualified" : tierRaw.startsWith("Specialist") ? "Specialist" : tierRaw.startsWith("Not sure") ? "Not sure" : "";
+  const canPay = offer.kind==="pay" && offer.href;
+  const mail = who==="child" ? fieldVal("guardian_email") : contact==="other" ? fieldVal("contact_email") : fieldVal("email");
+  const refName = who==="child" ? fieldVal("child_name") : fieldVal("name");
+  const refPhone = who==="child" ? fieldVal("guardian_whatsapp") : contact==="other" ? fieldVal("contact_whatsapp") : fieldVal("whatsapp");
+  let stripe_link = "";
+  if(canPay){
+    const url = new URL(offer.href);
+    if(mail.includes("@")) url.searchParams.set("prefilled_email", mail);
+    const ref = (refName+"-"+refPhone).replace(/[^A-Za-z0-9_-]/g,"").slice(0,180);
+    if(ref) url.searchParams.set("client_reference_id", ref);
+    stripe_link = url.toString();
+  }
+  const data = {
+    lessons_for: who, main_contact: contact, country: fieldVal("country"), timezone: fieldVal("timezone"),
+    start_date: fieldVal("start_date"), preferred_times: fieldVal("preferred_times"),
+    languages: [...form.querySelectorAll('input[name="languages"]:checked')].map(i=>i.value).join(", "),
+    level: fieldVal("level"), goals: fieldVal("goals"), learning_needs: fieldVal("learning_needs"),
+    heard_about_us: heard, policies_agreed: "yes", tier, plan: fieldVal("plan"),
+    fee: canPay ? "£"+offer.price : "", stripe_link, programme: fieldVal("programme"), website: fieldVal("website")
+  };
+  if(who==="self") Object.assign(data, {name: fieldVal("name"), email: fieldVal("email"), whatsapp: fieldVal("whatsapp"), gender: radioVal("gender"), age: fieldVal("age")});
+  if(who==="child") Object.assign(data, {child_name: fieldVal("child_name"), child_age: fieldVal("child_age"), gender: radioVal("gender"), guardian_name: fieldVal("guardian_name"), guardian_whatsapp: fieldVal("guardian_whatsapp"), guardian_email: fieldVal("guardian_email")});
+  if(contact==="other") Object.assign(data, {contact_name: fieldVal("contact_name"), contact_email: fieldVal("contact_email"), contact_whatsapp: fieldVal("contact_whatsapp")});
+  if(heard==="Referred by someone") data.referred_by = fieldVal("referred_by");
+  return data;
+}
+function sendEnrol(data){
+  if(!ENROL_ENDPOINT) return;
+  try{
+    fetch(ENROL_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
+  }catch(e){}
+}
+function waText(d){
+  const student = d.lessons_for==="child" ? d.child_name+" ("+d.child_age+")" : d.name;
+  return ["Assalamu alaikum, I would like to enrol at Silsilah Institute.","",
+    "Student: "+student, "Teacher: "+d.tier, "Weekly time: "+d.plan, d.fee ? "Fee: "+d.fee : "",
+    d.programme ? "Programme: "+d.programme : "", "Start date: "+d.start_date, "Preferred times: "+d.preferred_times,
+    "Country: "+d.country, "Time zone: "+d.timezone].filter(line => line!=="").join("\n");
+}
+function blockIfMissing(state){
+  if(!state.missing.length) return false;
+  tried = true;
+  const again = refresh();
+  const hint = $(again.missing[0].id);
+  if(hint) hint.scrollIntoView({block:"center"});
+  return true;
+}
+form.addEventListener("submit", e => { e.preventDefault(); if(!$("paySend").hidden) $("paySend").click(); else $("waSend").click(); });
+form.addEventListener("input", () => { $("formStatus").dataset.lock = ""; refresh(); });
+form.addEventListener("change", () => { $("formStatus").dataset.lock = ""; refresh(); });
 $("paySend").addEventListener("click", () => {
-  $("doneText").textContent = "Payment page opened in a new tab.";
+  const state = refresh();
+  if(blockIfMissing(state) || !state.canPay) return;
+  const data = enrolData(state.offer);
+  sendEnrol(data);
+  window.open(data.stripe_link, "_blank", "noopener");
+  const status = $("formStatus");
+  status.dataset.lock = "done";
+  status.hidden = false;
+  status.textContent = "Payment page opened in a new tab.";
 });
-$("again").addEventListener("click", () => { $("done").style.display="none"; form.style.display="grid"; });
+$("waSend").addEventListener("click", () => {
+  const state = refresh();
+  if(blockIfMissing(state)) return;
+  const data = enrolData(state.offer);
+  if(!state.canPay) sendEnrol(data);
+  window.open(waLink(waText(data)), "_blank", "noopener");
+});
+try{ $("fTimezone").value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
+refresh();
 }
 </script>
 </body>
