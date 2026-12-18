@@ -7,7 +7,7 @@
 <meta name="description" content="Qur'an and Arabic programmes taught online by teachers with ijazah: Qaidah, Hifdh, Tajweed, Ijazah, Tuhfatul Atfal, Al Jazariyyah and Al Arabiyyah Bayna Yadayk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gaegu:wght@400;700&family=Nunito:wght@500;600;700&family=Manrope:wght@500;600;700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, warm and serious, like a study room in late afternoon light (brand guide)
    IDEA the Sanad Studio brand guide itself: textured ivory paper, photographs of quiet study, centred textured tiles
@@ -106,6 +106,7 @@ p{margin:0}
 .list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;color:var(--muted)}
 .list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);margin-top:10px}
+.list b{font-weight:600;color:var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .step{padding:28px 28px 0 0;display:grid;gap:12px;align-content:start}
 .step+.step{padding-left:28px;border-left:1px solid var(--line)}
@@ -158,6 +159,70 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .seg input:focus-visible+span{outline:2px solid var(--earth);outline-offset:2px}
 .err{color:#8c3a2a;font-size:14.5px;display:none}
 .done{display:none}
+.tiergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:12px;row-gap:6px;padding:18px 16px 16px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.55);text-align:left}
+.tier.quiet{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);gap:4px;padding:13px 16px;background:transparent;cursor:pointer}
+.tier-hit{display:contents;cursor:pointer}
+.tier input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;overflow:hidden}
+.tier-k,.tier-name,.tier-from,.tier-copy{cursor:pointer}
+.tier-k{grid-column:1;align-self:end;font:600 10.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--earth)}
+.tier-name{grid-column:1 / -1;font:500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
+.tier-from{grid-column:2;grid-row:1;align-self:end;white-space:nowrap;font:700 12.5px Manrope,sans-serif;color:var(--olive)}
+.tier-copy{grid-column:1 / -1;font:400 14.5px/1.55 Mulish,sans-serif;color:var(--muted)}
+.tier-more{grid-column:1 / -1;justify-self:start;margin:2px 0 0;padding:4px 0;min-height:32px;background:none;border:0;font:600 13px Manrope,sans-serif;color:var(--earth);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tier-more:hover{color:var(--olive)}
+.tier-more:focus-visible{outline:2px solid var(--earth);outline-offset:3px}
+.tier-full{grid-column:1 / -1;display:grid;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.tier-full p{margin:0;font:400 14.5px/1.6 Mulish,sans-serif;color:var(--muted)}
+.tier-note,.nudge{grid-column:1 / -1}
+.tier-note{margin:2px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.nudge{margin:0;padding:2px 2px 2px 12px;border-left:2px solid var(--earth);font-size:14.5px;line-height:1.55;color:var(--muted)}
+.nudge[hidden]{display:none !important}
+.tier.quiet.male .tier-name{font:600 16px/1.35 Manrope,sans-serif}
+.tier.quiet .tier-name{font:600 15px/1.4 Manrope,sans-serif;color:var(--ink)}
+.tier:hover{border-color:rgba(62,79,58,.55)}
+.tier:has(input:focus-visible){outline:2px solid var(--earth);outline-offset:3px}
+.tier:has(input:checked){background:var(--grain),var(--olive);border-color:var(--olive)}
+.tier:has(input:checked) .tier-k{color:var(--sand)}
+.tier:has(input:checked) .tier-name,.tier:has(input:checked) .tier-from{color:var(--ivory)}
+.tier:has(input:checked) .tier-copy,.tier:has(input:checked) .tier-full p{color:#dfdccd}
+.tier:has(input:checked) .tier-more{color:var(--sand)}
+.tier:has(input:checked) .tier-more:hover{color:var(--ivory)}
+.tier:has(input:checked) .tier-full{border-top-color:rgba(236,230,219,.28)}
+.tier.spec:has(input:checked){background:var(--grain),var(--earth);border-color:var(--earth)}
+.tier.quiet:has(input:checked){background:rgba(255,255,255,.7);border-color:var(--olive);box-shadow:inset 3px 0 0 var(--olive)}
+.tier.quiet:has(input:checked) .tier-name{color:var(--olive)}
+.tier.quiet:has(input:checked) .tier-copy{color:var(--muted)}
+.feepreview{background:var(--grain),#f1ece3;border:1px solid var(--line);padding:16px 18px;display:grid;gap:6px}
+.feepreview[hidden],.doneprice[hidden],.donemeta[hidden],#paySend[hidden],.tier-full[hidden],.paynote[hidden]{display:none !important}
+.paynote{margin:0;font-size:14.5px;line-height:1.5;color:#dfdccd}
+.feeamt,.doneprice{font:500 42px/1 "Cormorant Garamond",Georgia,serif}
+.feeamt{color:var(--olive)}
+.feeamt small,.doneprice small{display:block;margin-top:6px;font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.feeamt small{color:var(--muted)}
+.feepreview p{color:var(--muted);font-size:15px}
+.doneprice{color:var(--ivory)}
+.doneprice small,.donemeta{color:var(--sand)}
+.donemeta{font:600 13px Manrope,sans-serif}
+#paySend,#waSend{width:100%;line-height:1.45;padding:15px 18px;letter-spacing:.12em;text-align:center;white-space:normal}
+#paySend.waiting{opacity:.45;cursor:not-allowed}
+.block{display:grid;gap:16px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.block h3{margin:0;font:500 26px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
+.f>span.ask,.ask{font:600 15px/1.4 Mulish,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none}
+.cond{display:grid;gap:16px}
+.cond[hidden],.hint[hidden],#payNote[hidden],#formStatus[hidden]{display:none !important}
+.hint{margin:0;color:#8c3a2a;font-size:14px}
+.bad input,.bad select,.bad textarea{border-color:#8c3a2a}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid rgba(42,38,32,.25);border-radius:2px;background:rgba(255,255,255,.4);cursor:pointer}
+.checks input,.agree input{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--olive)}
+.agree{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5;color:var(--ink);cursor:pointer}
+.agree a{color:var(--olive)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hp input{width:1px;min-height:0;height:1px;padding:0}
+#formStatus{margin:0;color:var(--olive);font-size:15px}
+.payline{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted);text-align:center}
+@media(max-width:720px){.tiergrid{grid-template-columns:minmax(0,1fr)}.tier-name{font-size:28px}.tier.quiet .tier-name{font-size:15px}.tier.quiet.male .tier-name{font-size:16px}}
 .side{display:grid;gap:14px}
 .side .tile{justify-items:start;text-align:left;padding:36px 32px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -170,6 +235,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .kmore{font:700 15px Nunito,sans-serif;color:var(--kd);text-decoration:underline;text-underline-offset:4px}
 .outcome{font:500 23px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
 .bookline{font-size:14.5px;color:var(--muted);border-left:2px solid var(--earth);padding-left:12px}
+.soft{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .prow{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr)}
 .plen{text-transform:none!important;letter-spacing:0!important;font:500 14.5px Mulish,sans-serif!important}
 .win li{color:var(--ink)}
@@ -186,7 +252,14 @@ details.more summary::after{font-size:18px}
 .fp small{display:block;font:500 12px Mulish,sans-serif;color:var(--muted)}
 @media(max-width:800px){.prow{grid-template-columns:minmax(0,1fr)}}
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-.book{display:grid;gap:16px;align-content:start}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+.fronts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.fronts.one{grid-template-columns:minmax(0,1fr)}
+.fronts figure{margin:0;display:grid;gap:8px}
+.fronts img{width:100%;height:auto;display:block;box-shadow:0 22px 36px -20px rgba(42,38,32,.5),0 2px 8px rgba(42,38,32,.08)}
+.fronts figcaption{font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.book.pair{grid-column:span 2}
+@media(max-width:720px){.book.pair{grid-column:auto}.fronts{gap:10px}}
 .cover{aspect-ratio:3/4;background:var(--grain);display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;box-shadow:0 26px 40px -24px rgba(42,38,32,.55),inset 6px 0 0 rgba(0,0,0,.12);position:relative}
 .cover img{width:58%;height:auto}
 .cover b{font:500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ivory)}
@@ -222,13 +295,18 @@ footer .col{display:grid;gap:10px;align-content:start}
 .base{grid-column:1/-1;border-top:1px solid rgba(201,184,159,.3);padding-top:22px;font:600 11px Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a9ab98}
 /* kids */
 .kids{--ks:#d3d6c1;--kd:#4b5640;background:var(--grain),var(--ks);color:#4a4a3c}
-.hand{font-family:Gaegu,"Comic Sans MS",cursive;font-weight:700;text-transform:lowercase;letter-spacing:.02em;color:var(--kd);line-height:1.15}
-.kids p,.kids .sub,.kids li{font-family:Nunito,Mulish,sans-serif;font-size:17px;line-height:1.65;color:#3f3d33!important}
-.kids h1.hand{font-size:clamp(40px,5vw,62px);letter-spacing:.01em}
+.hand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-transform:none;letter-spacing:-.005em;color:var(--kd);line-height:1.12}
+.kids p,.kids .sub,.kids li{font-family:Mulish,system-ui,sans-serif;font-size:17px;line-height:1.65;color:#3f3d33!important}
+.kids h1.hand{font-size:clamp(40px,5vw,62px)}
 .kids h2.hand{font-size:clamp(32px,3.8vw,46px)}
-.kids h3.hand{font-size:28px;letter-spacing:.01em}
+.kids h3{font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:18px;line-height:1.35;text-transform:none;letter-spacing:0;color:var(--kd)}
 .kids .label{color:#4f5745;letter-spacing:.18em;font-size:12px}
-.pill{display:inline-block;background:#f1ece2;border-radius:999px;padding:7px 20px;font:700 15px Nunito,sans-serif;letter-spacing:.01em;color:var(--kd)}
+.pill{display:inline-block;background:#f1ece2;border-radius:999px;padding:7px 20px;font:600 13px Manrope,sans-serif;letter-spacing:.04em;color:var(--kd)}
+.proghead{margin:8px 0 22px}
+.proghead.later{margin-top:64px}
+.knote{margin-top:28px;display:grid;justify-items:center;text-align:center;gap:16px}
+.wait{max-width:560px;margin-top:64px;display:grid;gap:16px}
+.wait .checks{margin-top:4px}
 .khero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .khero .art img{width:100%;border-radius:6px;mix-blend-mode:multiply}
 @media(max-width:860px){.khero{grid-template-columns:minmax(0,1fr)}.khero .art{order:2}}
@@ -239,6 +317,7 @@ footer .col{display:grid;gap:10px;align-content:start}
 .kcard:nth-child(2){background-color:#e4e1cf}.kcard:nth-child(4){background-color:#e4e1cf}
 .kcard .label{letter-spacing:.2em}
 .kcard p{font-size:16px!important}
+.kcard p.pace{font-size:14px!important;line-height:1.5;color:#6a655b!important}
 .camel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .camel img{width:100%;mix-blend-mode:multiply}
 @media(max-width:860px){.camel{grid-template-columns:minmax(0,1fr)}}
@@ -336,12 +415,11 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap">
       <div class="head"><span class="label">Programmes</span><h1>Our programmes</h1><p class="sub">One to one courses, tailored to you and your specific needs, to help you make the most progress. Every programme is taught one to one, with a Qualified or Specialist teacher. Choose how much time you would like each week, and pay one fixed monthly fee.</p></div>
       <div class="photo" style="aspect-ratio:21/8;margin-bottom:48px"><img src="ph_still.jpg" alt="Stone vases and an olive branch in soft light" style="object-position:50% 62%"></div>
-      <div class="seg" id="progFilter" role="group" aria-label="Show programmes for" style="justify-content:center;margin-bottom:28px">
-        <button type="button" class="fbtn" data-f="all" aria-pressed="true">All</button>
-        <button type="button" class="fbtn" data-f="adults" aria-pressed="false">Adults</button>
-        <button type="button" class="fbtn" data-f="kids" aria-pressed="false">Kids</button>
-      </div>
-      <div class="plist" id="progList"></div>
+      <h2 class="proghead">Core programmes</h2>
+      <div class="plist" id="coreList"></div>
+      <h2 class="proghead later">Combined programmes</h2>
+      <p class="sub" style="margin:-8px 0 22px">Two subjects, studied side by side. Each week is two lessons of 30 minutes in each subject.</p>
+      <div class="plist" id="combList"></div>
       <div class="pair" style="margin-top:48px">
         <div class="tile t-sage"><span class="label">Tailor made</span><h3>Your own programme</h3><p>Combine Qur'an, Tajweed, Hifdh and Arabic into one programme built around your goals. Choose what to learn, for how long and how many lessons a week, and we will send you a personal monthly quote.</p><a class="btn line" href="#enrol" style="border-color:var(--olive);color:var(--olive)">Request a quote</a></div>
         <div class="tile t-ivory"><span class="label">Coming soon</span><h3>Group programmes</h3><p>Small, focused groups following the same structured programmes. Programmes, times and fees will be announced soon, in sha Allah.</p><a class="btn line wa" href="#" target="_blank" rel="noopener">Register interest</a></div>
@@ -375,7 +453,7 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap khero">
       <div class="stackc" style="justify-items:start">
         <span class="label">Silsilah Kids</span>
-        <h1 class="hand">little hearts, learning the qur'an</h1>
+        <h1 class="hand">Little hearts, learning the Qur'an</h1>
         <span class="pill">one to one lessons</span>
         <p class="sub" style="color:#5e584e">Gentle, patient teachers who help children love the Qur'an, from their very first letters to memorising their first surahs. Parents can choose a Qualified or Specialist teacher.</p>
         <div class="acts"><a class="btn cta" href="#enrol">Enrol your child</a><a class="btn line" href="#fees">See fees</a></div>
@@ -386,8 +464,17 @@ footer .col{display:grid;gap:10px;align-content:start}
 
   <div class="band" style="padding-top:0">
     <div class="wrap">
-      <div class="head"><span class="label">For children</span><h2 class="hand">programmes for little learners</h2></div>
-      <div class="kgrid" id="kidsList"></div>
+      <div class="head"><span class="label">For children</span><h2 class="hand">Programmes for little learners</h2></div>
+      <div class="kgrid" id="kidsList">
+        <article class="kcard"><span class="label">From the first letter</span><h3>Qa'idah & Reading Foundations</h3><p>Children learn the letters and vowels, then begin reading from the Mushaf.</p><p class="pace">(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)</p></article>
+        <article class="kcard"><span class="label">Smoother reading</span><h3>Qur'an Reading Fluency</h3><p>For children who can read, and need a smoother, more accurate flow.</p></article>
+        <article class="kcard"><span class="label">Two stages</span><h3>Tajweed (Levels 1 & 2)</h3><p>Foundational rules, then the advanced rules, with plenty of practice in every lesson.</p></article>
+        <article class="kcard"><span class="label">Firm memorisation</span><h3>Hifdh (Memorisation)</h3><p>New surahs learnt so they stay, with short daily revision built into the week.</p></article>
+      </div>
+      <div class="knote">
+        <p class="sub" style="color:#5e584e">Arabic and combined programmes are also available for children.</p>
+        <a class="btn cta" href="#enrol">Enrol your child</a>
+      </div>
     </div>
   </div>
 
@@ -396,7 +483,7 @@ footer .col{display:grid;gap:10px;align-content:start}
       <img src="kids_camel.jpg" alt="Watercolour of a child holding the rope of a resting camel beside a tent">
       <div class="stackc">
         <span class="label">Tips for parents</span>
-        <h2 class="hand">the camel rope method</h2>
+        <h2 class="hand">The camel rope method</h2>
         <span class="pill" style="justify-self:start">why children forget</span>
         <p style="color:#4f4c40">The Prophet ﷺ compared the Qur'an to a tethered camel: if its owner keeps hold of the rope, he keeps it, and if he lets go, it wanders away (Sahih al Bukhari and Muslim).</p>
         <p style="color:#4f4c40">Little and often keeps a surah firmly tied. Our teachers build short daily revision into every child's routine, so what they memorise stays with them.</p>
@@ -408,7 +495,7 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap camel">
       <div class="stackc" style="justify-items:start">
         <span class="label">Silsilah Kids</span>
-        <h2 class="hand">give your child a strong start</h2>
+        <h2 class="hand">Give your child a strong start</h2>
         <p class="sub" style="color:#5e584e">For boys and girls, with teachers who are gentle and patient. Follow along on Instagram at @silsilahkids, or enrol today and we will arrange an assessment.</p>
         <div class="acts"><a class="btn cta" href="#enrol">Enrol your child</a><a class="btn line" href="https://instagram.com/silsilahkids" target="_blank" rel="noopener">@silsilahkids</a></div>
       </div>
@@ -423,6 +510,27 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap">
       <div class="head"><span class="label">Resources</span><h1>Books and <em>study tools</em></h1><p class="sub">Written for our programmes. Each one follows the lessons step by step, so students practise exactly what they learn in class and revise properly in between.</p></div>
       <div class="books" id="bookList"></div>
+      <form class="wait" id="waitForm" novalidate>
+        <span class="label">Waitlist</span>
+        <h2>Join the waitlist</h2>
+        <p class="sub">Tajweed Unpacked is being prepared. Leave your name and we will email you when the books are ready.</p>
+        <div class="row">
+          <label class="f" for="wName"><span>Name</span><input id="wName" name="name" autocomplete="name"></label>
+          <label class="f" for="wEmail"><span>Email</span><input id="wEmail" name="email" type="email" autocomplete="email"></label>
+        </div>
+        <div class="f">
+          <span class="ask">Which books?</span>
+          <div class="checks">
+            <label><input type="checkbox" name="books" value="Tajweed Unpacked Level 1"><span>Tajweed Unpacked Level 1</span></label>
+            <label><input type="checkbox" name="books" value="Tajweed Unpacked Level 2"><span>Tajweed Unpacked Level 2</span></label>
+            <label><input type="checkbox" name="books" value="Silsilah Qa'idah Book"><span>Silsilah Qa'idah Book</span></label>
+            <label><input type="checkbox" name="books" value="Both"><span>Both Tajweed books</span></label>
+          </div>
+        </div>
+        <p class="hint" id="waitErr" hidden>Add your name, email, and at least one book.</p>
+        <div><button class="btn cta" type="submit">Join the waitlist</button></div>
+        <p class="note" id="waitDone" hidden>You're on the waitlist! We'll email you as soon as the books are ready.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -458,10 +566,11 @@ footer .col{display:grid;gap:10px;align-content:start}
       </div>
       <p class="note">Ijaza programmes are taught by Specialist Teachers only. For a tailor made programme combining several subjects, we will send you a personal monthly quote.</p>
 
-      <div style="margin-top:64px;max-width:760px">
+      <div id="policies" style="margin-top:64px;max-width:760px">
         <div class="stackc">
-          <span class="label">Policies</span>
+          <span class="label">Student Attendance & Payment Policy</span>
           <h2>How it <em>works</em></h2>
+          <p class="note" style="margin-top:0">Effective 1 December 2026.</p>
           <ul class="list" id="policyList" style="gap:14px"></ul>
         </div>
       <div class="acts" style="justify-content:center;margin-top:56px"><a class="btn cta" href="#enrol">Enrol now</a></div>
@@ -477,45 +586,109 @@ footer .col{display:grid;gap:10px;align-content:start}
       <div class="formwrap">
         <div>
           <form id="enrolForm" novalidate>
-            <div class="row">
-              <label class="f" for="fName"><span>Full name</span><input id="fName" name="name" autocomplete="name" required></label>
-              <label class="f" for="fPhone"><span>WhatsApp number</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></label>
-            </div>
-            <div class="row">
-              <label class="f" for="fEmail"><span>Email</span><input id="fEmail" name="email" type="email" autocomplete="email"></label>
-              <label class="f" for="fCountry"><span>Country and time zone</span><input id="fCountry" name="country"></label>
-            </div>
-            <div class="f"><span class="lab">The student is</span>
-              <div class="seg" role="radiogroup">
-                <label><input type="radio" name="who" value="Myself" checked><span>Myself</span></label>
-                <label><input type="radio" name="who" value="My child"><span>My child</span></label>
-                <label><input type="radio" name="who" value="Someone else"><span>Someone else</span></label>
+            <section class="block">
+              <h3>About the student</h3>
+              <div class="f">
+                <span class="ask" id="forLabel">Who are the lessons for?</span>
+                <div class="seg" role="radiogroup" aria-labelledby="forLabel">
+                  <label><input type="radio" name="lessons_for" value="self"><span>Myself</span></label>
+                  <label><input type="radio" name="lessons_for" value="child"><span>My child</span></label>
+                </div>
+                <p class="hint" id="h-for" hidden>Choose who the lessons are for.</p>
               </div>
-            </div>
-            <div class="row">
-              <label class="f" for="fStudent"><span>Student's name and age</span><input id="fStudent" name="student"></label>
-              <label class="f" for="fProg"><span>Programme</span><select id="fProg" name="programme" required></select></label>
-            </div>
-            <div class="f"><span class="lab">Teacher</span>
-              <div class="seg" role="radiogroup">
-                <label><input type="radio" name="level" value="Qualified Teacher" checked><span>Qualified</span></label>
-                <label><input type="radio" name="level" value="Specialist Teacher"><span>Specialist</span></label>
-                <label><input type="radio" name="level" value="Not sure yet"><span>Not sure yet</span></label>
+              <div class="cond" id="selfFields" hidden>
+                <div class="row">
+                  <label class="f" for="fName"><span>Name</span><input id="fName" name="name" autocomplete="name"><p class="hint" id="h-name" hidden>Add your name.</p></label>
+                  <label class="f" for="fAge"><span>Age</span><input id="fAge" name="age" inputmode="numeric" autocomplete="off"><p class="hint" id="h-age" hidden>Add your age.</p></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="fEmail"><span>Email</span><input id="fEmail" name="email" type="email" autocomplete="email"><p class="hint" id="h-email" hidden>Add your email.</p></label>
+                  <label class="f" for="fWhatsapp"><span>WhatsApp</span><input id="fWhatsapp" name="whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-whatsapp" hidden>Add a WhatsApp number.</p></label>
+                </div>
               </div>
-            </div>
-            <label class="f" for="fWeek"><span>Weekly lesson time</span><select id="fWeek" name="weekly"><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select></label>
-            <label class="f" for="fTimes"><span>Preferred days and times</span><input id="fTimes" name="times"></label>
-            <label class="f" for="fNotes"><span>Current level and goals</span><textarea id="fNotes" name="notes"></textarea></label>
-            <p class="err" id="fErr" role="alert">Please add your name, WhatsApp number and a programme.</p>
-            <div class="acts"><button class="btn cta" type="submit">Send enrolment</button></div>
+              <div class="cond" id="childFields" hidden>
+                <div class="row">
+                  <label class="f" for="fChildName"><span>Child's name</span><input id="fChildName" name="child_name" autocomplete="off"><p class="hint" id="h-child_name" hidden>Add the child's name.</p></label>
+                  <label class="f" for="fChildAge"><span>Child's age</span><input id="fChildAge" name="child_age" inputmode="numeric" autocomplete="off"><p class="hint" id="h-child_age" hidden>Add the child's age.</p></label>
+                </div>
+                <div class="row">
+                  <label class="f" for="fGuardian"><span>Guardian's name</span><input id="fGuardian" name="guardian_name" autocomplete="name"><p class="hint" id="h-guardian_name" hidden>Add the guardian's name.</p></label>
+                  <label class="f" for="fGuardianWa"><span>Guardian's WhatsApp</span><input id="fGuardianWa" name="guardian_whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-guardian_whatsapp" hidden>Add the guardian's WhatsApp number.</p></label>
+                </div>
+                <label class="f" for="fGuardianEmail"><span>Guardian's email</span><input id="fGuardianEmail" name="guardian_email" type="email" autocomplete="email"><p class="hint" id="h-guardian_email" hidden>Add the guardian's email.</p></label>
+              </div>
+              <div class="f cond" id="genderField" hidden>
+                <span class="lab" id="genderLabel">Gender</span>
+                <div class="seg" role="radiogroup" aria-labelledby="genderLabel">
+                  <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+                  <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+                </div>
+                <p class="hint" id="h-gender" hidden>Choose male or female.</p>
+              </div>
+              <label class="f" for="fProg"><span>Programme</span><select id="fProg" name="programme"></select></label>
+              <label class="f" for="fLevel"><span>Current level</span><select id="fLevel" name="level"><option value="">Choose a level</option><option>Can't read Arabic yet</option><option>Reading slowly</option><option>Reading well, want Tajweed</option><option>Memorising (Hifz)</option><option>Ijazah</option></select></label>
+              <!-- Teacher tier wording lives only in TEACHER_COPY, in the script at the bottom of this file. -->
+              <div class="f" id="tierField">
+                <span class="lab" id="tierLabel">Teacher</span>
+                <div class="tiergrid" id="tierGrid" role="radiogroup" aria-labelledby="tierLabel"></div>
+                <p class="hint" id="h-tier" hidden>Choose a teacher.</p>
+              </div>
+              <label class="f" for="fPlan"><span>Weekly lesson time</span><select id="fPlan" name="plan"><option value="">Choose weekly time</option><option>2 × 30 min</option><option>3 × 30 min</option><option>4 × 30 min (or 2 × 1 hour)</option><option>Not sure, please advise</option></select><p class="hint" id="h-plan" hidden>Choose a weekly time.</p></label>
+              <div class="feepreview" id="feePreview" hidden aria-live="polite"></div>
+            </section>
+            <section class="block">
+              <h3>Contact</h3>
+              <div class="f" id="contactField">
+                <span class="ask" id="contactLabel">Who should we contact about lessons and payments?</span>
+                <div class="seg" role="radiogroup" aria-labelledby="contactLabel">
+                  <label id="contactStudent" hidden><input type="radio" name="main_contact" value="student"><span>The student</span></label>
+                  <label id="contactGuardian" hidden><input type="radio" name="main_contact" value="guardian"><span>The guardian</span></label>
+                  <label id="contactOther"><input type="radio" name="main_contact" value="other"><span>Someone else</span></label>
+                </div>
+                <p class="hint" id="h-main_contact" hidden>Choose who we should contact.</p>
+              </div>
+              <div class="cond" id="otherFields" hidden>
+                <label class="f" for="fContactName"><span>Their name</span><input id="fContactName" name="contact_name" autocomplete="name"><p class="hint" id="h-contact_name" hidden>Add their name.</p></label>
+                <div class="row">
+                  <label class="f" for="fContactEmail"><span>Their email</span><input id="fContactEmail" name="contact_email" type="email" autocomplete="email"><p class="hint" id="h-contact_email" hidden>Add their email.</p></label>
+                  <label class="f" for="fContactWa"><span>Their WhatsApp</span><input id="fContactWa" name="contact_whatsapp" type="tel" autocomplete="tel"><p class="hint" id="h-contact_whatsapp" hidden>Add their WhatsApp number.</p></label>
+                </div>
+              </div>
+              <div class="row">
+                <label class="f" for="fCountry"><span>Country</span><input id="fCountry" name="country" autocomplete="country-name"><p class="hint" id="h-country" hidden>Add a country.</p></label>
+                <label class="f" for="fTimezone"><span>Time zone</span><input id="fTimezone" name="timezone" autocomplete="off"></label>
+              </div>
+            </section>
+            <section class="block">
+              <h3>Timing</h3>
+              <label class="f" for="fStart"><span class="ask">Start date you're committing to</span><input id="fStart" name="start_date" type="date"><p class="hint" id="h-start_date" hidden>Choose the start date.</p></label>
+              <label class="f" for="fTimes"><span class="ask">Preferred days and times. Please give 2–3 options</span><input id="fTimes" name="preferred_times" autocomplete="off"><p class="hint" id="h-preferred_times" hidden>Add two or three times that suit you.</p></label>
+            </section>
+            <section class="block">
+              <h3>Learning</h3>
+              <div class="f">
+                <span class="ask">Which languages are you comfortable having lessons explained in?</span>
+                <div class="checks">
+                  <label><input type="checkbox" name="languages" value="English"><span>English</span></label>
+                  <label><input type="checkbox" name="languages" value="Arabic"><span>Arabic</span></label>
+                </div>
+              </div>
+              <label class="f" for="fGoals"><span class="ask">Main goal</span><textarea id="fGoals" name="goals"></textarea></label>
+              <label class="f" for="fNeeds"><span class="ask">Anything your teacher should know? e.g. learning difficulty, nerves, hearing</span><textarea id="fNeeds" name="learning_needs"></textarea></label>
+            </section>
+            <section class="block">
+              <h3>Last step</h3>
+              <label class="f" for="fHeard"><span>How did you hear about us?</span><select id="fHeard" name="heard_about_us"><option value="">Choose one</option><option>Instagram</option><option>Referred by someone</option><option>Google</option><option>WhatsApp group</option><option>Facebook</option><option>Other</option></select></label>
+              <label class="f cond" id="referredField" for="fReferred" hidden><span>Who referred you?</span><input id="fReferred" name="referred_by" autocomplete="off"></label>
+              <label class="agree"><input id="fPolicies" name="policies_agreed" type="checkbox" value="yes"><span>I have read and agree to the <a href="#policies">Student Attendance & Payment Policy</a> (fixed monthly fee, 24 hours' notice via Ilmaivo to reschedule, 2 weeks' annual leave per year, and 4 weeks' written notice to admin to pause or leave)</span></label>
+              <p class="hint" id="h-policies" hidden>Please agree to the policies.</p>
+              <label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+              <button class="btn cta waiting" type="button" id="paySend" aria-disabled="true">Pay now and secure your place</button>
+              <p class="payline" id="payNote" hidden>Still have questions? Message us on WhatsApp</p>
+              <button class="btn line" type="button" id="waSend">Send on WhatsApp</button>
+              <p id="formStatus" role="status" hidden></p>
+            </section>
           </form>
-          <div class="done tile t-olive" id="done" role="status">
-            <span class="label">Almost done</span>
-            <h3>JazakumAllahu khayran</h3>
-            <p>Your enrolment is ready. Tap below to send it to us on WhatsApp and we will reply to arrange your assessment.</p>
-            <a class="btn ivory" id="paySend" href="#" target="_blank" rel="noopener" style="display:none;width:100%"></a>
-            <div class="acts" style="justify-content:center"><a class="btn ivory" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="again">Edit details</button></div>
-          </div>
         </div>
         <div class="side">
           <div class="photo" style="aspect-ratio:5/4"><img src="img_study.jpg" alt="A quiet study room with a Qur'an on a low walnut table"></div>
@@ -560,99 +733,302 @@ footer .col{display:grid;gap:10px;align-content:start}
 <script>
 {
 const WA = "447763922752";
+const ENROL_ENDPOINT = "https://script.google.com/macros/s/AKfycbyg5UUYhixP5MT2ObPJ7z56C46CTM0XxrhR0y5tLMpju-VkfgmpM5HQaEB1mXX6xQw/exec"; // paste Google Apps Script /exec URL here
 
 const A="Adults and kids";
 const two=["2 × 30 min",53,70], three=["3 × 30 min",79,105], four=["4 × 30 min",105,140];
 const std=[two,three,four];
+// Course descriptions are Khadija's original wording. Do not paraphrase.
 const programmes = [
-  {n:"Qa'idah and Qur'an Reading Foundations", f:"Kids", kid:1, len:"Depends on starting level", book:"Silsilah Qa'idah Book",
-   intro:["This programme is designed for beginners who wish to learn how to read the Qur'an, starting from the very basics.","Students will learn to recognise and pronounce the Arabic alphabet, understand vowels and reading symbols, connect letters to form words, and gradually develop the ability to read complete words and sentences.","Working systematically through the Qa'idah, students will build their reading skills at their own pace. Once they demonstrate a secure understanding of the foundations, they will transition into reading directly from the Mushaf, initially focusing on Juz Amma, with opportunities to progress further depending on their ability."],
-   o:"To develop the foundational skills needed to read the Qur'an independently, accurately and confidently.", fees:std},
-  {n:"Qa'idah and Qur'an Reading Foundations", f:"Adults", len:"6 months", book:"Silsilah Qa'idah Book", tile:"t-olive",
-   t:"Read the Qur'an from the Mushaf on your own, with every letter right from the very first lesson.",
-   intro:["This programme is designed for complete beginners, or for those who grew up reading the Qur'an but never developed strong reading foundations.","Using the Silsilah Qa'idah Book, students will strengthen their understanding of the Arabic alphabet, pronunciation, vowels, reading symbols and connecting letters to form words and sentences. The programme also helps identify and correct common reading mistakes.","During this time, students will progress through the Qa'idah before transitioning into reading directly from the Mushaf. The amount covered will depend on each student's individual ability and progress."],
-   o:"To develop strong reading foundations and the confidence to read the Qur'an independently, accurately and fluently.", fees:std},
-  {n:"Qur'an Reading and Fluency Development", f:A, kid:1, len:"Depends on starting level",
-   intro:["This programme is designed for students who can already read the Qur'an but struggle with fluency, accuracy and maintaining a smooth flow in their recitation.","The course focuses on strengthening existing reading skills, correcting common mistakes and developing the confidence to read the Qur'an smoothly and accurately."],
-   workLabel:"Students will work on", work:["<b>Reading Fluency:</b> Developing a smooth, continuous flow of recitation, moving away from hesitant or letter-by-letter reading.","<b>Correct Elongation (Madd):</b> Learning to recognise and apply the correct elongation lengths, avoiding both excessive and insufficient elongation.","<b>Madd Silah:</b> Recognising and correctly applying Madd Silah Sughra and Madd Silah Kubra.","<b>Qur'anic Symbols:</b> Identifying and understanding the various symbols and signs within the Mushaf and their impact on reading.","<b>Pronunciation and Articulation:</b> Refining letter pronunciation and correcting common mistakes and letter confusions.","<b>Reading Accuracy:</b> Identifying overlooked details, correcting recurring errors and strengthening overall recitation.","<b>Practical Qur'an Reading:</b> Applying these skills through consistent reading directly from the Mushaf, with individual teacher guidance and correction."],
-   tail:"Lessons are tailored to each student's individual ability, focusing on their specific weaknesses and areas requiring improvement.",
-   o:"To develop smooth, accurate and confident Qur'an reading, establishing the fluency and foundational skills needed to progress into the formal study of Tajweed.", fees:std},
-  {n:"Tajweed Level 1 (for beginners)", f:A, kid:1, len:"6 months", book:"Silsilah Tajweed Book 1", tile:"t-earth",
-   t:"Know the rules inside out and use them every time you recite.",
-   intro:["This programme is designed for students who can read the Qur'an fluently and wish to develop a deeper understanding of Tajweed and its correct application.","Using the Silsilah Tajweed Book 1, students will study the foundational rules of Tajweed, combining theoretical learning with extensive practical application.","Approximately 60–70% of lesson time is dedicated to implementing the rules directly through Qur'an recitation, pronunciation correction and individual teacher guidance."],
-   o:"To develop a sound understanding of foundational Tajweed rules and the ability to apply them accurately during Qur'an recitation.", fees:std},
-  {n:"Tajweed Level 2", f:A, kid:1, len:"6 months", book:"Silsilah Tajweed Book 2",
-   intro:["This programme builds upon the knowledge gained in Level 1, allowing students to progress into more advanced Tajweed rules and refine their recitation.","Using the Silsilah Tajweed Book 2, students will deepen their theoretical understanding while dedicating approximately 60–70% of lesson time to practical implementation through Qur'an recitation, individual correction and guided practice."],
-   o:"To strengthen understanding of advanced Tajweed rules and develop greater accuracy, consistency and confidence in applying them during Qur'an recitation.", fees:std},
-  {n:"Hifdh: Qur'an Memorisation Programme", f:A, kid:1, len:"1, 2, 3 or 4 years", book:"Hifdh Planner App", tile:"t-sage",
-   t:"We aim to make every surah you memorise as firm as Surah Al Fatiha. The kind you could recite half asleep.",
-   intro:["Our Hifdh programme follows a distinctive Silsilah Institute approach to memorisation, using specific methods designed to establish strong, lasting retention from day one.","Students are taught how to memorise new portions in a structured way that strengthens their Hifdh from the outset, reducing the need to spend excessive time repeatedly relearning previously memorised portions. This is supported by consistent revision, repetition and individual teacher guidance.","Alongside their lessons, students can purchase the Hifdh Planner App, designed to support their memorisation and revision journey beyond lessons.","Our ultimate aim is to build Hifdh so firmly that students know their memorisation as confidently as they know Surah Al-Fatihah."],
-   durLabel:"Course Duration Options",
-   o:"To develop strong, accurate and lasting Hifdh, building confidence in both new and previously memorised portions.", fees:std},
-  {n:"Arabic Language Programme", f:A, kid:1, len:"Three levels", book:"Al-Arabiyyah Bayna Yadayk series",
-   intro:["This programme is designed for students who wish to develop their Arabic language skills through a structured and practical approach.","Using the Al-Arabiyyah Bayna Yadayk series (Books 1, 2 and 3), students will develop their Arabic vocabulary, reading, writing, listening and comprehension skills.","An important part of the programme is spoken Arabic practice, with students encouraged to communicate, hold conversations and apply what they learn through speaking Arabic during lessons."],
-   durLabel:"Course Structure", durText:"Three levels covering Books 1, 2 and 3.",
-   o:"To develop the ability to understand, speak, read and write Arabic with increasing confidence and fluency.", fees:std},
-  {n:"Nahw and Sarf: Arabic Grammar and Morphology", f:A, kid:1, len:"6 months",
-   intro:["This programme is designed for students who wish to develop a deeper understanding of the Arabic language through the study of grammar (Nahw) and morphology (Sarf).","Students will learn how Arabic words are structured, how sentences are formed, and how changes in word endings affect meaning. They will also explore word patterns, verb conjugations and the formation of different Arabic words.","Through structured learning and practical examples, students will develop the skills needed to understand Arabic more accurately, particularly when studying the Qur'an and Islamic texts."],
-   o:"To build a strong foundation in Arabic grammar and morphology, enabling students to understand how the Arabic language works and develop greater confidence in reading and understanding Arabic texts.", fees:std},
-  {n:"Tajweed and Hifdh Programme", f:A, kid:1, len:"Combined programme", comb:1,
-   intro:["This combined programme allows students to develop their Qur'an memorisation alongside the study and practical application of Tajweed.","Students will work on new memorisation using the distinctive Silsilah Hifdh methods, designed to establish strong retention from day one, while also learning to refine their recitation through the study and application of Tajweed rules.","The programme combines structured memorisation, revision, theoretical learning and practical recitation with individual teacher guidance."],
-   durLabel:"Weekly lessons", durText:"2 × 30 min of Tajweed and 2 × 30 min of Hifdh.",
-   o:"To develop strong, lasting Hifdh alongside accurate and confident Qur'an recitation with Tajweed.", fees:[four]},
-  {n:"Qur'an Fluency and Tajweed Programme", f:A, kid:1, len:"Combined programme", comb:1,
-   intro:["This combined programme is designed for students who can already read the Qur'an but need to strengthen their fluency and accuracy before progressing further in Tajweed.","Students will work on developing smoother recitation, correcting pronunciation errors, improving their application of elongation (Madd) and recognising Qur'anic reading symbols.","Alongside this, they will begin studying Tajweed rules, gradually applying their knowledge directly through Qur'an recitation."],
-   durLabel:"Weekly lessons", durText:"2 × 30 min of Fluency and 2 × 30 min of Tajweed.",
-   o:"To develop fluent, accurate Qur'an reading while building a strong understanding and practical application of Tajweed.", fees:[four]},
-  {n:"Arabic Language and Tajweed Programme", f:A, kid:1, len:"Combined programme", comb:1,
-   intro:["This combined programme allows students to develop their Arabic language skills while studying the rules of Qur'an recitation.","Using the Al-Arabiyyah Bayna Yadayk series, students will develop their vocabulary, reading, writing, listening and speaking skills, with regular opportunities to practise spoken Arabic during lessons.","Alongside this, students will study Tajweed and learn to apply its rules directly through Qur'an recitation."],
-   durLabel:"Weekly lessons", durText:"2 × 30 min of Arabic and 2 × 30 min of Tajweed.",
-   o:"To develop practical Arabic language skills alongside a deeper understanding and application of Tajweed.", fees:[four]},
-  {n:"Ijaza for Hafidhat: Hafs 'an 'Asim", f:"Adult women", spec:1, len:"About 1 year", tile:"t-ivory",
-   t:"Recite the whole Qur'an from memory to an authorised teacher and receive your ijaza.",
-   intro:["This programme is designed for women who have memorised the entire Qur'an and wish to obtain an Ijaza in the recitation of Hafs 'an 'Asim.","Students will recite the entire Qur'an from memory to an authorised teacher, refining their Hifdh, Tajweed and accuracy throughout the recitation.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) back to the Prophet ﷺ."],
-   durLabel:"Course Duration", durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
-   o:"To complete the full recitation of the Qur'an from memory and obtain Ijaza in Hafs 'an 'Asim.", fees:[three,four]},
-  {n:"Ijaza in Hafs 'an 'Asim", f:"Adults", spec:1, len:"About 1 year",
-   intro:["This programme is designed for students who wish to obtain Ijaza in the recitation of Hafs 'an 'Asim through a structured course of study and practical recitation.","Students will study the rules and characteristics of the recitation, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to an authorised teacher.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad)."],
-   durLabel:"Course Duration", durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
-   o:"To master the recitation of Hafs 'an 'Asim and obtain Ijaza with Sanad.", fees:[three,four]},
-  {n:"Ijaza in the Qira'at", f:"Adults", spec:1, len:"About 1 year per Qira'ah",
-   intro:["This programme is designed for students who wish to obtain Ijaza in one of the Qira'at through a structured course of study and practical recitation.","Students will study the rules and characteristics of the chosen Qira'ah, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to a teacher authorised in that Qira'ah.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) in that recitation."],
-   durLabel:"Course Duration", durText:"Approximately 1 year per Qira'ah, with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
-   o:"To master the recitation of the chosen Qira'ah and obtain Ijaza with Sanad.", fees:[three,four]}
+  {
+    group:"core",
+    n:"Qa'idah and Qur'an Reading Foundations",
+    f:"Adults & kids",
+    len:"6 months",
+    book:"Silsilah Qa'idah Book",
+    tile:"t-olive",
+    t:"Read the Qur'an from the Mushaf on your own, with every letter right from the very first lesson.",
+    parts:[
+    {
+      f:"Kids",
+      book:"Silsilah Qa'idah Book",
+      intro:["This programme is designed for beginners who wish to learn how to read the Qur'an, starting from the very basics.","Students will learn to recognise and pronounce the Arabic alphabet, understand vowels and reading symbols, connect letters to form words, and gradually develop the ability to read complete words and sentences.","Working systematically through the Qa'idah, students will build their reading skills at their own pace. Once they demonstrate a secure understanding of the foundations, they will transition into reading directly from the Mushaf, initially focusing on Juz Amma, with opportunities to progress further depending on their ability."],
+      o:"To develop the foundational skills needed to read the Qur'an independently, accurately and confidently."
+    },
+    {
+      f:"Adults",
+      book:"Silsilah Qa'idah Book",
+      intro:["This programme is designed for complete beginners, or for those who grew up reading the Qur'an but never developed strong reading foundations.","Using the Silsilah Qa'idah Book, students will strengthen their understanding of the Arabic alphabet, pronunciation, vowels, reading symbols and connecting letters to form words and sentences. The programme also helps identify and correct common reading mistakes.","During this time, students will progress through the Qa'idah before transitioning into reading directly from the Mushaf. The amount covered will depend on each student's individual ability and progress."],
+      o:"To develop strong reading foundations and the confidence to read the Qur'an independently, accurately and fluently."
+    }
+    ],
+    note:"(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Qur'an Reading and Fluency Development",
+    f:"Adults and kids",
+    len:"Depends on starting level",
+    intro:["This programme is designed for students who can already read the Qur'an but struggle with fluency, accuracy and maintaining a smooth flow in their recitation.","The course focuses on strengthening existing reading skills, correcting common mistakes and developing the confidence to read the Qur'an smoothly and accurately."],
+    workLabel:"Students will work on",
+    work:["<b>Reading Fluency:</b> Developing a smooth, continuous flow of recitation, moving away from hesitant or letter-by-letter reading.","<b>Correct Elongation (Madd):</b> Learning to recognise and apply the correct elongation lengths, avoiding both excessive and insufficient elongation.","<b>Madd Silah:</b> Recognising and correctly applying Madd Silah Sughra and Madd Silah Kubra.","<b>Qur'anic Symbols:</b> Identifying and understanding the various symbols and signs within the Mushaf and their impact on reading.","<b>Pronunciation and Articulation:</b> Refining letter pronunciation and correcting common mistakes and letter confusions.","<b>Reading Accuracy:</b> Identifying overlooked details, correcting recurring errors and strengthening overall recitation.","<b>Practical Qur'an Reading:</b> Applying these skills through consistent reading directly from the Mushaf, with individual teacher guidance and correction."],
+    tail:"Lessons are tailored to each student's individual ability, focusing on their specific weaknesses and areas requiring improvement.",
+    o:"To develop smooth, accurate and confident Qur'an reading, establishing the fluency and foundational skills needed to progress into the formal study of Tajweed.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Tajweed Level 1 (for beginners)",
+    f:"Adults and kids",
+    len:"6 months",
+    book:"Silsilah Tajweed Book 1",
+    tile:"t-earth",
+    t:"Know the rules inside out and use them every time you recite.",
+    intro:["This programme is designed for students who can read the Qur'an fluently and wish to develop a deeper understanding of Tajweed and its correct application.","Using the Silsilah Tajweed Book 1, students will study the foundational rules of Tajweed, combining theoretical learning with extensive practical application.","Approximately 60–70% of lesson time is dedicated to implementing the rules directly through Qur'an recitation, pronunciation correction and individual teacher guidance."],
+    o:"To develop a sound understanding of foundational Tajweed rules and the ability to apply them accurately during Qur'an recitation.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Tajweed Level 2",
+    f:"Adults and kids",
+    len:"6 months",
+    book:"Silsilah Tajweed Book 2",
+    intro:["This programme builds upon the knowledge gained in Level 1, allowing students to progress into more advanced Tajweed rules and refine their recitation.","Using the Silsilah Tajweed Book 2, students will deepen their theoretical understanding while dedicating approximately 60–70% of lesson time to practical implementation through Qur'an recitation, individual correction and guided practice."],
+    o:"To strengthen understanding of advanced Tajweed rules and develop greater accuracy, consistency and confidence in applying them during Qur'an recitation.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Hifdh: Qur'an Memorisation Programme",
+    f:"Adults and kids",
+    len:"1, 2, 3 or 4 years",
+    book:"Hifdh Planner App",
+    tile:"t-sage",
+    t:"We aim to make every surah you memorise as firm as Surah Al Fatiha. The kind you could recite half asleep.",
+    intro:["Our Hifdh programme follows a distinctive Silsilah Institute approach to memorisation, using specific methods designed to establish strong, lasting retention from day one.","Students are taught how to memorise new portions in a structured way that strengthens their Hifdh from the outset, reducing the need to spend excessive time repeatedly relearning previously memorised portions. This is supported by consistent revision, repetition and individual teacher guidance.","Alongside their lessons, students can purchase the Hifdh Planner App, designed to support their memorisation and revision journey beyond lessons.","Our ultimate aim is to build Hifdh so firmly that students know their memorisation as confidently as they know Surah Al-Fatihah."],
+    durLabel:"Course Duration Options",
+    o:"To develop strong, accurate and lasting Hifdh, building confidence in both new and previously memorised portions.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Arabic Language Programme",
+    f:"Adults and kids",
+    len:"Three levels",
+    book:"Al-Arabiyyah Bayna Yadayk series",
+    intro:["This programme is designed for students who wish to develop their Arabic language skills through a structured and practical approach.","Using the Al-Arabiyyah Bayna Yadayk series (Books 1, 2 and 3), students will develop their Arabic vocabulary, reading, writing, listening and comprehension skills.","An important part of the programme is spoken Arabic practice, with students encouraged to communicate, hold conversations and apply what they learn through speaking Arabic during lessons."],
+    durLabel:"Course Structure",
+    durText:"Three levels covering Books 1, 2 and 3.",
+    o:"To develop the ability to understand, speak, read and write Arabic with increasing confidence and fluency.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Nahw and Sarf: Arabic Grammar and Morphology",
+    f:"Adults and kids",
+    len:"6 months",
+    intro:["This programme is designed for students who wish to develop a deeper understanding of the Arabic language through the study of grammar (Nahw) and morphology (Sarf).","Students will learn how Arabic words are structured, how sentences are formed, and how changes in word endings affect meaning. They will also explore word patterns, verb conjugations and the formation of different Arabic words.","Through structured learning and practical examples, students will develop the skills needed to understand Arabic more accurately, particularly when studying the Qur'an and Islamic texts."],
+    o:"To build a strong foundation in Arabic grammar and morphology, enabling students to understand how the Arabic language works and develop greater confidence in reading and understanding Arabic texts.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Ijaza for Hafidhat: Hafs 'an 'Asim",
+    f:"Adult women",
+    len:"About 1 year",
+    tile:"t-ivory",
+    t:"Recite the whole Qur'an from memory to an authorised teacher and receive your ijaza.",
+    spec:1,
+    intro:["This programme is designed for women who have memorised the entire Qur'an and wish to obtain an Ijaza in the recitation of Hafs 'an 'Asim.","Students will recite the entire Qur'an from memory to an authorised teacher, refining their Hifdh, Tajweed and accuracy throughout the recitation.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) back to the Prophet ﷺ."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To complete the full recitation of the Qur'an from memory and obtain Ijaza in Hafs 'an 'Asim.",
+    fees:[three,four]
+  },
+  {
+    group:"core",
+    n:"Ijaza in Hafs 'an 'Asim",
+    f:"Adults",
+    len:"About 1 year",
+    spec:1,
+    intro:["This programme is designed for students who wish to obtain Ijaza in the recitation of Hafs 'an 'Asim through a structured course of study and practical recitation.","Students will study the rules and characteristics of the recitation, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to an authorised teacher.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad)."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To master the recitation of Hafs 'an 'Asim and obtain Ijaza with Sanad.",
+    fees:[three,four]
+  },
+  {
+    group:"core",
+    n:"Ijaza in the Qira'at",
+    f:"Adults",
+    len:"About 1 year per Qira'ah",
+    spec:1,
+    intro:["This programme is designed for students who wish to obtain Ijaza in one of the Qira'at through a structured course of study and practical recitation.","Students will study the rules and characteristics of the chosen Qira'ah, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to a teacher authorised in that Qira'ah.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) in that recitation."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year per Qira'ah, with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To master the recitation of the chosen Qira'ah and obtain Ijaza with Sanad.",
+    fees:[three,four]
+  },
+  {
+    group:"combined",
+    n:"Tajweed and Hifdh Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme allows students to develop their Qur'an memorisation alongside the study and practical application of Tajweed.","Students will work on new memorisation using the distinctive Silsilah Hifdh methods, designed to establish strong retention from day one, while also learning to refine their recitation through the study and application of Tajweed rules.","The programme combines structured memorisation, revision, theoretical learning and practical recitation with individual teacher guidance."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Tajweed and 2 × 30 min of Hifdh.",
+    o:"To develop strong, lasting Hifdh alongside accurate and confident Qur'an recitation with Tajweed.",
+    fees:[four]
+  },
+  {
+    group:"combined",
+    n:"Qur'an Fluency and Tajweed Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme is designed for students who can already read the Qur'an but need to strengthen their fluency and accuracy before progressing further in Tajweed.","Students will work on developing smoother recitation, correcting pronunciation errors, improving their application of elongation (Madd) and recognising Qur'anic reading symbols.","Alongside this, they will begin studying Tajweed rules, gradually applying their knowledge directly through Qur'an recitation."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Fluency and 2 × 30 min of Tajweed.",
+    o:"To develop fluent, accurate Qur'an reading while building a strong understanding and practical application of Tajweed.",
+    fees:[four]
+  },
+  {
+    group:"combined",
+    n:"Arabic Language and Tajweed Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme allows students to develop their Arabic language skills while studying the rules of Qur'an recitation.","Using the Al-Arabiyyah Bayna Yadayk series, students will develop their vocabulary, reading, writing, listening and speaking skills, with regular opportunities to practise spoken Arabic during lessons.","Alongside this, students will study Tajweed and learn to apply its rules directly through Qur'an recitation."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Arabic and 2 × 30 min of Tajweed.",
+    o:"To develop practical Arabic language skills alongside a deeper understanding and application of Tajweed.",
+    fees:[four]
+  }
 ];
-const PAY = {}; // Stripe payment links, keyed by monthly price, e.g. PAY[53] = "https://buy.stripe.com/..."
+
+/* ============================================================
+   TEACHER TIER COPY
+   Edit the wording here. The enrolment form reads these titles,
+   from-prices, short summaries, full descriptions and the note
+   from this object only.
+   ============================================================ */
+const TEACHER_COPY = {
+  qualified: {
+    value: "Qualified Teacher",
+    title: "Qualified Teacher",
+    from: "from £53/month",
+    summary: "Experienced Qur'an educators, well advanced in their Ijazah studies. Many are Hafizaat with 5–10 years of teaching.",
+    more: [
+      "Our Qualified Teachers are knowledgeable and experienced Qur'an educators with a strong foundation in Tajweed and Qur'anic recitation.",
+      "They have a thorough understanding of Tajweed rules and their practical application, and are already well advanced in their formal Ijazah studies, with many approaching completion of the Ijazah process.",
+      "Many are also Hafizaat, having memorised the entire Qur'an, and generally have around 5–10 years of teaching experience."
+    ]
+  },
+  specialist: {
+    value: "Specialist Teacher",
+    title: "Specialist Teacher",
+    from: "from £70/month",
+    summary: "Ijazah-certified Qur'an educators with 10–30 years of teaching. Some hold Ijazahs in all ten Qira'at.",
+    more: [
+      "Our Specialist Teachers are highly experienced Qur'an educators who have already obtained formal Ijazah in Qur'anic recitation, having completed the process of having their recitation verified through an established chain of transmission.",
+      "They generally have between 10–30 years of teaching experience, alongside advanced qualifications and extensive expertise in Tajweed and Qur'anic recitation.",
+      "Some of our Specialist Teachers hold multiple Ijazahs, including specialist qualifications across the ten Qira'at. We even have teachers who hold all ten Qira'at Ijazahs."
+    ]
+  },
+  male: {
+    value: "Male teacher",
+    title: "Male teacher — for teenage boys and men",
+    text: "We can arrange a qualified male teacher for boys aged 13+ and men. Fill in the form and we'll match you personally on WhatsApp."
+  },
+  unsure: {
+    value: "Not sure, please recommend",
+    title: "Not sure, please recommend",
+    text: "We'll recommend the right teacher after reading your details."
+  },
+  note: "Both categories offer high-quality Qur'an education, with the distinction being the level of formal Ijazah certification, years of teaching experience and depth of specialisation. Our aim is to provide students with access to excellent teachers at different stages of formal certification and experience, according to their individual learning goals."
+};
+/* Stripe payment links: one-off payments for the month.
+   Keyed by teacher tier and weekly lesson plan, never by price.
+   £105 is both Qualified 4×30 and Specialist 3×30, with different links. */
+const PAY = {
+  qualified: {
+    "2x30": "https://buy.stripe.com/eVq3co4PubWAcTq2z03ks08",
+    "3x30": "https://buy.stripe.com/5kQ00cbdS2m0g5Cb5w3ks0a",
+    "4x30": "https://buy.stripe.com/5kQ6oAa9Od0EbPm2z03ks0c"
+  },
+  specialist: {
+    "2x30": "https://buy.stripe.com/eVq3cogyc8KobPma1s3ks09",
+    "3x30": "https://buy.stripe.com/3cI7sEa9O5yc6v25Lc3ks0b",
+    "4x30": "https://buy.stripe.com/28EeV695K5yc06E3D43ks0d"
+  }
+};
+const tierCard = (key, extra) => {
+  const t = TEACHER_COPY[key];
+  if(!t.from) return `<label class="tier quiet${extra||""}"><input type="radio" name="tier" value="${t.value}"><span class="tier-name">${t.title}</span><span class="tier-copy">${t.text}</span></label>`;
+  const id = "tierMore-"+key;
+  return `<div class="tier${extra||""}"><label class="tier-hit"><input type="radio" name="tier" value="${t.value}"><span class="tier-k">Teacher level</span><span class="tier-from">${t.from}</span><span class="tier-name">${t.title}</span><span class="tier-copy">${t.summary}</span></label><button type="button" class="tier-more" aria-expanded="false" aria-controls="${id}">Read more</button><div class="tier-full" id="${id}" hidden>${t.more.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
+};
 const $ = id => document.getElementById(id);
+$("tierGrid").innerHTML = tierCard("qualified") + tierCard("specialist"," spec") + `<p class="tier-note">${TEACHER_COPY.note}</p><p class="nudge" id="maleNudge" hidden>Looking for a male teacher? Choose the Male teacher option below.</p>` + tierCard("male"," male") + tierCard("unsure");
+$("tierGrid").addEventListener("click", e => {
+  const btn = e.target.closest(".tier-more");
+  if(!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const open = btn.getAttribute("aria-expanded")==="true";
+  btn.setAttribute("aria-expanded", open ? "false" : "true");
+  document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
+  btn.textContent = open ? "Read more" : "Read less";
+});
 const wk = (w,p) => p&&p.comb ? "2 × 30 min of each subject" : (w[0]===four[0] ? "4 × 30 min (or 2 × 1 hour)" : w[0]);
 
 $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
   `<article class="tile ${p.tile}"><span class="label">${p.len}</span><h3>${p.n.replace(/ \(for beginners\)/,"").replace(/: .*/,"")}</h3><p>${p.t}</p></article>`).join("");
 
 const feeBox = (p,i) => `<div class="feebox"><div class="fhead"><span>Weekly time</span>${p.spec?"":"<span>Qualified</span>"}<span>Specialist</span></div>${p.fees.map(f=>`<div class="frow"><span class="fw">${wk(f,p)}</span>${p.spec?"":`<span class="fp">£${f[1]}<small>per month</small></span>`}<span class="fp">£${f[2]}<small>per month</small></span></div>`).join("")}<a class="btn cta" href="#enrol" data-pick="${i}" style="width:100%;margin-top:6px">Choose this programme</a></div>`;
-$("progList").innerHTML = programmes.map((p,i) =>
-  `<article class="prow" id="prog-${i}" data-adults="${p.f.includes("Adult")?1:0}" data-kids="${p.kid||p.f==="Kids"?1:0}">
+const durationLine = p => p.durText ? `<p class="bookline"><b>${p.durLabel}:</b> ${p.durText}</p>` : (p.durLabel ? `<p class="bookline"><b>${p.durLabel}:</b> ${p.len}.</p>` : (p.len ? `<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>` : ""));
+const aboutBlock = p => `<span class="label">About this programme</span><ul class="list win">${p.intro.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.work?`<span class="label">${p.workLabel}</span><ul class="list">${p.work.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>`:""}${p.tail?`<p class="bookline">${p.tail}</p>`:""}${durationLine(p)}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a></p>`:""}`;
+const progBody = p => p.parts
+  ? p.parts.map(part => `<div style="display:grid;gap:14px"><span class="label">${part.f}</span>${aboutBlock(part)}</div>`).join("") + `<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>${p.note?`<p class="soft">${p.note}</p>`:""}`
+  : aboutBlock(p);
+const progArticle = (p,i) => `<article class="prow" id="prog-${i}">
    <div class="k"><span>${p.f}</span><h3>${p.n}</h3><span class="plen">${p.len}</span></div>
-   <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.intro.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.work?`<span class="label">${p.workLabel}</span><ul class="list">${p.work.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>`:""}${p.tail?`<p class="bookline">${p.tail}</p>`:""}${p.durText?`<p class="bookline"><b>${p.durLabel}:</b> ${p.durText}</p>`:(p.durLabel?`<p class="bookline"><b>${p.durLabel}:</b> ${p.len}.</p>`:`<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>`)}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a>, available in our shop</p>`:""}</div>
-   ${feeBox(p,i)}</article>`).join("");
-document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b){ const sel=$("fProg"); if(sel) sel.value = programmes[b.dataset.pick].n; } });
+   <div style="display:grid;gap:22px">${progBody(p)}</div>
+   ${feeBox(p,i)}</article>`;
+$("coreList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="core").map(([p,i])=>progArticle(p,i)).join("");
+$("combList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="combined").map(([p,i])=>progArticle(p,i)).join("");
+document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b){ const sel=$("fProg"); if(sel){ sel.value = programmes[b.dataset.pick].n; sel.dispatchEvent(new Event("change",{bubbles:true})); } } });
 
 $("feeRows").innerHTML = programmes.map(p => p.fees.map((f,i) =>
   `<tr><td>${i?"":p.n}</td><td data-l="For">${i?"":p.f}</td><td data-l="Duration">${i?"":p.len}</td><td data-l="Weekly time">${wk(f,p)}</td><td data-l="Qualified" class="money">${p.spec?"Not available":"£"+f[1]}</td><td data-l="Specialist" class="money">£${f[2]}</td></tr>`).join("")).join("");
 
 const books = [
-  {n:"Silsilah Qa'idah Book", c:"c-olive", t:"Qa'idah", soon:1, prog:"Qa'idah and Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson."},
-  {n:"Silsilah Tajweed Book 1", c:"c-earth", t:"Tajweed 1", soon:1, prog:"Tajweed Level 1", d:"The foundations of Tajweed, taught alongside recitation, so every rule is practised and not just memorised."},
-  {n:"Silsilah Tajweed Book 2", c:"c-sage", t:"Tajweed 2", soon:1, prog:"Tajweed Level 2", d:"Builds on Book 1, taking students further into the rules and how to apply them in their own recitation."},
+  {n:"Tajweed Unpacked — Level 1", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The foundational rules of Tajweed, taught alongside recitation in Level 1.", covers:[["cover_l1_textbook.jpg","Textbook"],["cover_l1_workbook.jpg","Workbook"]]},
+  {n:"Tajweed Unpacked — Level 2", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The advanced rules, building on Level 1 and practised in recitation.", covers:[["cover_l2_textbook.jpg","Textbook"],["cover_l2_workbook.jpg","Workbook"]]},
+  {n:"Silsilah Qa'idah Book", soon:1, prog:"Qa'idah & Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson.", covers:[["cover_qaidah.jpg","Cover"]]},
   {n:"Hifdh Planner App", app:1, price:"£27", prog:"Hifdh Programme", d:"Plan new memorisation and revision in one place, so old pages are never lost."}
 ];
-$("bookList").innerHTML = books.map(b => `<article class="book">${b.app?`<div class="phone"><div><img src="logo_ivory.png" alt=""><b>Hifdh Planner</b></div></div>`:`<div class="cover ${b.c}"><img src="${b.c==="c-sage"?"logo_green.png":"logo_ivory.png"}" alt=""><b>${b.t}</b><i>Silsilah Institute</i></div>`}<span class="label">${b.prog}</span><h3>${b.n}</h3><p>${b.d}</p><div class="bprice">${b.soon?'<span class="soon">Coming soon</span><a class="btn line wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Notify me</a>':'<span>'+b.price+'</span><a class="btn cta wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Order</a>'}</div></article>`).join("");
+$("bookList").innerHTML = books.map(b => {
+  const cover = b.covers
+    ? `<div class="fronts${b.covers.length===1?" one":""}">${b.covers.map(([src,kind])=>`<figure><img src="${src}" alt="${b.n}, ${kind} front cover"><figcaption>${kind}</figcaption></figure>`).join("")}</div>`
+    : b.app?`<div class="phone"><div><img src="logo_ivory.png" alt=""><b>Hifdh Planner</b></div></div>`:`<div class="cover ${b.c}"><img src="${b.c==="c-sage"?"logo_green.png":"logo_ivory.png"}" alt=""><b>${b.t}</b><i>Silsilah Institute</i></div>`;
+  const action = b.wait ? '<span class="soon">Coming soon</span>' : b.soon ? '<span class="soon">Coming soon</span><a class="btn line wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Notify me</a>' : '<span>'+b.price+'</span><a class="btn cta wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Order</a>';
+  return `<article class="book${b.covers&&b.covers.length>1?" pair":""}">${cover}<span class="label">${b.prog}</span><h3>${b.n}</h3>${b.by?`<p>${b.by}</p>`:""}<p>${b.d}</p><div class="bprice">${action}</div></article>`;
+}).join("");
 
-const policies = ["One fixed monthly fee, paid before the month begins.","Up to 2 reschedules a month with 24 hours' notice, taken within the same month.","Lessons missed without notice cannot be made up or refunded.","Teacher cancellations are always made up.","Closed for Eid al Fitr and Eid al Adha, which are included in the fee.","Holidays: 1 week's notice. Pay 50% to hold your slot, for up to 4 weeks per break and 8 weeks a year.","Leaving: one full month's notice. If leaving within the first 3 months, the final bill is worked out per lesson."];
-$("policyList").innerHTML = policies.map(x=>`<li>${x}</li>`).join("");
+const policies = [
+  ["Monthly fees and payment", "The fee is fixed throughout the year. It secures the student's regular teacher and allocated lesson time. New students secure their place through Stripe when enrolling. Ongoing monthly fees are paid by standing order on the 1st of each month. Students may also arrange with admin to pay 3 months in advance. Once a start date and lesson time are agreed, the reserved slot is chargeable from that agreed date."],
+  ["Rescheduling and Ilmaivo", "A student may reschedule 1 or 2 lessons a month, depending on weekly lesson frequency and teacher availability. The request is made through the online portal, Ilmaivo, at least 24 hours before the lesson. Missed lessons, and requests with less than 24 hours' notice, are chargeable. If a teacher confirms that no alternative time is available, the lesson is refunded in full and does not count towards the monthly allowance."],
+  ["Annual leave and Eid", "Each student has 2 weeks of annual leave per calendar year, or 1 week if enrolling after June. Leave is taken in complete Monday–Sunday weeks, as 2 consecutive weeks or 2 separate weeks, and is requested at least 2 weeks in advance through Ilmaivo. The standing order stays active. 1/4 of the monthly fee for each leave week is refunded by bank transfer within 7 days of the bank details being provided. Annual leave cannot be taken during a notice period, and it does not carry over. Two days off for each Eid are already included in the monthly fee."],
+  ["Illness and emergencies", "For a short illness, use a monthly reschedule or an annual leave week. For a serious or long-term illness, or for childbirth, lasting more than 2 consecutive weeks, the student may release the slot, or hold the teacher and slot at 50% of the monthly fee."],
+  ["Teacher absences", "For an occasional missed or cancelled lesson, the student's regular teacher will normally make it up. If the teacher is away for several days or longer, such as illness or travel, or has several classes to make up and cannot cover them, Silsilah Institute arranges a qualified substitute of the same level or higher. If neither the regular teacher nor a substitute can cover the lesson, it is refunded in full."],
+  ["Pausing, reducing or leaving", "4 weeks' written notice to admin is required, through Ilmaivo, email, or WhatsApp. Notice given only to a teacher is not valid. Weeks run Monday–Sunday. Any week that has started is chargeable, and unused weeks are refunded at 1/4 of the monthly fee per week."]
+];
+$("policyList").innerHTML = policies.map(([t,b])=>`<li><span><b>${t}.</b> ${b}</span></li>`).join("");
 
-const kidsCopy = {"Qa'idah and Qur'an Reading Foundations":"Starting from the very basics, then reading from the Mushaf on their own.","Qur'an Reading and Fluency Development":"Reading smoothly and confidently, without stopping on every word.","Tajweed Level 1 (for beginners)":"Knowing the rules and using them every time they read.","Tajweed Level 2":"Moving on to more advanced rules, with practice in every lesson.","Hifdh: Qur'an Memorisation Programme":"Surahs as firm as Al Fatiha, revised gently every day.","Arabic Language Programme":"Reading, writing and speaking Arabic, one level at a time.","Nahw and Sarf: Arabic Grammar and Morphology":"Seeing how the words of the Qur'an are built.","Tajweed and Hifdh Programme":"Memorising and reciting correctly, side by side.","Qur'an Fluency and Tajweed Programme":"Smoother reading while starting the rules of Tajweed.","Arabic Language and Tajweed Programme":"Learning Arabic alongside the rules of recitation."};
-$("kidsList").innerHTML = programmes.map((p,i)=>[p,i]).filter(x=>x[0].kid||x[0].f==="Kids").map(([p,i]) => `<a class="kcard" href="#programmes" data-go="${i}"><span class="label">${p.len}</span><h3 class="hand">${p.n.replace(/: .*/,"").replace(" Programme","").replace(" (for beginners)","").toLowerCase()}</h3><p>${kidsCopy[p.n]}</p><span style="font:600 13px Manrope,sans-serif;color:#5b6150">from £${p.fees[0][1]} a month</span><span class="kmore">see details</span></a>`).join("");
 const teachers = ["Ustadha Khadija","Ustadha Safa","Ustadha Maryam","Ustadha Reem","Ustadh Muhammad"];
 const tones = ["t-olive","t-sage","t-ivory","t-earth","t-olive"];
 $("teachList").innerHTML = teachers.map((t,i) => `<div class="tile ${tones[i]}"><span class="label">Teacher</span><h3>${t}</h3></div>`).join("");
@@ -675,49 +1051,241 @@ document.querySelectorAll(".wa-book").forEach(a => a.href = waLink("Assalamu ala
 document.querySelectorAll(".waNum").forEach(s => s.textContent = "+44 7763 922752");
 $("yr").textContent = new Date().getFullYear();
 
-const setFilter = f => {
-  document.querySelectorAll("#progFilter .fbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.f===f));
-  document.querySelectorAll("#progList .prow").forEach(r => r.hidden = !(f==="all" || r.dataset[f]==="1"));
-};
-$("progFilter").addEventListener("click", e => { const b = e.target.closest(".fbtn"); if(b) setFilter(b.dataset.f); });
-let goTo = null;
-$("kidsList").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if(a) goTo = a.dataset.go; });
 const pages = ["home","programmes","teachers","kids","resources","fees","enrol","contact"];
 const show = () => {
   const h = location.hash.slice(1);
-  const p = pages.includes(h) ? h : "home";
+  const policies = h==="policies";
+  const p = pages.includes(h) ? h : policies ? "fees" : "home";
   pages.forEach(x => $("p-"+x).classList.toggle("on", x===p));
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href")==="#"+p ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded","false");
   window.scrollTo(0,0);
-  if(p==="programmes"){
-    if(goTo!==null){ setFilter("kids"); const el=$("prog-"+goTo); goTo=null; if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); }
-  }
+  if(policies){ const el=$("policies"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}), 50); }
 };
 addEventListener("hashchange", show); show();
 $("menuBtn").addEventListener("click", () => { const o = $("nav").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", o); });
 
+const planKey = weekly => !weekly ? "" : weekly.startsWith("2 ") ? "2x30" : weekly.startsWith("3 ") ? "3x30" : weekly.startsWith("4 ") ? "4x30" : "";
+const tierKey = level => !level ? "" : level.startsWith("Qualified") ? "qualified" : level.startsWith("Specialist") ? "specialist" : "";
+const planRows = {"2x30":two,"3x30":three,"4x30":four};
+const planLabel = key => key==="4x30" ? "4 × 30 min (or 2 × 1 hour)" : planRows[key][0];
+function enrolmentOffer(weekly, tierValue){
+  const tier = tierKey(tierValue), key = planKey(weekly), row = planRows[key];
+  const base = {tier, key, tierLabel: tier ? TEACHER_COPY[tier].title : "", planLabel: key ? planLabel(key) : ""};
+  if(!tierValue || !weekly) return {...base, price:0, href:"", kind:"incomplete"};
+  if(!tier || !key) return {...base, price:0, href:"", kind:"unsure"};
+  return {...base, price: row[tier==="qualified" ? 1 : 2], href: PAY[tier][key], kind:"pay"};
+}
 const form = $("enrolForm");
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(form));
-  if(!f.name.trim() || !f.phone.trim() || !f.programme){ $("fErr").style.display="block"; return; }
-  $("fErr").style.display="none";
-  const msg = ["Assalamu alaikum, I would like to enrol at Silsilah Institute.","",
-    "Name: "+f.name, "WhatsApp: "+f.phone, f.email?"Email: "+f.email:"", f.country?"Country: "+f.country:"",
-    "Student: "+f.who+(f.student?" ("+f.student+")":""), "Programme: "+f.programme, "Teacher: "+f.level, "Weekly time: "+f.weekly,
-    f.times?"Preferred times: "+f.times:"", f.notes?"Level and goals: "+f.notes:""].filter(Boolean).join("\n");
-  $("waSend").href = waLink(msg);
-  const prog = programmes.find(x=>x.n===f.programme);
-  const row = prog && (f.weekly.startsWith("2 ") ? two : f.weekly.startsWith("3 ") ? three : f.weekly.startsWith("4 ") ? four : null);
-  const lvl = f.level.startsWith("Qualified") ? 1 : f.level.startsWith("Specialist") ? 2 : 0;
-  const price = prog && row && lvl && prog.fees.some(x=>x[0]===row[0]) && !(prog.spec && lvl===1) ? row[lvl] : 0;
-  const pay = $("paySend");
-  if(price && PAY[price]){ pay.href = PAY[price]; pay.textContent = "Pay £"+price+" per month and secure your place"; pay.style.display="flex"; }
-  else pay.style.display="none";
-  form.style.display="none"; $("done").style.display="grid";
+const radioVal = name => { const el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; };
+const fieldVal = name => { const el = form.querySelector('[name="'+name+'"]'); return el && "value" in el ? el.value.trim() : ""; };
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+let tried = false;
+function missingFields(){
+  const out = [], need = (id, ok, msg) => { if(!ok) out.push({id, msg}); };
+  const who = radioVal("lessons_for");
+  const contact = radioVal("main_contact");
+  need("h-for", who==="self" || who==="child", "Choose who the lessons are for.");
+  if(who==="self"){
+    need("h-name", fieldVal("name"), "Add your name.");
+    need("h-email", emailOk(fieldVal("email")), "Add your email.");
+    need("h-whatsapp", fieldVal("whatsapp"), "Add a WhatsApp number.");
+    need("h-age", fieldVal("age"), "Add your age.");
+  }
+  if(who==="child"){
+    need("h-child_name", fieldVal("child_name"), "Add the child's name.");
+    need("h-child_age", fieldVal("child_age"), "Add the child's age.");
+    need("h-guardian_name", fieldVal("guardian_name"), "Add the guardian's name.");
+    need("h-guardian_whatsapp", fieldVal("guardian_whatsapp"), "Add the guardian's WhatsApp number.");
+    need("h-guardian_email", emailOk(fieldVal("guardian_email")), "Add the guardian's email.");
+  }
+  if(who) need("h-gender", radioVal("gender")==="Male" || radioVal("gender")==="Female", "Choose male or female.");
+  const contactOk = who==="self" ? contact==="student" || contact==="other" : who==="child" ? contact==="guardian" || contact==="other" : false;
+  if(who) need("h-main_contact", contactOk, "Choose who we should contact.");
+  if(contact==="other"){
+    need("h-contact_name", fieldVal("contact_name"), "Add their name.");
+    need("h-contact_email", emailOk(fieldVal("contact_email")), "Add their email.");
+    need("h-contact_whatsapp", fieldVal("contact_whatsapp"), "Add their WhatsApp number.");
+  }
+  need("h-country", fieldVal("country"), "Add a country.");
+  need("h-start_date", fieldVal("start_date"), "Choose the start date.");
+  need("h-preferred_times", fieldVal("preferred_times"), "Add two or three times that suit you.");
+  need("h-tier", !!radioVal("tier"), "Choose a teacher.");
+  if(!radioVal("tier").startsWith("Male teacher")) need("h-plan", !!fieldVal("plan"), "Choose a weekly time.");
+  need("h-policies", $("fPolicies").checked, "Please agree to the policies.");
+  return out;
+}
+function showHints(missing){
+  form.querySelectorAll(".hint").forEach(h => h.hidden = true);
+  form.querySelectorAll(".bad").forEach(el => el.classList.remove("bad"));
+  if(!tried) return;
+  missing.forEach(m => {
+    const hint = $(m.id);
+    if(!hint) return;
+    hint.hidden = false;
+    const wrap = hint.closest(".f");
+    if(wrap) wrap.classList.add("bad");
+  });
+}
+function syncPath(){
+  const who = radioVal("lessons_for");
+  $("selfFields").hidden = who!=="self";
+  $("childFields").hidden = who!=="child";
+  $("genderField").hidden = !who;
+  $("genderLabel").textContent = who==="child" ? "Child's gender" : "Gender";
+  $("contactField").hidden = !who;
+  $("contactStudent").hidden = who!=="self";
+  $("contactGuardian").hidden = who!=="child";
+  const picked = form.querySelector('input[name="main_contact"]:checked');
+  if(picked && picked.closest("[hidden]")) picked.checked = false;
+  $("otherFields").hidden = radioVal("main_contact")!=="other";
+  $("referredField").hidden = fieldVal("heard_about_us")!=="Referred by someone";
+}
+function refresh(){
+  syncPath();
+  const tierRaw = radioVal("tier");
+  const male = tierRaw.startsWith("Male teacher");
+  const offer = enrolmentOffer(fieldVal("plan"), tierRaw);
+  const box = $("feePreview");
+  const canPay = offer.kind==="pay" && !!offer.href;
+  if(male || offer.kind==="incomplete"){ box.hidden = true; box.innerHTML = ""; }
+  else if(canPay) box.innerHTML = `<span class="label">Monthly fee</span><p class="feeamt">£${offer.price}<small>per month</small></p><p>${offer.tierLabel} · ${offer.planLabel}</p>`, box.hidden = false;
+  else box.innerHTML = `<p>Send your details on WhatsApp and we will confirm the fee.</p>`, box.hidden = false;
+  const age = parseInt(radioVal("lessons_for")==="child" ? fieldVal("child_age") : fieldVal("age"), 10);
+  const priced = tierRaw.startsWith("Qualified") || tierRaw.startsWith("Specialist");
+  $("maleNudge").hidden = !(radioVal("gender")==="Male" && age>=13 && priced);
+  const missing = missingFields();
+  $("paySend").hidden = !canPay;
+  $("payNote").hidden = !canPay;
+  $("paySend").classList.toggle("waiting", missing.length>0);
+  $("paySend").setAttribute("aria-disabled", missing.length ? "true" : "false");
+  $("waSend").className = "btn "+(canPay ? "line" : "cta");
+  $("waSend").textContent = male ? "Send my details on WhatsApp" : "Send on WhatsApp";
+  showHints(missing);
+  const status = $("formStatus");
+  if(status.dataset.lock!=="done"){
+    status.hidden = !(tried && missing.length);
+    status.textContent = tried && missing.length ? missing[0].msg : "";
+  }
+  return {offer, canPay, missing};
+}
+function enrolData(offer){
+  const who = radioVal("lessons_for"), contact = radioVal("main_contact"), heard = fieldVal("heard_about_us");
+  const tierRaw = radioVal("tier");
+  const tier = tierRaw.startsWith("Qualified") ? "Qualified" : tierRaw.startsWith("Specialist") ? "Specialist" : tierRaw.startsWith("Male teacher") ? "Male teacher" : tierRaw.startsWith("Not sure") ? "Not sure" : "";
+  const canPay = offer.kind==="pay" && offer.href;
+  const mail = who==="child" ? fieldVal("guardian_email") : contact==="other" ? fieldVal("contact_email") : fieldVal("email");
+  const refName = who==="child" ? fieldVal("child_name") : fieldVal("name");
+  const refPhone = who==="child" ? fieldVal("guardian_whatsapp") : contact==="other" ? fieldVal("contact_whatsapp") : fieldVal("whatsapp");
+  let stripe_link = "";
+  if(canPay){
+    const url = new URL(offer.href);
+    if(mail.includes("@")) url.searchParams.set("prefilled_email", mail);
+    const ref = (refName+"-"+refPhone).replace(/[^A-Za-z0-9_-]/g,"").slice(0,180);
+    if(ref) url.searchParams.set("client_reference_id", ref);
+    stripe_link = url.toString();
+  }
+  const data = {
+    lessons_for: who, main_contact: contact, country: fieldVal("country"), timezone: fieldVal("timezone"),
+    start_date: fieldVal("start_date"), preferred_times: fieldVal("preferred_times"),
+    languages: [...form.querySelectorAll('input[name="languages"]:checked')].map(i=>i.value).join(", "),
+    level: fieldVal("level"), goals: fieldVal("goals"), learning_needs: fieldVal("learning_needs"),
+    heard_about_us: heard, policies_agreed: "yes", tier, plan: fieldVal("plan"),
+    fee: canPay ? "£"+offer.price : "", stripe_link, programme: fieldVal("programme"), website: fieldVal("website")
+  };
+  if(who==="self") Object.assign(data, {name: fieldVal("name"), email: fieldVal("email"), whatsapp: fieldVal("whatsapp"), gender: radioVal("gender"), age: fieldVal("age")});
+  if(who==="child") Object.assign(data, {child_name: fieldVal("child_name"), child_age: fieldVal("child_age"), gender: radioVal("gender"), guardian_name: fieldVal("guardian_name"), guardian_whatsapp: fieldVal("guardian_whatsapp"), guardian_email: fieldVal("guardian_email")});
+  if(contact==="other") Object.assign(data, {contact_name: fieldVal("contact_name"), contact_email: fieldVal("contact_email"), contact_whatsapp: fieldVal("contact_whatsapp")});
+  if(heard==="Referred by someone") data.referred_by = fieldVal("referred_by");
+  return data;
+}
+function sendEnrol(data){
+  if(!ENROL_ENDPOINT) return;
+  try{
+    fetch(ENROL_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
+  }catch(e){}
+}
+function waText(d){
+  const child = d.lessons_for==="child";
+  const contact = d.main_contact==="other"
+    ? {who:"Someone else", name:d.contact_name, wa:d.contact_whatsapp, email:d.contact_email}
+    : d.main_contact==="guardian"
+    ? {who:"Guardian", name:d.guardian_name, wa:d.guardian_whatsapp, email:d.guardian_email}
+    : {who:"Student", name:d.name, wa:d.whatsapp, email:d.email};
+  const row = (label, value) => value ? label+": "+value : "";
+  const block = rows => rows.filter(Boolean).join("\n");
+  return [
+    "Assalamu alaikum, I would like to enrol at Silsilah Institute.",
+    block([
+      row("Lessons for", child ? "My child" : "Myself"),
+      row("Student", child ? d.child_name : d.name),
+      row("Age", child ? d.child_age : d.age),
+      row("Gender", d.gender)
+    ]),
+    block([
+      row("Main contact", contact.name ? contact.who+" — "+contact.name : ""),
+      row("WhatsApp", contact.wa),
+      row("Email", contact.email)
+    ]),
+    block([
+      row("Country", d.country),
+      row("Time zone", d.timezone),
+      row("Start date", d.start_date),
+      row("Preferred times", d.preferred_times),
+      row("Languages", d.languages),
+      row("Level", d.level),
+      row("Goal", d.goals),
+      row("Weekly time", d.plan),
+      row("Teacher", d.tier),
+      row("Heard about us", d.heard_about_us),
+      row("Referred by", d.referred_by),
+      row("Programme", d.programme)
+    ])
+  ].filter(Boolean).join("\n\n");
+}
+function blockIfMissing(state){
+  if(!state.missing.length) return false;
+  tried = true;
+  const again = refresh();
+  const hint = $(again.missing[0].id);
+  if(hint) hint.scrollIntoView({block:"center"});
+  return true;
+}
+form.addEventListener("submit", e => { e.preventDefault(); if(!$("paySend").hidden) $("paySend").click(); else $("waSend").click(); });
+form.addEventListener("input", () => { $("formStatus").dataset.lock = ""; refresh(); });
+form.addEventListener("change", () => { $("formStatus").dataset.lock = ""; refresh(); });
+$("paySend").addEventListener("click", () => {
+  const state = refresh();
+  if(blockIfMissing(state) || !state.canPay) return;
+  const data = enrolData(state.offer);
+  sendEnrol(data);
+  window.open(data.stripe_link, "_blank", "noopener");
+  const status = $("formStatus");
+  status.dataset.lock = "done";
+  status.hidden = false;
+  status.textContent = "Payment page opened in a new tab.";
 });
-$("again").addEventListener("click", () => { $("done").style.display="none"; form.style.display="grid"; });
+$("waSend").addEventListener("click", () => {
+  const state = refresh();
+  if(blockIfMissing(state)) return;
+  const data = enrolData(state.offer);
+  if(!state.canPay) sendEnrol(data);
+  window.open(waLink(waText(data)), "_blank", "noopener");
+});
+try{ $("fTimezone").value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
+refresh();
+$("waitForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("wName").value.trim();
+  const email = $("wEmail").value.trim();
+  const picked = [...e.target.querySelectorAll('input[name="books"]:checked')].map(i => i.value);
+  if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !picked.length){ $("waitErr").hidden = false; return; }
+  $("waitErr").hidden = true;
+  const books = (picked.includes("Both") ? ["Both", ...picked.filter(v => v==="Silsilah Qa'idah Book")] : picked).join(", ");
+  sendEnrol({form_type:"Book Waitlist", name, email, books});
+  e.target.querySelector("button").disabled = true;
+  $("waitDone").hidden = false;
+});
 }
 </script>
 </body>
