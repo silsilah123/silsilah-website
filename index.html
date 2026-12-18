@@ -235,6 +235,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:1px so
 .kmore{font:700 15px Nunito,sans-serif;color:var(--kd);text-decoration:underline;text-underline-offset:4px}
 .outcome{font:500 23px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--olive)}
 .bookline{font-size:14.5px;color:var(--muted);border-left:2px solid var(--earth);padding-left:12px}
+.soft{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .prow{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr)}
 .plen{text-transform:none!important;letter-spacing:0!important;font:500 14.5px Mulish,sans-serif!important}
 .win li{color:var(--ink)}
@@ -316,6 +317,7 @@ footer .col{display:grid;gap:10px;align-content:start}
 .kcard:nth-child(2){background-color:#e4e1cf}.kcard:nth-child(4){background-color:#e4e1cf}
 .kcard .label{letter-spacing:.2em}
 .kcard p{font-size:16px!important}
+.kcard p.pace{font-size:14px!important;line-height:1.5;color:#6a655b!important}
 .camel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .camel img{width:100%;mix-blend-mode:multiply}
 @media(max-width:860px){.camel{grid-template-columns:minmax(0,1fr)}}
@@ -464,7 +466,7 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap">
       <div class="head"><span class="label">For children</span><h2 class="hand">Programmes for little learners</h2></div>
       <div class="kgrid" id="kidsList">
-        <article class="kcard"><span class="label">From the first letter</span><h3>Qa'idah & Reading Foundations</h3><p>Children learn the letters and vowels at their own pace, then begin reading from the Mushaf.</p></article>
+        <article class="kcard"><span class="label">From the first letter</span><h3>Qa'idah & Reading Foundations</h3><p>Children learn the letters and vowels, then begin reading from the Mushaf.</p><p class="pace">(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)</p></article>
         <article class="kcard"><span class="label">Smoother reading</span><h3>Qur'an Reading Fluency</h3><p>For children who can read, and need a smoother, more accurate flow.</p></article>
         <article class="kcard"><span class="label">Two stages</span><h3>Tajweed (Levels 1 & 2)</h3><p>Foundational rules, then the advanced rules, with plenty of practice in every lesson.</p></article>
         <article class="kcard"><span class="label">Firm memorisation</span><h3>Hifdh (Memorisation)</h3><p>New surahs learnt so they stay, with short daily revision built into the week.</p></article>
@@ -737,9 +739,10 @@ const A="Adults & kids";
 const two=["2 × 30 min",53,70], three=["3 × 30 min",79,105], four=["4 × 30 min",105,140];
 const std=[two,three,four];
 const programmes = [
-  {group:"core", n:"Qa'idah & Qur'an Reading Foundations", f:A, len:"Own pace for children · about 6 months for adults", book:"Silsilah Qa'idah Book", tile:"t-olive",
+  {group:"core", n:"Qa'idah & Qur'an Reading Foundations", f:A, len:"6 months", book:"Silsilah Qa'idah Book", tile:"t-olive",
    t:"Read from the Mushaf, with every letter right from the first lesson.",
-   points:["Children progress at their own pace. Adults typically finish in around 6 months.","Students learn the letters, vowels and joining, then read from the Mushaf.","Course book: the Silsilah Qa'idah Book."],
+   points:["Students learn the letters, vowels and joining, then read from the Mushaf.","Course book: the Silsilah Qa'idah Book."],
+   note:"(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)",
    o:"To read the Qur'an independently, accurately and confidently.", fees:std},
   {group:"core", n:"Qur'an Reading & Fluency", f:A, len:"Depends on starting level",
    t:"A smooth, accurate reading, without stopping on every word.",
@@ -855,7 +858,7 @@ $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
 const feeBox = (p,i) => `<div class="feebox"><div class="fhead"><span>Weekly time</span>${p.spec?"":"<span>Qualified</span>"}<span>Specialist</span></div>${p.fees.map(f=>`<div class="frow"><span class="fw">${wk(f,p)}</span>${p.spec?"":`<span class="fp">£${f[1]}<small>per month</small></span>`}<span class="fp">£${f[2]}<small>per month</small></span></div>`).join("")}<a class="btn cta" href="#enrol" data-pick="${i}" style="width:100%;margin-top:6px">Choose this programme</a></div>`;
 const progArticle = (p,i) => `<article class="prow" id="prog-${i}">
    <div class="k"><span>${p.f}</span><h3>${p.n}</h3><span class="plen">${p.len}</span></div>
-   <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.points.map(l=>`<li><span>${l}</span></li>`).join("")}</ul><span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a></p>`:""}</div>
+   <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.points.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.note?`<p class="soft">${p.note}</p>`:""}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a></p>`:""}</div>
    ${feeBox(p,i)}</article>`;
 $("coreList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="core").map(([p,i])=>progArticle(p,i)).join("");
 $("combList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="combined").map(([p,i])=>progArticle(p,i)).join("");
