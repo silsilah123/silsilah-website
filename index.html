@@ -106,6 +106,7 @@ p{margin:0}
 .list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;color:var(--muted)}
 .list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);margin-top:10px}
+.list b{font-weight:600;color:var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .step{padding:28px 28px 0 0;display:grid;gap:12px;align-content:start}
 .step+.step{padding-left:28px;border-left:1px solid var(--line)}
@@ -524,8 +525,9 @@ footer .col{display:grid;gap:10px;align-content:start}
 
       <div id="policies" style="margin-top:64px;max-width:760px">
         <div class="stackc">
-          <span class="label">Policies</span>
+          <span class="label">Student Attendance & Payment Policy</span>
           <h2>How it <em>works</em></h2>
+          <p class="note" style="margin-top:0">Effective 1 December 2026.</p>
           <ul class="list" id="policyList" style="gap:14px"></ul>
         </div>
       <div class="acts" style="justify-content:center;margin-top:56px"><a class="btn cta" href="#enrol">Enrol now</a></div>
@@ -635,7 +637,7 @@ footer .col{display:grid;gap:10px;align-content:start}
               <h3>Last step</h3>
               <label class="f" for="fHeard"><span>How did you hear about us?</span><select id="fHeard" name="heard_about_us"><option value="">Choose one</option><option>Instagram</option><option>Referred by someone</option><option>Google</option><option>WhatsApp group</option><option>Facebook</option><option>Other</option></select></label>
               <label class="f cond" id="referredField" for="fReferred" hidden><span>Who referred you?</span><input id="fReferred" name="referred_by" autocomplete="off"></label>
-              <label class="agree"><input id="fPolicies" name="policies_agreed" type="checkbox" value="yes"><span>I have read and agree to the <a href="#policies">policies</a> (monthly fee paid in advance, 24 hours' notice to reschedule, one month's notice to leave)</span></label>
+              <label class="agree"><input id="fPolicies" name="policies_agreed" type="checkbox" value="yes"><span>I have read and agree to the <a href="#policies">Student Attendance & Payment Policy</a> (fixed monthly fee, 24 hours' notice via Ilmaivo to reschedule, 2 weeks' annual leave per year, and 4 weeks' written notice to admin to pause or leave)</span></label>
               <p class="hint" id="h-policies" hidden>Please agree to the policies.</p>
               <label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
               <button class="btn cta waiting" type="button" id="paySend" aria-disabled="true">Pay now and secure your place</button>
@@ -849,8 +851,15 @@ const books = [
 ];
 $("bookList").innerHTML = books.map(b => `<article class="book">${b.app?`<div class="phone"><div><img src="logo_ivory.png" alt=""><b>Hifdh Planner</b></div></div>`:`<div class="cover ${b.c}"><img src="${b.c==="c-sage"?"logo_green.png":"logo_ivory.png"}" alt=""><b>${b.t}</b><i>Silsilah Institute</i></div>`}<span class="label">${b.prog}</span><h3>${b.n}</h3><p>${b.d}</p><div class="bprice">${b.soon?'<span class="soon">Coming soon</span><a class="btn line wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Notify me</a>':'<span>'+b.price+'</span><a class="btn cta wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Order</a>'}</div></article>`).join("");
 
-const policies = ["One fixed monthly fee, paid before the month begins.","Up to 2 reschedules a month with 24 hours' notice, taken within the same month.","Lessons missed without notice cannot be made up or refunded.","Teacher cancellations are always made up.","Closed for Eid al Fitr and Eid al Adha, which are included in the fee.","Holidays: 1 week's notice. Pay 50% to hold your slot, for up to 4 weeks per break and 8 weeks a year.","Leaving: one full month's notice. If leaving within the first 3 months, the final bill is worked out per lesson."];
-$("policyList").innerHTML = policies.map(x=>`<li>${x}</li>`).join("");
+const policies = [
+  ["Monthly fees and payment", "The fee is fixed throughout the year. It secures the student's regular teacher and allocated lesson time. New students secure their place through Stripe when enrolling. Ongoing monthly fees are paid by standing order on the 1st of each month. Students may also arrange with admin to pay 3 months in advance. Once a start date and lesson time are agreed, the reserved slot is chargeable from that agreed date."],
+  ["Rescheduling and Ilmaivo", "A student may reschedule 1 or 2 lessons a month, depending on weekly lesson frequency and teacher availability. The request is made through the online portal, Ilmaivo, at least 24 hours before the lesson. Missed lessons, and requests with less than 24 hours' notice, are chargeable. If a teacher confirms that no alternative time is available, the lesson is refunded in full and does not count towards the monthly allowance."],
+  ["Annual leave and Eid", "Each student has 2 weeks of annual leave per calendar year, or 1 week if enrolling after June. Leave is taken in complete Monday–Sunday weeks, as 2 consecutive weeks or 2 separate weeks, and is requested at least 2 weeks in advance through Ilmaivo. The standing order stays active. 1/4 of the monthly fee for each leave week is refunded by bank transfer within 7 days of the bank details being provided. Annual leave cannot be taken during a notice period, and it does not carry over. Two days off for each Eid are already included in the monthly fee."],
+  ["Illness and emergencies", "For a short illness, use a monthly reschedule or an annual leave week. For a serious or long-term illness, or for childbirth, lasting more than 2 consecutive weeks, the student may release the slot, or hold the teacher and slot at 50% of the monthly fee."],
+  ["Teacher absences", "Silsilah arranges a qualified substitute teacher of the same level or higher, so lessons continue. If no substitute is available, the affected lessons are refunded in full."],
+  ["Pausing, reducing or leaving", "4 weeks' written notice to admin is required, through Ilmaivo, email, or WhatsApp. Notice given only to a teacher is not valid. Weeks run Monday–Sunday. Any week that has started is chargeable, and unused weeks are refunded at 1/4 of the monthly fee per week."]
+];
+$("policyList").innerHTML = policies.map(([t,b])=>`<li><span><b>${t}.</b> ${b}</span></li>`).join("");
 
 const kidsCopy = {"Qa'idah and Qur'an Reading Foundations":"Starting from the very basics, then reading from the Mushaf on their own.","Qur'an Reading and Fluency Development":"Reading smoothly and confidently, without stopping on every word.","Tajweed Level 1 (for beginners)":"Knowing the rules and using them every time they read.","Tajweed Level 2":"Moving on to more advanced rules, with practice in every lesson.","Hifdh: Qur'an Memorisation Programme":"Surahs as firm as Al Fatiha, revised gently every day.","Arabic Language Programme":"Reading, writing and speaking Arabic, one level at a time.","Nahw and Sarf: Arabic Grammar and Morphology":"Seeing how the words of the Qur'an are built.","Tajweed and Hifdh Programme":"Memorising and reciting correctly, side by side.","Qur'an Fluency and Tajweed Programme":"Smoother reading while starting the rules of Tajweed.","Arabic Language and Tajweed Programme":"Learning Arabic alongside the rules of recitation."};
 $("kidsList").innerHTML = programmes.map((p,i)=>[p,i]).filter(x=>x[0].kid||x[0].f==="Kids").map(([p,i]) => `<a class="kcard" href="#programmes" data-go="${i}"><span class="label">${p.len}</span><h3 class="hand">${p.n.replace(/: .*/,"").replace(" Programme","").replace(" (for beginners)","").toLowerCase()}</h3><p>${kidsCopy[p.n]}</p><span style="font:600 13px Manrope,sans-serif;color:#5b6150">from £${p.fees[0][1]} a month</span><span class="kmore">see details</span></a>`).join("");
