@@ -735,47 +735,180 @@ footer .col{display:grid;gap:10px;align-content:start}
 const WA = "447763922752";
 const ENROL_ENDPOINT = "https://script.google.com/macros/s/AKfycbyg5UUYhixP5MT2ObPJ7z56C46CTM0XxrhR0y5tLMpju-VkfgmpM5HQaEB1mXX6xQw/exec"; // paste Google Apps Script /exec URL here
 
-const A="Adults & kids";
+const A="Adults and kids";
 const two=["2 × 30 min",53,70], three=["3 × 30 min",79,105], four=["4 × 30 min",105,140];
 const std=[two,three,four];
+// Course descriptions are Khadija's original wording. Do not paraphrase.
 const programmes = [
-  {group:"core", n:"Qa'idah & Qur'an Reading Foundations", f:A, len:"6 months", book:"Silsilah Qa'idah Book", tile:"t-olive",
-   t:"Read from the Mushaf, with every letter right from the first lesson.",
-   points:["Students learn the letters, vowels and joining, then read from the Mushaf.","Course book: the Silsilah Qa'idah Book."],
-   note:"(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)",
-   o:"To read the Qur'an independently, accurately and confidently.", fees:std},
-  {group:"core", n:"Qur'an Reading & Fluency", f:A, len:"Depends on starting level",
-   t:"A smooth, accurate reading, without stopping on every word.",
-   points:["For students who can already read, and want a smoother, more accurate flow.","Lessons work on fluency, elongation, Qur'anic symbols, pronunciation and accuracy.","Practice is from the Mushaf, with correction in every lesson."],
-   o:"To read smoothly and accurately, ready to begin formal Tajweed.", fees:std},
-  {group:"core", n:"Tajweed (Levels 1 & 2)", f:A, len:"Two stages of 6 months", book:"Tajweed Unpacked", tile:"t-earth",
-   t:"Know the rules, and use them every time you recite.",
-   points:["Level 1, 6 months: foundational rules, with Tajweed Unpacked Book 1.","Level 2, 6 months: advanced rules, with Tajweed Unpacked Book 2.","About 60–70% of each lesson is practical recitation."],
-   o:"To apply Tajweed accurately and consistently while reciting.", fees:std},
-  {group:"core", n:"Hifdh: Qur'an Memorisation", f:A, len:"1, 2, 3 or 4 year plans", book:"Hifdh Planner App", tile:"t-sage",
-   t:"Every surah as firm as Surah Al Fatiha.",
-   points:["Plans of 1, 2, 3 or 4 years.","The Silsilah method builds retention from the first day, with revision in every lesson.","The Hifdh Planner App supports memorisation and revision between classes."],
-   o:"To memorise accurately, and keep what has been learnt.", fees:std},
-  {group:"core", n:"Arabic Language Programme", f:A, len:"Three levels", book:"Al-Arabiyyah Bayna Yadayk series",
-   points:["Books 1, 2 and 3 of Al-Arabiyyah Bayna Yadayk.","Vocabulary, reading, writing, listening and comprehension.","Spoken Arabic is practised in the lessons."],
-   o:"To understand, speak, read and write Arabic with growing confidence.", fees:std},
-  {group:"core", n:"Nahw & Sarf: Arabic Grammar & Morphology", f:A, len:"6 months",
-   points:["How Arabic words are built, and how sentences are formed.","Word patterns, verb conjugations, and how endings change the meaning.","Practical examples, especially from the Qur'an and Islamic texts."],
-   o:"To read Arabic texts, and the Qur'an, with a clearer grasp of the language.", fees:std},
-  {group:"core", n:"Ijazah Track", f:"Adults only", spec:1, len:"About 1 year", tile:"t-ivory",
-   t:"Recite to an authorised teacher and receive ijazah with sanad.",
-   points:["Ijazah for Hafidhat: Hafs 'an 'Asim, recited from memory.","Ijazah in Hafs 'an 'Asim: the recitation, read to an authorised teacher.","Ijazah in the Ten Qira'at: one qira'ah at a time, with a teacher authorised in that recitation."],
-   o:"To complete the chosen route and receive ijazah with an established sanad. Taught by a Specialist Teacher.", fees:[three,four]},
-  {group:"combined", n:"Tajweed & Hifdh Programme", f:A, len:"2 × 30 min of each subject", comb:1,
-   points:["2 × 30 min of Tajweed and 2 × 30 min of Hifdh each week.","New memorisation uses the Silsilah retention method.","Tajweed is studied and applied in recitation."],
-   o:"To build lasting Hifdh alongside accurate recitation with Tajweed.", fees:[four]},
-  {group:"combined", n:"Qur'an Fluency & Tajweed Programme", f:A, len:"2 × 30 min of each subject", comb:1,
-   points:["2 × 30 min of Fluency and 2 × 30 min of Tajweed each week.","Fluency work smooths the reading and corrects pronunciation.","Tajweed rules are learnt and applied in the same week."],
-   o:"To read fluently, and to begin applying Tajweed with confidence.", fees:[four]},
-  {group:"combined", n:"Arabic Language & Tajweed Programme", f:A, len:"2 × 30 min of each subject", comb:1,
-   points:["2 × 30 min of Arabic and 2 × 30 min of Tajweed each week.","Arabic follows Al-Arabiyyah Bayna Yadayk, including spoken practice.","Tajweed is studied and applied in recitation."],
-   o:"To grow in Arabic and in the rules of recitation together.", fees:[four]}
+  {
+    group:"core",
+    n:"Qa'idah and Qur'an Reading Foundations",
+    f:"Adults & kids",
+    len:"6 months",
+    book:"Silsilah Qa'idah Book",
+    tile:"t-olive",
+    t:"Read the Qur'an from the Mushaf on your own, with every letter right from the very first lesson.",
+    parts:[
+    {
+      f:"Kids",
+      book:"Silsilah Qa'idah Book",
+      intro:["This programme is designed for beginners who wish to learn how to read the Qur'an, starting from the very basics.","Students will learn to recognise and pronounce the Arabic alphabet, understand vowels and reading symbols, connect letters to form words, and gradually develop the ability to read complete words and sentences.","Working systematically through the Qa'idah, students will build their reading skills at their own pace. Once they demonstrate a secure understanding of the foundations, they will transition into reading directly from the Mushaf, initially focusing on Juz Amma, with opportunities to progress further depending on their ability."],
+      o:"To develop the foundational skills needed to read the Qur'an independently, accurately and confidently."
+    },
+    {
+      f:"Adults",
+      book:"Silsilah Qa'idah Book",
+      intro:["This programme is designed for complete beginners, or for those who grew up reading the Qur'an but never developed strong reading foundations.","Using the Silsilah Qa'idah Book, students will strengthen their understanding of the Arabic alphabet, pronunciation, vowels, reading symbols and connecting letters to form words and sentences. The programme also helps identify and correct common reading mistakes.","During this time, students will progress through the Qa'idah before transitioning into reading directly from the Mushaf. The amount covered will depend on each student's individual ability and progress."],
+      o:"To develop strong reading foundations and the confidence to read the Qur'an independently, accurately and fluently."
+    }
+    ],
+    note:"(Some younger children may take a little longer depending on their age, starting level and weekly lesson time.)",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Qur'an Reading and Fluency Development",
+    f:"Adults and kids",
+    len:"Depends on starting level",
+    intro:["This programme is designed for students who can already read the Qur'an but struggle with fluency, accuracy and maintaining a smooth flow in their recitation.","The course focuses on strengthening existing reading skills, correcting common mistakes and developing the confidence to read the Qur'an smoothly and accurately."],
+    workLabel:"Students will work on",
+    work:["<b>Reading Fluency:</b> Developing a smooth, continuous flow of recitation, moving away from hesitant or letter-by-letter reading.","<b>Correct Elongation (Madd):</b> Learning to recognise and apply the correct elongation lengths, avoiding both excessive and insufficient elongation.","<b>Madd Silah:</b> Recognising and correctly applying Madd Silah Sughra and Madd Silah Kubra.","<b>Qur'anic Symbols:</b> Identifying and understanding the various symbols and signs within the Mushaf and their impact on reading.","<b>Pronunciation and Articulation:</b> Refining letter pronunciation and correcting common mistakes and letter confusions.","<b>Reading Accuracy:</b> Identifying overlooked details, correcting recurring errors and strengthening overall recitation.","<b>Practical Qur'an Reading:</b> Applying these skills through consistent reading directly from the Mushaf, with individual teacher guidance and correction."],
+    tail:"Lessons are tailored to each student's individual ability, focusing on their specific weaknesses and areas requiring improvement.",
+    o:"To develop smooth, accurate and confident Qur'an reading, establishing the fluency and foundational skills needed to progress into the formal study of Tajweed.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Tajweed Level 1 (for beginners)",
+    f:"Adults and kids",
+    len:"6 months",
+    book:"Silsilah Tajweed Book 1",
+    tile:"t-earth",
+    t:"Know the rules inside out and use them every time you recite.",
+    intro:["This programme is designed for students who can read the Qur'an fluently and wish to develop a deeper understanding of Tajweed and its correct application.","Using the Silsilah Tajweed Book 1, students will study the foundational rules of Tajweed, combining theoretical learning with extensive practical application.","Approximately 60–70% of lesson time is dedicated to implementing the rules directly through Qur'an recitation, pronunciation correction and individual teacher guidance."],
+    o:"To develop a sound understanding of foundational Tajweed rules and the ability to apply them accurately during Qur'an recitation.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Tajweed Level 2",
+    f:"Adults and kids",
+    len:"6 months",
+    book:"Silsilah Tajweed Book 2",
+    intro:["This programme builds upon the knowledge gained in Level 1, allowing students to progress into more advanced Tajweed rules and refine their recitation.","Using the Silsilah Tajweed Book 2, students will deepen their theoretical understanding while dedicating approximately 60–70% of lesson time to practical implementation through Qur'an recitation, individual correction and guided practice."],
+    o:"To strengthen understanding of advanced Tajweed rules and develop greater accuracy, consistency and confidence in applying them during Qur'an recitation.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Hifdh: Qur'an Memorisation Programme",
+    f:"Adults and kids",
+    len:"1, 2, 3 or 4 years",
+    book:"Hifdh Planner App",
+    tile:"t-sage",
+    t:"We aim to make every surah you memorise as firm as Surah Al Fatiha. The kind you could recite half asleep.",
+    intro:["Our Hifdh programme follows a distinctive Silsilah Institute approach to memorisation, using specific methods designed to establish strong, lasting retention from day one.","Students are taught how to memorise new portions in a structured way that strengthens their Hifdh from the outset, reducing the need to spend excessive time repeatedly relearning previously memorised portions. This is supported by consistent revision, repetition and individual teacher guidance.","Alongside their lessons, students can purchase the Hifdh Planner App, designed to support their memorisation and revision journey beyond lessons.","Our ultimate aim is to build Hifdh so firmly that students know their memorisation as confidently as they know Surah Al-Fatihah."],
+    durLabel:"Course Duration Options",
+    o:"To develop strong, accurate and lasting Hifdh, building confidence in both new and previously memorised portions.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Arabic Language Programme",
+    f:"Adults and kids",
+    len:"Three levels",
+    book:"Al-Arabiyyah Bayna Yadayk series",
+    intro:["This programme is designed for students who wish to develop their Arabic language skills through a structured and practical approach.","Using the Al-Arabiyyah Bayna Yadayk series (Books 1, 2 and 3), students will develop their Arabic vocabulary, reading, writing, listening and comprehension skills.","An important part of the programme is spoken Arabic practice, with students encouraged to communicate, hold conversations and apply what they learn through speaking Arabic during lessons."],
+    durLabel:"Course Structure",
+    durText:"Three levels covering Books 1, 2 and 3.",
+    o:"To develop the ability to understand, speak, read and write Arabic with increasing confidence and fluency.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Nahw and Sarf: Arabic Grammar and Morphology",
+    f:"Adults and kids",
+    len:"6 months",
+    intro:["This programme is designed for students who wish to develop a deeper understanding of the Arabic language through the study of grammar (Nahw) and morphology (Sarf).","Students will learn how Arabic words are structured, how sentences are formed, and how changes in word endings affect meaning. They will also explore word patterns, verb conjugations and the formation of different Arabic words.","Through structured learning and practical examples, students will develop the skills needed to understand Arabic more accurately, particularly when studying the Qur'an and Islamic texts."],
+    o:"To build a strong foundation in Arabic grammar and morphology, enabling students to understand how the Arabic language works and develop greater confidence in reading and understanding Arabic texts.",
+    fees:std
+  },
+  {
+    group:"core",
+    n:"Ijaza for Hafidhat: Hafs 'an 'Asim",
+    f:"Adult women",
+    len:"About 1 year",
+    tile:"t-ivory",
+    t:"Recite the whole Qur'an from memory to an authorised teacher and receive your ijaza.",
+    spec:1,
+    intro:["This programme is designed for women who have memorised the entire Qur'an and wish to obtain an Ijaza in the recitation of Hafs 'an 'Asim.","Students will recite the entire Qur'an from memory to an authorised teacher, refining their Hifdh, Tajweed and accuracy throughout the recitation.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) back to the Prophet ﷺ."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To complete the full recitation of the Qur'an from memory and obtain Ijaza in Hafs 'an 'Asim.",
+    fees:[three,four]
+  },
+  {
+    group:"core",
+    n:"Ijaza in Hafs 'an 'Asim",
+    f:"Adults",
+    len:"About 1 year",
+    spec:1,
+    intro:["This programme is designed for students who wish to obtain Ijaza in the recitation of Hafs 'an 'Asim through a structured course of study and practical recitation.","Students will study the rules and characteristics of the recitation, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to an authorised teacher.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad)."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To master the recitation of Hafs 'an 'Asim and obtain Ijaza with Sanad.",
+    fees:[three,four]
+  },
+  {
+    group:"core",
+    n:"Ijaza in the Qira'at",
+    f:"Adults",
+    len:"About 1 year per Qira'ah",
+    spec:1,
+    intro:["This programme is designed for students who wish to obtain Ijaza in one of the Qira'at through a structured course of study and practical recitation.","Students will study the rules and characteristics of the chosen Qira'ah, applying them through guided reading and individual correction. The programme culminates in a complete recitation of the Qur'an to a teacher authorised in that Qira'ah.","Upon successful completion, students receive an Ijaza with an established chain of transmission (Sanad) in that recitation."],
+    durLabel:"Course Duration",
+    durText:"Approximately 1 year per Qira'ah, with 2 hours of lessons per week. Duration may vary depending on lesson frequency and individual progress.",
+    o:"To master the recitation of the chosen Qira'ah and obtain Ijaza with Sanad.",
+    fees:[three,four]
+  },
+  {
+    group:"combined",
+    n:"Tajweed and Hifdh Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme allows students to develop their Qur'an memorisation alongside the study and practical application of Tajweed.","Students will work on new memorisation using the distinctive Silsilah Hifdh methods, designed to establish strong retention from day one, while also learning to refine their recitation through the study and application of Tajweed rules.","The programme combines structured memorisation, revision, theoretical learning and practical recitation with individual teacher guidance."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Tajweed and 2 × 30 min of Hifdh.",
+    o:"To develop strong, lasting Hifdh alongside accurate and confident Qur'an recitation with Tajweed.",
+    fees:[four]
+  },
+  {
+    group:"combined",
+    n:"Qur'an Fluency and Tajweed Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme is designed for students who can already read the Qur'an but need to strengthen their fluency and accuracy before progressing further in Tajweed.","Students will work on developing smoother recitation, correcting pronunciation errors, improving their application of elongation (Madd) and recognising Qur'anic reading symbols.","Alongside this, they will begin studying Tajweed rules, gradually applying their knowledge directly through Qur'an recitation."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Fluency and 2 × 30 min of Tajweed.",
+    o:"To develop fluent, accurate Qur'an reading while building a strong understanding and practical application of Tajweed.",
+    fees:[four]
+  },
+  {
+    group:"combined",
+    n:"Arabic Language and Tajweed Programme",
+    f:"Adults and kids",
+    len:"Combined programme",
+    comb:1,
+    intro:["This combined programme allows students to develop their Arabic language skills while studying the rules of Qur'an recitation.","Using the Al-Arabiyyah Bayna Yadayk series, students will develop their vocabulary, reading, writing, listening and speaking skills, with regular opportunities to practise spoken Arabic during lessons.","Alongside this, students will study Tajweed and learn to apply its rules directly through Qur'an recitation."],
+    durLabel:"Weekly lessons",
+    durText:"2 × 30 min of Arabic and 2 × 30 min of Tajweed.",
+    o:"To develop practical Arabic language skills alongside a deeper understanding and application of Tajweed.",
+    fees:[four]
+  }
 ];
+
 /* ============================================================
    TEACHER TIER COPY
    Edit the wording here. The enrolment form reads these titles,
@@ -856,9 +989,14 @@ $("homeTiles").innerHTML = programmes.filter(p=>p.tile).map(p =>
   `<article class="tile ${p.tile}"><span class="label">${p.len}</span><h3>${p.n.replace(/ \(for beginners\)/,"").replace(/: .*/,"")}</h3><p>${p.t}</p></article>`).join("");
 
 const feeBox = (p,i) => `<div class="feebox"><div class="fhead"><span>Weekly time</span>${p.spec?"":"<span>Qualified</span>"}<span>Specialist</span></div>${p.fees.map(f=>`<div class="frow"><span class="fw">${wk(f,p)}</span>${p.spec?"":`<span class="fp">£${f[1]}<small>per month</small></span>`}<span class="fp">£${f[2]}<small>per month</small></span></div>`).join("")}<a class="btn cta" href="#enrol" data-pick="${i}" style="width:100%;margin-top:6px">Choose this programme</a></div>`;
+const durationLine = p => p.durText ? `<p class="bookline"><b>${p.durLabel}:</b> ${p.durText}</p>` : (p.durLabel ? `<p class="bookline"><b>${p.durLabel}:</b> ${p.len}.</p>` : (p.len ? `<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>` : ""));
+const aboutBlock = p => `<span class="label">About this programme</span><ul class="list win">${p.intro.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.work?`<span class="label">${p.workLabel}</span><ul class="list">${p.work.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>`:""}${p.tail?`<p class="bookline">${p.tail}</p>`:""}${durationLine(p)}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a></p>`:""}`;
+const progBody = p => p.parts
+  ? p.parts.map(part => `<div style="display:grid;gap:14px"><span class="label">${part.f}</span>${aboutBlock(part)}</div>`).join("") + `<p class="bookline"><b>Course Duration:</b> ${p.len}.</p>${p.note?`<p class="soft">${p.note}</p>`:""}`
+  : aboutBlock(p);
 const progArticle = (p,i) => `<article class="prow" id="prog-${i}">
    <div class="k"><span>${p.f}</span><h3>${p.n}</h3><span class="plen">${p.len}</span></div>
-   <div style="display:grid;gap:14px"><span class="label">About this programme</span><ul class="list win">${p.points.map(l=>`<li><span>${l}</span></li>`).join("")}</ul>${p.note?`<p class="soft">${p.note}</p>`:""}<span class="label">Where you end up</span><p class="outcome">${p.o}</p>${p.book?`<p class="bookline">Course material: <a href="#resources">${p.book}</a></p>`:""}</div>
+   <div style="display:grid;gap:22px">${progBody(p)}</div>
    ${feeBox(p,i)}</article>`;
 $("coreList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="core").map(([p,i])=>progArticle(p,i)).join("");
 $("combList").innerHTML = programmes.map((p,i)=>[p,i]).filter(([p])=>p.group==="combined").map(([p,i])=>progArticle(p,i)).join("");
