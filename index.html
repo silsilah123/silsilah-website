@@ -339,6 +339,17 @@ footer .col{display:grid;gap:10px;align-content:start}
 .page.on{animation:rise .5s ease both}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}.btn{transition:none}}
 .veil.one{min-height:clamp(320px,40vw,400px)}.veil.one>img{height:clamp(320px,40vw,400px);object-fit:cover}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quote{margin:0;background:var(--grain),#f1ece3;border:1px solid var(--line);padding:clamp(26px,3vw,40px);display:grid;gap:18px;align-content:start}
+.quote p{margin:0;max-width:46ch;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-style:italic;font-size:clamp(20px,1.7vw,25px);line-height:1.42;color:var(--ink)}
+.quote .who{font:600 11.5px/1.45 Manrope,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+@media(max-width:760px){.reviews{grid-template-columns:minmax(0,1fr)}.quote p{max-width:none}}
+.kquotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kquote{margin:0;background:var(--grain),#f1ece2;border-radius:28px;padding:32px 28px;display:grid;gap:18px;align-content:start}
+.kids .kquote p{margin:0;font-family:"Cormorant Garamond",Georgia,serif !important;font-weight:500;font-style:italic;font-size:clamp(20px,1.8vw,26px) !important;line-height:1.42 !important;color:#2a2620 !important}
+.kquote .who{font:600 12px/1.45 Manrope,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#4b5640}
+@media(max-width:760px){.kquotes{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -363,6 +374,16 @@ footer .col{display:grid;gap:10px;align-content:start}
 <main>
 <!-- HOME -->
 <section class="page" id="p-home">
+  <div class="veil one">
+    <img src="ph_courtyard.jpg" alt="" style="object-position:50% 60%">
+    <div class="words">
+      <span class="label">Every lesson</span>
+      <h2>Every letter heard, <em>gently corrected</em></h2>
+      <p>Live classes on a fixed weekly schedule, with a teacher who knows your recitation and your progress.</p>
+      <div class="acts" style="justify-content:center;margin-top:24px"><a class="btn ivory" href="#enrol">Enrol now</a></div>
+    </div>
+  </div>
+
   <div class="band heroband">
     <div class="wrap hero">
       <div class="stackc">
@@ -378,12 +399,15 @@ footer .col{display:grid;gap:10px;align-content:start}
     </div>
   </div>
 
-  <div class="veil one">
-    <img src="ph_courtyard.jpg" alt="" style="object-position:50% 60%">
-    <div class="words">
-      <span class="label">Every lesson</span>
-      <h2>Every letter heard, <em>gently corrected</em></h2>
-      <p>Live classes on a fixed weekly schedule, with a teacher who knows your recitation and your progress.</p>
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><span class="label">Reviews</span><h2>Words from our <em>students</em></h2></div>
+      <div class="reviews">
+        <blockquote class="quote"><p>“As a busy mum of four, it's been challenging to balance my responsibilities while making time for my own Qur'an journey. The reassurance, patience and understanding from Ustadha have meant so much and have been a huge source of motivation throughout. I highly recommend Silsilah Institute to anyone who's been contemplating joining.”</p><cite class="who">Adult student · Mum of four</cite></blockquote>
+        <blockquote class="quote"><p>“I've studied Tajweed before, but the rules never really stuck with me. The method Ustadha Khadija uses makes the rules clear, easy to remember, and helps them truly stick. Her kind and welcoming approach makes the class something I look forward to every time.”</p><cite class="who">Adult Tajweed student</cite></blockquote>
+        <blockquote class="quote"><p>“I was quite nervous at first as I'd never had the confidence to read out loud to anyone since learning as a child. From the outset, Ustadha Khadija created a comfortable, safe, and judgement-free environment where it feels okay to make mistakes. My confidence in reciting in front of others is growing — something I would never have done before.”</p><cite class="who">Adult beginner student</cite></blockquote>
+        <blockquote class="quote"><p>“Joining Silsilah has been a turning point in her Qur'an journey. With the support of her teacher, she has grown in confidence and fluency, and now recites the Qur'an with clarity and care.”</p><cite class="who">Parent of a 10-year-old daughter</cite></blockquote>
+      </div>
     </div>
   </div>
 
@@ -485,6 +509,16 @@ footer .col{display:grid;gap:10px;align-content:start}
       <div class="knote">
         <p class="sub" style="color:#5e584e">Arabic and combined programmes are also available for children.</p>
         <a class="btn cta" href="#enrol">Enrol your child</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="label">Families</span><h2 class="hand">Words from parents</h2></div>
+      <div class="kquotes">
+        <blockquote class="kquote"><p>“Initially, I was hesitant about whether learning Arabic would be too challenging after my son's dyslexia diagnosis. From the very first class, Ustadha Mariam's patience, understanding, and skillful teaching made all the difference — tailoring every lesson to his pace so he now recites with ease and confidence.”</p><cite class="who">Mother of a 9-year-old son · Ustadha Mariam</cite></blockquote>
+        <blockquote class="kquote"><p>“My 6-year-old daughter had two teachers before and struggled to stay engaged. Since starting with Ustadha Khadija, everything has changed — she uses age-appropriate techniques that make lessons enjoyable, and my daughter now looks forward to her classes.”</p><cite class="who">Mother of a 6-year-old daughter · Ustadha Khadija</cite></blockquote>
       </div>
     </div>
   </div>
@@ -1044,7 +1078,7 @@ const teachers = [
   {name:"Ustadha Khadija", role:"Founder & Teacher", tone:"t-olive", bio:"Founder of Silsilah Institute and author of the <em>Tajweed Unpacked</em> series. She studied the Islamic sciences in Egypt and Tarim for over fifteen years and holds an Ijazah in Hafs 'an 'Asim."},
   {name:"Ustadha Reem", role:"Specialist Teacher", tone:"t-sage", bio:"Brings over thirty years of teaching experience and holds an Ijazah in the Ten Qira'at alongside chains of transmission (sanad) in <em>Al-Jazariyyah</em>, <em>Al-Aqidah Al-Tahawiyyah</em>, Imam al-Nawawi's <em>Forty Hadith</em>, and <em>Tartib al-Suwar al-Ibrahimiyyah</em>. She holds degrees in Arabic Language (specialising in Nahw and Sarf), Qur'anic Sciences, Hadith Sciences, the Prophetic Biography (Sirah), and Islamic Child Upbringing."},
   {name:"Ustadha Safa", role:"Teacher", tone:"t-ivory", bio:"Completed her Hifdh in Egypt and brings extensive experience teaching both adults and children. Known for her warm rapport with young learners and her gift for breaking concepts down clearly so every student builds confidence."},
-  {name:"Ustadha Mariam", role:"Specialist Teacher", tone:"t-earth", bio:"Hafidhah of the Qur'an holding an Ijazah in Hafs 'an 'Asim. She has three years of experience teaching Qur'an, Tajweed, Arabic, and Islamic Studies online to non-Arabic speakers in structured, engaging lessons."},
+  {name:"Ustadha Mariam", role:"Specialist Teacher", tone:"t-earth", bio:"Hafidhah of the Qur'an holding an Ijazah in Hafs 'an 'Asim. Experienced in teaching Qur'an, Tajweed, Arabic, and Islamic Studies online to non-Arabic speakers in structured, engaging lessons."},
   {name:"Ustadh Mohamed", role:"Teacher", tone:"t-olive", bio:"Qur'an teacher and mosque Imam with over seven years of experience teaching memorisation, Tajweed, Arabic, and Islamic studies in fluent English. Experienced across all ages — from young children learning their first letters with Qa'idah Nooraniyah and Noor al-Bayan to adult learners — with a patient, encouraging teaching style."}
 ];
 $("teachList").innerHTML = teachers.map(t => `<article class="tile ${t.tone}"><span class="label">${t.role}</span><h3>${t.name}</h3><p>${t.bio}</p></article>`).join("");
