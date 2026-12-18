@@ -253,6 +253,7 @@ details.more summary::after{font-size:18px}
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 .book{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
 .fronts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.fronts.one{grid-template-columns:minmax(0,1fr)}
 .fronts figure{margin:0;display:grid;gap:8px}
 .fronts img{width:100%;height:auto;display:block;box-shadow:0 22px 36px -20px rgba(42,38,32,.5),0 2px 8px rgba(42,38,32,.08)}
 .fronts figcaption{font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -520,7 +521,8 @@ footer .col{display:grid;gap:10px;align-content:start}
           <div class="checks">
             <label><input type="checkbox" name="books" value="Tajweed Unpacked Level 1"><span>Tajweed Unpacked Level 1</span></label>
             <label><input type="checkbox" name="books" value="Tajweed Unpacked Level 2"><span>Tajweed Unpacked Level 2</span></label>
-            <label><input type="checkbox" name="books" value="Both"><span>Both</span></label>
+            <label><input type="checkbox" name="books" value="Silsilah Qa'idah Book"><span>Silsilah Qa'idah Book</span></label>
+            <label><input type="checkbox" name="books" value="Both"><span>Both Tajweed books</span></label>
           </div>
         </div>
         <p class="hint" id="waitErr" hidden>Add your name, email, and at least one book.</p>
@@ -865,15 +867,15 @@ $("feeRows").innerHTML = programmes.map(p => p.fees.map((f,i) =>
 const books = [
   {n:"Tajweed Unpacked — Level 1", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The foundational rules of Tajweed, taught alongside recitation in Level 1.", covers:[["cover_l1_textbook.jpg","Textbook"],["cover_l1_workbook.jpg","Workbook"]]},
   {n:"Tajweed Unpacked — Level 2", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The advanced rules, building on Level 1 and practised in recitation.", covers:[["cover_l2_textbook.jpg","Textbook"],["cover_l2_workbook.jpg","Workbook"]]},
-  {n:"Silsilah Qa'idah Book", c:"c-olive", t:"Qa'idah", soon:1, prog:"Qa'idah & Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson."},
+  {n:"Silsilah Qa'idah Book", soon:1, prog:"Qa'idah & Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson.", covers:[["cover_qaidah.jpg","Cover"]]},
   {n:"Hifdh Planner App", app:1, price:"£27", prog:"Hifdh Programme", d:"Plan new memorisation and revision in one place, so old pages are never lost."}
 ];
 $("bookList").innerHTML = books.map(b => {
   const cover = b.covers
-    ? `<div class="fronts">${b.covers.map(([src,kind])=>`<figure><img src="${src}" alt="${b.n}, ${kind} front cover"><figcaption>${kind}</figcaption></figure>`).join("")}</div>`
+    ? `<div class="fronts${b.covers.length===1?" one":""}">${b.covers.map(([src,kind])=>`<figure><img src="${src}" alt="${b.n}, ${kind} front cover"><figcaption>${kind}</figcaption></figure>`).join("")}</div>`
     : b.app?`<div class="phone"><div><img src="logo_ivory.png" alt=""><b>Hifdh Planner</b></div></div>`:`<div class="cover ${b.c}"><img src="${b.c==="c-sage"?"logo_green.png":"logo_ivory.png"}" alt=""><b>${b.t}</b><i>Silsilah Institute</i></div>`;
   const action = b.wait ? '<span class="soon">Coming soon</span>' : b.soon ? '<span class="soon">Coming soon</span><a class="btn line wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Notify me</a>' : '<span>'+b.price+'</span><a class="btn cta wa-book" data-b="'+b.n+'" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Order</a>';
-  return `<article class="book${b.covers?" pair":""}">${cover}<span class="label">${b.prog}</span><h3>${b.n}</h3>${b.by?`<p>${b.by}</p>`:""}<p>${b.d}</p><div class="bprice">${action}</div></article>`;
+  return `<article class="book${b.covers&&b.covers.length>1?" pair":""}">${cover}<span class="label">${b.prog}</span><h3>${b.n}</h3>${b.by?`<p>${b.by}</p>`:""}<p>${b.d}</p><div class="bprice">${action}</div></article>`;
 }).join("");
 
 const policies = [
@@ -1138,7 +1140,8 @@ $("waitForm").addEventListener("submit", e => {
   const picked = [...e.target.querySelectorAll('input[name="books"]:checked')].map(i => i.value);
   if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !picked.length){ $("waitErr").hidden = false; return; }
   $("waitErr").hidden = true;
-  sendEnrol({form_type:"Book Waitlist", name, email, books: picked.includes("Both") ? "Both" : picked.join(", ")});
+  const books = (picked.includes("Both") ? ["Both", ...picked.filter(v => v==="Silsilah Qa'idah Book")] : picked).join(", ");
+  sendEnrol({form_type:"Book Waitlist", name, email, books});
   e.target.querySelector("button").disabled = true;
   $("waitDone").hidden = false;
 });
