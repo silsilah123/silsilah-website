@@ -1051,8 +1051,8 @@ $("feeRows").innerHTML = programmes.map(p => p.fees.map((f,i) =>
   `<tr><td>${i?"":p.n}</td><td data-l="For">${i?"":p.f}</td><td data-l="Duration">${i?"":p.len}</td><td data-l="Weekly time">${wk(f,p)}</td><td data-l="Qualified" class="money">${p.spec?"Not available":"£"+f[1]}</td><td data-l="Specialist" class="money">£${f[2]}</td></tr>`).join("")).join("");
 
 const books = [
-  {n:"Tajweed Unpacked Level 1", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The foundational rules of Tajweed, taught alongside recitation in Level 1.", covers:[["cover_l1_textbook.jpg","Textbook"],["cover_l1_workbook.jpg","Workbook"]]},
-  {n:"Tajweed Unpacked Level 2", soon:1, wait:1, by:"Khadija Badawi & Mariam Essam", prog:"Textbook & workbook", d:"The advanced rules, building on Level 1 and practised in recitation.", covers:[["cover_l2_textbook.jpg","Textbook"],["cover_l2_workbook.jpg","Workbook"]]},
+  {n:"Tajweed Unpacked Level 1", soon:1, wait:1, by:"Khadija Badawi", prog:"Textbook & workbook", d:"The foundational rules of Tajweed, taught alongside recitation in Level 1.", covers:[["cover_l1_textbook.jpg","Textbook"],["cover_l1_workbook.jpg","Workbook"]]},
+  {n:"Tajweed Unpacked Level 2", soon:1, wait:1, by:"Khadija Badawi", prog:"Textbook & workbook", d:"The advanced rules, building on Level 1 and practised in recitation.", covers:[["cover_l2_textbook.jpg","Textbook"],["cover_l2_workbook.jpg","Workbook"]]},
   {n:"Silsilah Qa'idah Book", soon:1, prog:"Qa'idah & Qur'an Reading Foundations", d:"Every letter and rule in the order it is taught in our Qa'idah Programme, with practice for each lesson.", covers:[["cover_qaidah.jpg","Cover"]]},
   {n:"Hifdh Planner App", app:1, price:"£27", prog:"Hifdh Programme", d:"Plan new memorisation and revision in one place, so old pages are never lost."}
 ];
