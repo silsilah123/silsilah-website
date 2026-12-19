@@ -7,7 +7,7 @@
 <meta name="description" content="Qur'an and Arabic programmes taught online by teachers with ijazah: Qaidah, Hifdh, Tajweed, Ijazah, Tuhfatul Atfal, Al Jazariyyah and Al Arabiyyah Bayna Yadayk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700&family=Mulish:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700&family=Mulish:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, warm and serious, like a study room in late afternoon light (brand guide)
    IDEA the Sanad Studio brand guide itself: textured ivory paper, photographs of quiet study, centred textured tiles
@@ -98,6 +98,9 @@ p{margin:0}
 .veil .words p{max-width:46ch}
 @media(max-width:700px){.veil{grid-template-columns:repeat(2,minmax(0,1fr));min-height:520px}}
 .veil.one{grid-template-columns:minmax(0,1fr);min-height:clamp(460px,62vw,640px)}
+.veil .words .basmalah{margin:0 0 4px;font-family:"Amiri",serif;font-weight:400;font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.9;color:#F5F2EB;opacity:.92;letter-spacing:0}
+#p-home>.veil.one:has(.basmalah){min-height:clamp(390px,40vw,440px)}
+#p-home>.veil.one:has(.basmalah)>img{height:100%;position:absolute;inset:0}
 .veil.one::after{background:rgba(30,26,22,.55)}
 /* split section */
 .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -128,7 +131,6 @@ p{margin:0}
 /* teachers */
 .teach{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .teach .tile{grid-column:span 2;justify-items:start;text-align:left;align-content:start;gap:12px;padding:clamp(28px,3vw,44px) clamp(22px,2.4vw,36px)}
-.teach .tile:nth-child(4),.teach .tile:nth-child(5){grid-column:span 3}
 .teach h3{font:500 30px/1.15 "Cormorant Garamond",Georgia,serif}
 .teach p{max-width:62ch;font-size:15.5px;line-height:1.65}
 .teach em{font-style:italic}
@@ -140,8 +142,15 @@ p{margin:0}
 .teach .t-ivory,.teach .t-ivory p{color:#2a2620}
 .teach .t-ivory .label{color:#4a453c}
 .teach .t-earth,.teach .t-earth h3,.teach .t-earth p,.teach .t-earth .label{color:#fff}
-@media(max-width:1040px){.teach{grid-template-columns:repeat(2,minmax(0,1fr))}.teach .tile,.teach .tile:nth-child(4),.teach .tile:nth-child(5){grid-column:auto}}
+@media(max-width:1040px){.teach{grid-template-columns:repeat(2,minmax(0,1fr))}.teach .tile{grid-column:auto}}
 @media(max-width:680px){.teach{grid-template-columns:minmax(0,1fr)}}
+.support{margin-top:clamp(48px,6vw,80px)}
+.support .head{margin-bottom:clamp(24px,3vw,36px)}
+.support .tile{justify-items:start;text-align:left;align-content:start;gap:12px;max-width:640px;margin:0 auto;padding:clamp(28px,3vw,44px) clamp(22px,2.4vw,36px)}
+.support h3{font:500 30px/1.15 "Cormorant Garamond",Georgia,serif}
+.support p{max-width:62ch;font-size:15.5px;line-height:1.65}
+.support .t-ivory,.support .t-ivory p{color:#2a2620}
+.support .t-ivory .label{color:#4a453c}
 /* fees */
 .tbl{overflow-x:auto;border-top:1px solid var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -377,6 +386,7 @@ footer .col{display:grid;gap:10px;align-content:start}
   <div class="veil one">
     <img src="ph_courtyard.jpg" alt="" style="object-position:50% 60%">
     <div class="words">
+      <p class="basmalah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <span class="label">Every lesson</span>
       <h2>Every letter heard, <em>gently corrected</em></h2>
       <p>Live classes on a fixed weekly schedule, with a teacher who knows your recitation and your progress.</p>
@@ -470,6 +480,10 @@ footer .col{display:grid;gap:10px;align-content:start}
     <div class="wrap">
       <div class="head"><span class="label">Teachers</span><h1>Our teachers</h1><p class="sub">Teachers with ijazat in the Ten Qira'at and native Arabic speakers, each carrying the chain forward to their students.</p></div>
       <div class="teach" id="teachList"></div>
+      <div class="support">
+        <div class="head"><span class="label">Administration</span><h2>Student support</h2></div>
+        <article class="tile t-ivory"><span class="label">Operations & Student Support</span><h3>Hannah</h3><p>Your first point of contact at Silsilah Institute. Hannah oversees student onboarding, scheduling, and day-to-day enquiries, helping every student and family feel looked after from their very first message.</p></article>
+      </div>
     </div>
   </div>
   <div class="veil one" style="min-height:460px">
@@ -1075,11 +1089,12 @@ const policies = [
 $("policyList").innerHTML = policies.map(([t,b])=>`<li><span><b>${t}.</b> ${b}</span></li>`).join("");
 
 const teachers = [
-  {name:"Ustadha Khadija", role:"Founder & Teacher", tone:"t-olive", bio:"Founder of Silsilah Institute and author of the <em>Tajweed Unpacked</em> series. She studied the Islamic sciences in Egypt and Tarim for over fifteen years and holds an Ijazah in Hafs 'an 'Asim."},
-  {name:"Ustadha Reem", role:"Specialist Teacher", tone:"t-sage", bio:"Brings over thirty years of teaching experience and holds an Ijazah in the Ten Qira'at alongside chains of transmission (sanad) in <em>Al-Jazariyyah</em>, <em>Al-Aqidah Al-Tahawiyyah</em>, Imam al-Nawawi's <em>Forty Hadith</em>, and <em>Tartib al-Suwar al-Ibrahimiyyah</em>. She holds degrees in Arabic Language (specialising in Nahw and Sarf), Qur'anic Sciences, Hadith Sciences, the Prophetic Biography (Sirah), and Islamic Child Upbringing."},
+  {name:"Ustadha Khadija", role:"Teacher", tone:"t-olive", bio:"Author of <em>Tajweed Unpacked</em>, Ustadha Khadija studied Islamic sciences in Egypt and Tarim for over fifteen years and holds an Ijazah in Hafs 'an 'Asim. She teaches Qur'an and Tajweed with structured clarity and a focus on lasting mastery."},
+  {name:"Ustadha Reem", role:"Teacher", tone:"t-sage", bio:"Brings over thirty years of teaching experience and holds an Ijazah in the Ten Qira'at alongside chains of transmission (sanad) in <em>Al-Jazariyyah</em>, <em>Al-Aqidah Al-Tahawiyyah</em>, Imam al-Nawawi's <em>Forty Hadith</em>, and <em>Tartib al-Suwar al-Ibrahimiyyah</em>. She holds degrees in Arabic Language (specialising in Nahw and Sarf), Qur'anic Sciences, Hadith Sciences, the Prophetic Biography (Sirah), and Islamic Child Upbringing."},
   {name:"Ustadha Safa", role:"Teacher", tone:"t-ivory", bio:"Completed her Hifdh in Egypt and brings extensive experience teaching both adults and children. Known for her warm rapport with young learners and her gift for breaking concepts down clearly so every student builds confidence."},
-  {name:"Ustadha Mariam", role:"Specialist Teacher", tone:"t-earth", bio:"Hafidhah of the Qur'an holding an Ijazah in Hafs 'an 'Asim. Experienced in teaching Qur'an, Tajweed, Arabic, and Islamic Studies online to non-Arabic speakers in structured, engaging lessons."},
-  {name:"Ustadh Mohamed", role:"Teacher", tone:"t-olive", bio:"Qur'an teacher and mosque Imam with over seven years of experience teaching memorisation, Tajweed, Arabic, and Islamic studies in fluent English. Experienced across all ages (from young children learning their first letters with Qa'idah Nooraniyah and Noor al-Bayan to adult learners), with a patient, encouraging teaching style."}
+  {name:"Ustadha Mariam", role:"Teacher", tone:"t-earth", bio:"Hafidhah of the Qur'an holding an Ijazah in Hafs 'an 'Asim. Experienced in teaching Qur'an, Tajweed, Arabic, and Islamic Studies online to non-Arabic speakers in structured, engaging lessons."},
+  {name:"Ustadh Mohamed", role:"Teacher", tone:"t-olive", bio:"Qur'an teacher and mosque Imam with over seven years of experience teaching memorisation, Tajweed, Arabic, and Islamic studies in fluent English. Experienced across all ages (from young children learning their first letters with Qa'idah Nooraniyah and Noor al-Bayan to adult learners), with a patient, encouraging teaching style."},
+  {name:"Ustadha Zaynab", role:"Teacher", tone:"t-sage", bio:"Over ten years of experience teaching the Qur'an, with extensive knowledge in Qa'idah and Tajweed. Currently completing her Ijazah in Hafs 'an 'Asim, Ustadha Zaynab is known for her thoroughness and for building a strong, lasting foundation for every student."}
 ];
 $("teachList").innerHTML = teachers.map(t => `<article class="tile ${t.tone}"><span class="label">${t.role}</span><h3>${t.name}</h3><p>${t.bio}</p></article>`).join("");
 
